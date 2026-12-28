@@ -46,6 +46,8 @@ const MASTERY_TIPS = [
       'Feel the small raised bumps on F and J with your index fingers.',
       'Cover your hands with a light cloth for 5 minutes a day in Blind Keys mode.',
       'If you hit a wrong key, glance at the screen—never down at the keys.',
+      'Say each letter silently as you press it in Week 1 to lock finger memory faster.',
+      'Return every finger to the home row immediately after pressing any top or bottom key.',
     ],
   },
   {
@@ -55,6 +57,8 @@ const MASTERY_TIPS = [
       'Slow down by 10% on capital letters, numbers, and punctuation.',
       'Never rush the spacebar—extra spaces count as half-mistakes in SSC.',
       'Use Accuracy Gate to force clean lines before chasing higher WPM.',
+      'Use the opposite hand’s Shift key so your wrist never twists off the home row.',
+      'Skip frantic Backspacing; in blocked exams like RRB NTPC, one clean word beats five hurried fixes.',
     ],
   },
   {
@@ -64,6 +68,8 @@ const MASTERY_TIPS = [
       'Read one word ahead while your fingers finish the current word.',
       'Type at a steady rhythm instead of fast bursts followed by pauses.',
       'Practice 45 minutes daily: 5m warm-up, 10m skill, 10m weak keys, 15m timed run, 5m review.',
+      'Sit upright with relaxed shoulders and light key taps to keep stamina strong for 15-min mocks.',
+      'Review your top 3 missed words after every run and drill them before starting the next test.',
     ],
   },
 ];
