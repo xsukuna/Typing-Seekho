@@ -1,28 +1,37 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { COURSE_PHASES, TRAINING_MODULES } from '@/lib/course-data';
-import { CheckCircle2, EyeOff, Gauge, Play, ShieldCheck, Sparkles } from 'lucide-react';
+import { ENGLISH_ARTICLES, HINDI_ARTICLES } from '@/lib/content-library';
+import {
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  EyeOff,
+  Gauge,
+  Play,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 
 const HINDI_LESSONS = [
   {
     id: 'hi-1',
     title: 'Mangal Home Row & Matras',
-    prompt: 'कर सर हर पर मर नर तर वर बर घर दर',
+    prompt: HINDI_ARTICLES[3].paragraphs[0],
     tip: 'Use Remington GAIL or InScript; keep fingers anchored on the home row.',
   },
   {
     id: 'hi-2',
     title: 'Hindi Governance & Clerical Words',
-    prompt: 'भारत सरकार कार्यालय आवेदन पत्र प्रमाणपत्र छात्रवृत्ति पेंशन वितरण',
+    prompt: HINDI_ARTICLES[4].paragraphs[0],
     tip: 'Focus on accurate matras (ि, ी, ु, ू) and anusvara (ं).',
   },
   {
     id: 'hi-3',
-    title: 'Full Hindi Exam Paragraph',
-    prompt:
-      'भारत में डिजिटल सार्वजनिक सेवाओं के विस्तार ने आम नागरिकों के लिए सरकारी कार्यालयों के कामकाज को काफी सरल बना दिया है। नियमित अभ्यास से गति और शुद्धता दोनों बढ़ती हैं।',
+    title: 'Full Hindi Exam Passage',
+    prompt: HINDI_ARTICLES[0].paragraphs[0],
     tip: 'Maintain steady rhythm; aim for 30+ WPM in Hindi with 95%+ accuracy.',
   },
 ];
@@ -75,34 +84,82 @@ function parseCustomSeconds(val: string): number | null {
 export default function LearnPage() {
   const router = useRouter();
   const [lang, setLang] = useState<'en' | 'hi'>('en');
-  const [durationSeconds, setDurationSeconds] = useState<number>(300);
+  const [durationSeconds, setDurationSeconds] = useState<number>(600);
   const [customDuration, setCustomDuration] = useState<string>('');
+  const [toolLevel, setToolLevel] = useState<'All' | 'Beginner' | 'Intermediate' | 'Advanced'>('All');
+  const [completedKeys, setCompletedKeys] = useState<string[]>([]);
 
-  function openSession(title: string, prompt: string, tip: string, lessonLang: 'en' | 'hi') {
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('ts_completed_lessons');
+      if (raw) setCompletedKeys(JSON.parse(raw));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  function openSession(
+    title: string,
+    prompt: string,
+    tip: string,
+    lessonLang: 'en' | 'hi',
+    key?: string
+  ) {
     const params = new URLSearchParams({
       title,
       prompt,
       tip,
       lang: lessonLang,
       duration: String(durationSeconds),
+      key: key ?? title,
     });
     router.push(`/learn/session?${params.toString()}`);
   }
+
+  const filteredTools = TRAINING_MODULES.filter(
+    (m) => toolLevel === 'All' || m.level === toolLevel
+  );
+
+  const featuredArticles = lang === 'hi' ? HINDI_ARTICLES : ENGLISH_ARTICLES.slice(0, 6);
 
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
-            45-Day Touch Typing Course (All Modules Open)
+            45-Day Touch Typing Course
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Select your language and duration (5–20m or custom like 4:30), then click any lesson to open the dedicated typing screen.
+            Varied, non-repeating passages and structured drills from Home Row to 45+ WPM in English & Hindi.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-          <Sparkles className="h-3.5 w-3.5" /> All 9 Phases & 11 Tools Unlocked
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+            <BookOpen className="h-3.5 w-3.5" /> {ENGLISH_ARTICLES.length + HINDI_ARTICLES.length} Original Articles
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+            <Sparkles className="h-3.5 w-3.5" /> {completedKeys.length} Completed
+          </span>
+        </div>
+      </div>
+
+      {/* Daily 45-Minute Routine Banner */}
+      <div className="grid gap-3 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 via-white to-emerald-50 p-5 sm:grid-cols-5 dark:border-indigo-900 dark:from-indigo-950/60 dark:via-slate-900 dark:to-emerald-950/30">
+        {[
+          { min: '5 min', label: 'Warm-up', desc: 'Home row flow' },
+          { min: '10 min', label: 'New Skill', desc: 'Current phase' },
+          { min: '10 min', label: 'Weak Keys', desc: 'Fix slip-ups' },
+          { min: '15 min', label: 'Timed Run', desc: 'Varied essays' },
+          { min: '5 min', label: 'Review', desc: 'Check errors' },
+        ].map((step) => (
+          <div key={step.label} className="rounded-xl bg-white/80 p-3 text-center shadow-sm dark:bg-slate-900/70">
+            <div className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400">
+              <Clock className="h-3 w-3" /> {step.min}
+            </div>
+            <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">{step.label}</div>
+            <div className="text-[11px] text-slate-500">{step.desc}</div>
+          </div>
+        ))}
       </div>
 
       {/* Language & Duration Selector */}
@@ -135,7 +192,7 @@ export default function LearnPage() {
 
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase text-slate-500">Duration:</span>
-          {[5, 10, 15, 20].map((m) => (
+          {[5, 10, 15, 20, 30].map((m) => (
             <button
               key={m}
               type="button"
@@ -171,31 +228,53 @@ export default function LearnPage() {
         </div>
       </div>
 
-      {/* Speed & Accuracy Mastery Tips */}
+      {/* Featured Reading & Typing Topics (Non-repeating real prose) */}
       <div>
-        <h2 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">
-          How to Type Faster & Avoid Mistakes
-        </h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {MASTERY_TIPS.map((card) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={card.title}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-              >
-                <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
-                  <Icon className="h-5 w-5 text-indigo-600" />
-                  {card.title}
+        <div className="mb-4 flex items-end justify-between gap-2">
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+              {lang === 'hi' ? 'Featured Hindi Reading Passages' : 'Featured Reading & Typing Passages'}
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Real, multi-paragraph articles — long sessions automatically chain diverse topics with zero sentence loops.
+            </p>
+          </div>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {featuredArticles.map((art) => (
+            <div
+              key={art.id}
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900"
+            >
+              <div>
+                <div className="flex items-center justify-between text-[11px] font-semibold uppercase text-slate-500">
+                  <span className="text-indigo-600 dark:text-indigo-400">{art.category}</span>
+                  <span className="rounded bg-slate-100 px-2 py-0.5 dark:bg-slate-800">
+                    {art.difficulty}
+                  </span>
                 </div>
-                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-xs text-slate-600 dark:text-slate-400">
-                  {card.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
+                <h3 className="mt-2 font-bold text-slate-900 dark:text-white">{art.title}</h3>
+                <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  {art.paragraphs[0]}
+                </p>
               </div>
-            );
-          })}
+              <button
+                type="button"
+                onClick={() =>
+                  openSession(
+                    art.title,
+                    art.paragraphs.join(' '),
+                    `Keep a steady rhythm across all ${art.paragraphs.length} paragraphs — long sessions seamlessly flow into fresh topics.`,
+                    lang,
+                    `art-${art.id}`
+                  )
+                }
+                className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+              >
+                <Play className="h-3.5 w-3.5" /> Start Reading & Typing
+              </button>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -217,7 +296,7 @@ export default function LearnPage() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => openSession(hl.title, hl.prompt, hl.tip, 'hi')}
+                  onClick={() => openSession(hl.title, hl.prompt, hl.tip, 'hi', hl.id)}
                   className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
                 >
                   <Play className="h-3.5 w-3.5" /> Open Hindi Session
@@ -256,24 +335,31 @@ export default function LearnPage() {
                 </p>
               </div>
               <div className="mt-4 space-y-1.5">
-                {phase.lessons.map((lesson) => (
-                  <button
-                    key={lesson.id}
-                    type="button"
-                    onClick={() =>
-                      openSession(
-                        `${phase.title} — ${lesson.title}`,
-                        lesson.prompt,
-                        phase.fingerTip,
-                        'en'
-                      )
-                    }
-                    className="flex w-full items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-left text-xs font-medium text-slate-800 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-indigo-950"
-                  >
-                    <span>{lesson.title}</span>
-                    <Play className="h-3 w-3 shrink-0" />
-                  </button>
-                ))}
+                {phase.lessons.map((lesson) => {
+                  const done = completedKeys.includes(lesson.id);
+                  return (
+                    <button
+                      key={lesson.id}
+                      type="button"
+                      onClick={() =>
+                        openSession(
+                          `${phase.title} — ${lesson.title}`,
+                          lesson.prompt,
+                          phase.fingerTip,
+                          'en',
+                          lesson.id
+                        )
+                      }
+                      className="flex w-full items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-left text-xs font-medium text-slate-800 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-indigo-950"
+                    >
+                      <span className="flex items-center gap-1.5">
+                        {done && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />}
+                        {lesson.title}
+                      </span>
+                      <Play className="h-3 w-3 shrink-0" />
+                    </button>
+                  );
+                })}
               </div>
             </div>
           ))}
@@ -282,11 +368,29 @@ export default function LearnPage() {
 
       {/* All 11 Practical Training Tools */}
       <div>
-        <h2 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">
-          11 Practical Training Tools (All Open)
-        </h2>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+            11 Practical Training Tools
+          </h2>
+          <div className="flex gap-1.5">
+            {(['All', 'Beginner', 'Intermediate', 'Advanced'] as const).map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                onClick={() => setToolLevel(lvl)}
+                className={`rounded-lg px-3 py-1 text-xs font-semibold ${
+                  toolLevel === lvl
+                    ? 'bg-slate-900 text-white dark:bg-indigo-600'
+                    : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                }`}
+              >
+                {lvl}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {TRAINING_MODULES.map((mod) => (
+          {filteredTools.map((mod) => (
             <div
               key={mod.id}
               className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
@@ -308,7 +412,13 @@ export default function LearnPage() {
               <button
                 type="button"
                 onClick={() =>
-                  openSession(`${mod.name} (${mod.level})`, mod.samplePrompt, mod.whatYouDo, 'en')
+                  openSession(
+                    `${mod.name} (${mod.level})`,
+                    mod.samplePrompt,
+                    mod.whatYouDo,
+                    'en',
+                    `mod-${mod.id}`
+                  )
                 }
                 className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700"
               >
@@ -316,6 +426,34 @@ export default function LearnPage() {
               </button>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Speed & Accuracy Mastery Tips */}
+      <div>
+        <h2 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">
+          How to Type Faster & Avoid Mistakes
+        </h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {MASTERY_TIPS.map((card) => {
+            const Icon = card.icon;
+            return (
+              <div
+                key={card.title}
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              >
+                <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+                  <Icon className="h-5 w-5 text-indigo-600" />
+                  {card.title}
+                </div>
+                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-xs text-slate-600 dark:text-slate-400">
+                  {card.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
