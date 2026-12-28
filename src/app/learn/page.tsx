@@ -9,9 +9,12 @@ import {
   Clock,
   EyeOff,
   Gauge,
+  GraduationCap,
   Play,
   ShieldCheck,
   Sparkles,
+  ThumbsDown,
+  ThumbsUp,
 } from 'lucide-react';
 
 const HINDI_LESSONS = [
@@ -396,6 +399,69 @@ export default function LearnPage() {
               </div>
             );
           })}
+        </div>
+      </div>
+
+      {/* Step-by-Step Touch Typing Instructions & Do's / Don'ts */}
+      <div className="space-y-4">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+          Touch Typing Guide: Instructions, Do&apos;s & Don&apos;ts
+        </h2>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 dark:border-emerald-900 dark:bg-emerald-950/30">
+            <div className="flex items-center gap-2 font-bold text-emerald-800 dark:text-emerald-300">
+              <ThumbsUp className="h-5 w-5" /> Do&apos;s (Build Speed & Accuracy)
+            </div>
+            <ul className="mt-3 space-y-1.5 text-xs text-emerald-950 dark:text-emerald-100">
+              <li>• Place left fingers on <strong>A S D F</strong> and right fingers on <strong>J K L ;</strong> (feel the bumps on F & J).</li>
+              <li>• Sit upright with elbows at ~90°, wrists relaxed and hovering lightly above the desk.</li>
+              <li>• Return every finger back to the home row immediately after pressing a top or bottom row key.</li>
+              <li>• Use the opposite hand&apos;s <strong>Shift</strong> key for capital letters (left Shift for right-hand keys and vice versa).</li>
+              <li>• Aim for <strong>95–98% accuracy first</strong>; speed naturally climbs once errors drop.</li>
+              <li>• Practice at the same time daily for 30–45 minutes instead of long, exhausting sessions once a week.</li>
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-red-200 bg-red-50/50 p-5 dark:border-red-900 dark:bg-red-950/30">
+            <div className="flex items-center gap-2 font-bold text-red-800 dark:text-red-300">
+              <ThumbsDown className="h-5 w-5" /> Don&apos;ts (Habits That Cost Marks)
+            </div>
+            <ul className="mt-3 space-y-1.5 text-xs text-red-950 dark:text-red-100">
+              <li>• <strong>Never look down</strong> at the keyboard while typing—it resets your muscle memory.</li>
+              <li>• Don&apos;t use only two or three fingers (&ldquo;hunt and peck&rdquo;); it caps your speed around 25 WPM.</li>
+              <li>• Don&apos;t smash keys hard or tense your shoulders—light, quick taps prevent fatigue in 15-min exams.</li>
+              <li>• Don&apos;t rely on Backspace during practice; exams like RRB NTPC block all editing keys.</li>
+              <li>• Don&apos;t press Space twice or skip punctuation—SSC treats these as half-mistakes.</li>
+              <li>• Don&apos;t chase raw WPM during warm-up; always take the first 2 minutes steadily.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+            <GraduationCap className="h-5 w-5 text-indigo-600" /> For Instructors & Self-Teachers: Coaching Tips
+          </div>
+          <div className="mt-3 grid gap-3 text-xs text-slate-600 sm:grid-cols-3 dark:text-slate-400">
+            <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+              <p className="font-semibold text-slate-900 dark:text-white">Week 1–2: Form First</p>
+              <p className="mt-1">
+                Prioritize finger zones and posture over speed. Cover keyboards lightly for 5 minutes daily so learners trust touch.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+              <p className="font-semibold text-slate-900 dark:text-white">Week 3–4: Rhythm & Errors</p>
+              <p className="mt-1">
+                Track each learner&apos;s top 3 recurring mistakes (omitted words, capitals, spacing) and assign Weak-Key Clinic drills.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+              <p className="font-semibold text-slate-900 dark:text-white">Week 5–6: Exam Conditions</p>
+              <p className="mt-1">
+                Switch exclusively to strict Exam Mode (no live WPM, no highlights) so students stay calm under the real countdown clock.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
