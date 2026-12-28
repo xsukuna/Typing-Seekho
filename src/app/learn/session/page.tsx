@@ -134,7 +134,20 @@ function LearnSessionInner() {
     }
   }
 
+  const editingBlocked = titleParam.toLowerCase().includes('no-backspace');
+
   function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
+    if (editingBlocked) {
+      const blocked = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+      if (blocked.includes(e.key) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z')) {
+        e.preventDefault();
+        return;
+      }
+    }
+    if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x'].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+      return;
+    }
     if (
       langParam === 'hi' &&
       hindiLayout === 'mangal-remington-gail' &&
@@ -286,6 +299,11 @@ function LearnSessionInner() {
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
           <span>
             <strong>Tip:</strong> {tipParam}
+            {editingBlocked && (
+              <span className="ml-2 rounded bg-red-100 px-2 py-0.5 font-semibold text-red-700 dark:bg-red-950 dark:text-red-300">
+                Editing Keys Blocked
+              </span>
+            )}
           </span>
           {articleTitles.length > 1 && (
             <span className="font-medium text-amber-800 dark:text-amber-300">

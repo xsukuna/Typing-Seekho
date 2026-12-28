@@ -386,11 +386,6 @@ export function buildVariedSessionText(params: {
     const usedTitles: string[] = [];
     let len = 0;
 
-    if (params.basePrompt.trim().length > 20) {
-      parts.push(params.basePrompt.trim());
-      len += params.basePrompt.trim().length;
-    }
-
     let round = 0;
     while (len < targetChars) {
       const pool = round === 0 ? ordered : shuffle(HINDI_ARTICLES, rand);
@@ -425,21 +420,12 @@ export function buildVariedSessionText(params: {
     return { text: parts.join(' '), articleTitles: [params.title] };
   }
 
-  // English prose / mock / stamina / rhythm sessions: weave full multi-paragraph articles
+  // English prose / mock / stamina / rhythm sessions: start directly with full
+  // multi-paragraph articles (never prepend short instruction/meta sentences).
   const ordered = shuffle(ENGLISH_ARTICLES, rand);
   const parts: string[] = [];
   const usedTitles: string[] = [];
   let len = 0;
-
-  // Include unique starting sentence only if it doesn't already appear in our articles
-  const trimmedBase = params.basePrompt.trim();
-  const alreadyInLibrary = ENGLISH_ARTICLES.some((a) =>
-    a.paragraphs.some((p) => p.includes(trimmedBase))
-  );
-  if (trimmedBase.length > 25 && !alreadyInLibrary) {
-    parts.push(trimmedBase);
-    len += trimmedBase.length + 1;
-  }
 
   let round = 0;
   while (len < targetChars) {
