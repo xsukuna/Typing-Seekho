@@ -133,9 +133,17 @@ export default function LearnPage() {
             Varied, non-repeating passages and structured drills from Home Row to 45+ WPM in English & Hindi.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-          <Sparkles className="h-3.5 w-3.5" /> {completedKeys.length} Completed
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href="#typing-guide"
+            className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950 dark:text-indigo-300"
+          >
+            <GraduationCap className="h-3.5 w-3.5" /> Tips & Do&apos;s / Don&apos;ts
+          </a>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+            <Sparkles className="h-3.5 w-3.5" /> {completedKeys.length} Completed
+          </span>
+        </div>
       </div>
 
       {/* Daily 45-Minute Routine Banner */}
@@ -220,6 +228,34 @@ export default function LearnPage() {
               Apply
             </button>
           </div>
+        </div>
+      </div>
+
+      {/* Speed & Accuracy Mastery Tips (moved right below controls for visibility) */}
+      <div id="typing-guide" className="scroll-mt-20">
+        <h2 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">
+          How to Type Faster & Avoid Mistakes
+        </h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {MASTERY_TIPS.map((card) => {
+            const Icon = card.icon;
+            return (
+              <div
+                key={card.title}
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              >
+                <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+                  <Icon className="h-5 w-5 text-indigo-600" />
+                  {card.title}
+                </div>
+                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-xs text-slate-600 dark:text-slate-400">
+                  {card.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -371,34 +407,6 @@ export default function LearnPage() {
               </button>
             </div>
           ))}
-        </div>
-      </div>
-
-      {/* Speed & Accuracy Mastery Tips */}
-      <div>
-        <h2 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">
-          How to Type Faster & Avoid Mistakes
-        </h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {MASTERY_TIPS.map((card) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={card.title}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-              >
-                <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
-                  <Icon className="h-5 w-5 text-indigo-600" />
-                  {card.title}
-                </div>
-                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-xs text-slate-600 dark:text-slate-400">
-                  {card.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
         </div>
       </div>
 
