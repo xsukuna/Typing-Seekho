@@ -99,7 +99,19 @@ const HI_SENTENCES = [
 function buildGeneratedPassages(): Passage[] {
   const list: Passage[] = [...CORE_PASSAGES];
   const diffs: ('easy' | 'medium' | 'hard')[] = ['easy', 'medium', 'hard'];
-  const allExams = ['ssc-cgl-dest', 'ssc-chsl-ldc', 'rrb-ntpc-cbtst', 'aiims-cre-ldc', 'dp-hcm'];
+  const allExams = [
+    'ssc-cgl-dest',
+    'ssc-chsl-ldc',
+    'rrb-ntpc-cbtst',
+    'aiims-cre-ldc',
+    'dp-hcm',
+    'ahc-ro-aro',
+    'ssc-chsl-deo',
+    'upsssc-ja',
+    'rssb-ldc',
+    'dsssb-ldc',
+    'mp-cpct',
+  ];
 
   // Generate 180 English passages (60 easy, 60 medium, 60 hard), each 5,000-8,000 characters
   for (let i = 1; i <= 180; i++) {
@@ -151,7 +163,17 @@ function buildGeneratedPassages(): Passage[] {
       language: 'hi',
       difficulty: diff,
       topic: 'शासन एवं अभ्यास',
-      examTags: ['ssc-chsl-ldc', 'rrb-ntpc-cbtst', 'aiims-cre-ldc', 'dp-hcm'],
+      examTags: [
+        'ssc-chsl-ldc',
+        'rrb-ntpc-cbtst',
+        'aiims-cre-ldc',
+        'dp-hcm',
+        'ahc-ro-aro',
+        'upsssc-ja',
+        'rssb-ldc',
+        'dsssb-ldc',
+        'mp-cpct',
+      ],
       kdLength: text.length,
       text,
       source: 'Typing Seekho Hindi Bank',
