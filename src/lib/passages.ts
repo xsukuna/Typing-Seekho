@@ -111,6 +111,11 @@ function buildGeneratedPassages(): Passage[] {
     'rssb-ldc',
     'dsssb-ldc',
     'mp-cpct',
+    'ssc-chsl-deo-15k',
+    'ugc-icmr-ldc',
+    'up-police-co',
+    'bssc-inter',
+    'hssc-psssb-uksssc',
   ];
 
   // Generate 180 English passages (60 easy, 60 medium, 60 hard), each 5,000-8,000 characters
