@@ -8,7 +8,8 @@ import { HINDI_LAYOUTS, HindiLayoutId, REMINGTON_GAIL_MAP } from '@/lib/hindi-la
 import { ArrowLeft, CheckCircle2, Clock, RotateCcw, Send } from 'lucide-react';
 
 function expandPromptForSeconds(base: string, totalSeconds: number): string {
-  const targetChars = Math.max(base.length, Math.round((totalSeconds / 60) * 180));
+  // 450 chars/min (~90 WPM) ensures even fast typists never run out of text
+  const targetChars = Math.max(base.length, Math.round((totalSeconds / 60) * 450));
   const parts: string[] = [];
   let total = 0;
   while (total < targetChars) {
@@ -211,7 +212,7 @@ function LearnSessionInner() {
         </p>
 
         <div className="mt-4 max-h-56 overflow-y-auto rounded-xl bg-slate-50 p-4 font-mono text-base leading-relaxed tracking-wide dark:bg-slate-950">
-          {prompt.slice(0, 700).split('').map((char, idx) => {
+          {prompt.split('').map((char, idx) => {
             let cls = 'text-slate-400 dark:text-slate-500';
             if (idx < typed.length) {
               cls =
