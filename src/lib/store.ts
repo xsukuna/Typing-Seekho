@@ -146,9 +146,48 @@ export function syncKeystrokeChunk(
 
 export function submitAttempt(
   id: string,
-  finalText?: string
+  finalText?: string,
+  fallbackContext?: {
+    profileId?: string;
+    category?: CategoryCode;
+    language?: 'en' | 'hi';
+    mode?: 'exam' | 'training';
+    passageText?: string;
+    startedAt?: string;
+    customDurationMinutes?: number;
+    candidateName?: string;
+    rollNumber?: string;
+  }
 ): { ok: boolean; error?: string; attempt?: AttemptRecord } {
-  const attempt = attemptsMap.get(id);
+  let attempt = attemptsMap.get(id);
+  if (!attempt && fallbackContext?.passageText) {
+    const profile = getProfileById(fallbackContext.profileId ?? 'ssc-chsl-ldc') ?? profilesList[0];
+    const durationMinutes =
+      fallbackContext.mode === 'training' && fallbackContext.customDurationMinutes
+        ? fallbackContext.customDurationMinutes
+        : profile.durationMinutes;
+    const started = fallbackContext.startedAt ? new Date(fallbackContext.startedAt) : new Date();
+    const deadline = new Date(started.getTime() + durationMinutes * 60 * 1000);
+    attempt = {
+      id,
+      userId: 'guest',
+      candidateName: fallbackContext.candidateName ?? 'Candidate',
+      rollNumber: fallbackContext.rollNumber ?? 'TS-2026-0001',
+      profileId: profile.profileId,
+      profileVersion: profile.version,
+      category: fallbackContext.category ?? 'UR',
+      language: fallbackContext.language ?? 'en',
+      mode: fallbackContext.mode ?? 'exam',
+      passageId: 'stateless',
+      passageText: fallbackContext.passageText,
+      status: 'in_progress',
+      startedAt: started.toISOString(),
+      deadlineAt: deadline.toISOString(),
+      chunks: [],
+      latestText: finalText ?? '',
+    };
+    attemptsMap.set(id, attempt);
+  }
   if (!attempt) return { ok: false, error: 'Attempt not found' };
 
   // Idempotent submission (PRD 10.1)

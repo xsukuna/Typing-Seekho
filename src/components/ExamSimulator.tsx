@@ -7,7 +7,7 @@ import {
   LAUNCH_EXAM_PROFILES,
 } from '@/lib/exam-profiles';
 import { HINDI_LAYOUTS, HindiLayoutId, REMINGTON_GAIL_MAP } from '@/lib/hindi-layouts';
-import { ScoringResult } from '@/lib/scoring';
+import { scoreAttempt, ScoringResult } from '@/lib/scoring';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -50,6 +50,7 @@ export function ExamSimulator({ initialProfileId }: { initialProfileId?: string 
   const [declarationAccepted, setDeclarationAccepted] = useState(false);
 
   const [attemptId, setAttemptId] = useState<string | null>(null);
+  const [startedAt, setStartedAt] = useState<string | null>(null);
   const [passageText, setPassageText] = useState<string>('');
   const [typedText, setTypedText] = useState<string>('');
   const [warmupText, setWarmupText] = useState<string>('');
@@ -79,6 +80,30 @@ export function ExamSimulator({ initialProfileId }: { initialProfileId?: string 
     return () => window.removeEventListener('keydown', onKey);
   }, [step]);
 
+  const computeLocalFallbackResult = useCallback((): ScoringResult => {
+    const catRule = profile.passRulesByCategory[category];
+    const minWpm = language === 'hi' ? catRule.minWpmHi : catRule.minWpmEn;
+    const totalSecs = (mode === 'training' ? customMinutes : profile.durationMinutes) * 60;
+    const elapsedSecs = Math.max(1, totalSecs - secondsLeft);
+    const durationForScoring =
+      mode === 'exam' ? profile.durationMinutes : Math.max(elapsedSecs / 60, 0.05);
+
+    return scoreAttempt(passageText, typedRef.current, {
+      scheme: mode === 'training' ? 'PRACTICE' : profile.scheme,
+      durationMinutes: durationForScoring,
+      language,
+      baseWords: profile.baseWords,
+      passRules:
+        mode === 'exam'
+          ? {
+              minWpm,
+              maxErrorPercent: catRule.maxErrorPercent,
+              minKd: catRule.minKd,
+            }
+          : undefined,
+    });
+  }, [profile, category, language, mode, customMinutes, secondsLeft, passageText]);
+
   const handleSubmitTest = useCallback(async () => {
     if (!attemptId || submitting) return;
     setSubmitting(true);
@@ -86,17 +111,50 @@ export function ExamSimulator({ initialProfileId }: { initialProfileId?: string 
       const res = await fetch(`/api/attempts/${attemptId}/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ finalText: typedRef.current }),
+        body: JSON.stringify({
+          finalText: typedRef.current,
+          profileId: profile.profileId,
+          category,
+          language,
+          mode,
+          passageText,
+          startedAt,
+          customDurationMinutes: mode === 'training' ? customMinutes : undefined,
+          candidateName,
+          rollNumber,
+        }),
       });
-      const data = await res.json();
-      if (data.result) {
-        setResult(data.result);
-        setStep('result');
+      if (res.ok) {
+        const data = await res.json();
+        if (data.result) {
+          setResult(data.result);
+          setStep('result');
+          return;
+        }
       }
+      // Fallback to local scoring if serverless instance lost in-memory state
+      setResult(computeLocalFallbackResult());
+      setStep('result');
+    } catch {
+      setResult(computeLocalFallbackResult());
+      setStep('result');
     } finally {
       setSubmitting(false);
     }
-  }, [attemptId, submitting]);
+  }, [
+    attemptId,
+    submitting,
+    profile.profileId,
+    category,
+    language,
+    mode,
+    passageText,
+    startedAt,
+    customMinutes,
+    candidateName,
+    rollNumber,
+    computeLocalFallbackResult,
+  ]);
 
   // Countdown timer
   useEffect(() => {
@@ -142,6 +200,7 @@ export function ExamSimulator({ initialProfileId }: { initialProfileId?: string 
     const data = await res.json();
     if (data.attempt) {
       setAttemptId(data.attempt.id);
+      setStartedAt(data.attempt.startedAt);
       setPassageText(data.attempt.passageText);
       setTypedText('');
       seqRef.current = 0;
