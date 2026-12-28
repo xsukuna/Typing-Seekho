@@ -77,7 +77,7 @@ export const COURSE_PHASES: CoursePhase[] = [
     exitAccuracy: 95,
     fingerTip: 'Type at a steady beat—slowing down slightly on hard words is faster than fixing mistakes.',
     lessons: [
-      { id: 'p5-l1', title: 'Rhythm Flow Paragraph', prompt: 'Steady typing builds clean speed without sudden pauses or panicked corrections.' },
+      { id: 'p5-l1', title: 'Rhythm Flow Paragraph', prompt: 'Every athlete who steps onto a running track knows that races are won months earlier during quiet morning practice sessions.' },
     ],
   },
   {
@@ -89,7 +89,7 @@ export const COURSE_PHASES: CoursePhase[] = [
     exitAccuracy: 95,
     fingerTip: 'Relax your shoulders and wrists every 2 minutes during longer passages.',
     lessons: [
-      { id: 'p6-l1', title: 'Administrative Paragraph', prompt: 'Public digital infrastructure has transformed how citizens access essential government services across urban and rural India.' },
+      { id: 'p6-l1', title: 'Administrative Paragraph', prompt: 'Every morning before sunrise, thousands of stations across the Indian subcontinent stir to life as passenger expresses, suburban locals, and long-haul freight rakes glide along an immense network of steel tracks.' },
     ],
   },
   {
@@ -101,7 +101,7 @@ export const COURSE_PHASES: CoursePhase[] = [
     exitAccuracy: 96,
     fingerTip: 'In exams like RRB NTPC, Backspace is blocked—commit to every keystroke.',
     lessons: [
-      { id: 'p7-l1', title: 'No-Backspace Precision', prompt: 'Precision first; speed follows naturally when you stop relying on the Backspace key.' },
+      { id: 'p7-l1', title: 'No-Backspace Precision', prompt: 'Many historic Indian towns grew up around carefully engineered tanks, stepwells, and cascading lakes that captured brief monsoon downpours and sustained communities through dry summers.' },
     ],
   },
   {
@@ -113,7 +113,7 @@ export const COURSE_PHASES: CoursePhase[] = [
     exitAccuracy: 96,
     fingerTip: 'Review every full and half mistake after each mock and drill those exact words.',
     lessons: [
-      { id: 'p8-l1', title: 'Mock Warm-up Passage', prompt: 'Consistent daily practice builds the muscle memory required to type without looking at the keyboard.' },
+      { id: 'p8-l1', title: 'Mock Warm-up Passage', prompt: 'India began its space journey with modest equipment, bicycles carrying sounding-rocket parts, and a small coastal launch site chosen for its proximity to the magnetic equator.' },
     ],
   },
   {
@@ -125,7 +125,7 @@ export const COURSE_PHASES: CoursePhase[] = [
     exitAccuracy: 96,
     fingerTip: 'You are ready for strict Exam Mode—stay calm, breathe evenly, and trust your muscle memory.',
     lessons: [
-      { id: 'p9-l1', title: 'Final Readiness Check', prompt: 'Recruitment commissions test candidates not merely on raw speed, but on sustained concentration and error-free transcription.' },
+      { id: 'p9-l1', title: 'Final Readiness Check', prompt: 'Drafting crisp official letters requires stripping away vague phrasing. Reference numbers such as TS-2026/HR/049-Rev.2 and precise dates in DD/MM/YYYY format keep files moving smoothly.' },
     ],
   },
 ];

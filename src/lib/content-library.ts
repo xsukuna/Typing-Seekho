@@ -355,6 +355,16 @@ function detectDrillKey(title: string, basePrompt: string): string | null {
   return null;
 }
 
+// Deterministic string hash so every distinct lesson starts with a different article order.
+function hashString(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
 /**
  * Generates varied, non-repeating session text sized for ~90 WPM (450 chars/min)
  * so learners never hit a repetitive single-sentence loop even on 30–60 minute runs.
@@ -367,7 +377,8 @@ export function buildVariedSessionText(params: {
   seed?: number;
 }): { text: string; articleTitles: string[] } {
   const targetChars = Math.max(400, Math.round((params.totalSeconds / 60) * 450));
-  const rand = mulberry32(params.seed ?? 20261228);
+  const combinedSeed = (hashString(params.title) ^ (params.seed ?? 0)) >>> 0;
+  const rand = mulberry32(combinedSeed);
 
   if (params.lang === 'hi') {
     const ordered = shuffle(HINDI_ARTICLES, rand);

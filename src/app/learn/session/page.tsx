@@ -49,7 +49,7 @@ function LearnSessionInner() {
   const [customInput, setCustomInput] = useState('');
   const [customError, setCustomError] = useState('');
   const [hindiLayout, setHindiLayout] = useState<HindiLayoutId>('mangal-remington-gail');
-  const [seed, setSeed] = useState<number>(20261228);
+  const [seed, setSeed] = useState<number>(0);
 
   const [typed, setTyped] = useState('');
   const [startedAt, setStartedAt] = useState<number | null>(null);
