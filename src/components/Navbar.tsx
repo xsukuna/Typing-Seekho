@@ -21,7 +21,13 @@ export function Navbar() {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
+    const saved = localStorage.getItem('ts_theme');
+    if (saved === 'dark') setDark(true);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
+    localStorage.setItem('ts_theme', dark ? 'dark' : 'light');
   }, [dark]);
 
   return (

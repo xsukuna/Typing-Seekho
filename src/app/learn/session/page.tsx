@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { COURSE_PHASES } from '@/lib/course-data';
 import { buildVariedSessionText } from '@/lib/content-library';
 import { HINDI_LAYOUTS, HindiLayoutId, REMINGTON_GAIL_MAP } from '@/lib/hindi-layouts';
+import { TypingIntroSlides } from '@/components/TypingIntroSlides';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -56,6 +57,13 @@ function LearnSessionInner() {
   const [paused, setPaused] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState<number>(totalSeconds);
   const [submitted, setSubmitted] = useState(false);
+
+  const introPhase: 1 | 2 | null = titleParam.startsWith('Phase 1:')
+    ? 1
+    : titleParam.startsWith('Phase 2:')
+    ? 2
+    : null;
+  const [showIntro, setShowIntro] = useState<boolean>(introPhase !== null);
 
   const activeCharRef = useRef<HTMLSpanElement | null>(null);
 
@@ -179,6 +187,14 @@ function LearnSessionInner() {
 
   const formatTime = (s: number) =>
     `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+  if (showIntro && introPhase !== null) {
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-8">
+        <TypingIntroSlides phase={introPhase} onDone={() => setShowIntro(false)} />
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">

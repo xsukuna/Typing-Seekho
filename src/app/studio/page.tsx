@@ -59,6 +59,7 @@ export default function FreeStudioPage() {
   const [timerMinutes, setTimerMinutes] = useState<number>(10);
   const [boldText, setBoldText] = useState<boolean>(false);
   const [highlightErrors, setHighlightErrors] = useState<boolean>(true);
+  const [autoScroll, setAutoScroll] = useState<boolean>(true);
   const [backspaceAllowed, setBackspaceAllowed] = useState<boolean>(true);
   const [fontSize, setFontSize] = useState<number>(16);
 
@@ -80,10 +81,10 @@ export default function FreeStudioPage() {
   );
 
   useEffect(() => {
-    if (highlightErrors && activeCharRef.current) {
+    if (autoScroll && highlightErrors && activeCharRef.current) {
       activeCharRef.current.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
-  }, [typed.length, highlightErrors]);
+  }, [typed.length, highlightErrors, autoScroll]);
 
   useEffect(() => {
     if (!startedAt || submitted) return;
@@ -363,6 +364,17 @@ export default function FreeStudioPage() {
             }`}
           >
             Highlight: {highlightErrors ? 'ON' : 'OFF'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setAutoScroll((a) => !a)}
+            className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+              autoScroll
+                ? 'border-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
+                : 'border-slate-300 dark:border-slate-700'
+            }`}
+          >
+            Auto-Scroll: {autoScroll ? 'ON' : 'OFF'}
           </button>
           <button
             type="button"
