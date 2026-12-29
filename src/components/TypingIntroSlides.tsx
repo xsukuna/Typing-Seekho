@@ -86,7 +86,7 @@ function HandOverlaySVG({ activeFinger }: { activeFinger: FingerId }) {
   const strokeFor = (f: FingerId) => (activeFinger === f ? '#2563eb' : '#64748b');
   const widthFor = (f: FingerId) => (activeFinger === f ? 2.6 : 1.5);
   const fillFor = (f: FingerId) =>
-    activeFinger === f ? 'rgba(37, 99, 235, 0.16)' : 'rgba(255, 255, 255, 0.18)';
+    activeFinger === f ? 'rgba(37, 99, 235, 0.14)' : 'transparent';
 
   return (
     <svg
@@ -94,117 +94,113 @@ function HandOverlaySVG({ activeFinger }: { activeFinger: FingerId }) {
       className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-full w-full"
       aria-hidden="true"
     >
-      {/* LEFT HAND — organic anatomical outline */}
-      <g>
-        {/* Wrist & Palm */}
+      {/* LEFT HAND — continuous realistic line-art matching reference */}
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {/* Outer hand & wrist silhouette */}
         <path
-          d="M 102 280 C 106 245, 114 210, 118 182 C 120 165, 124 148, 128 138
-             C 138 134, 152 134, 162 136
-             C 174 132, 188 132, 198 135
-             C 210 132, 224 133, 234 138
-             C 246 144, 254 156, 258 172
-             C 264 166, 278 162, 288 168
-             C 298 175, 294 190, 280 202
-             C 266 214, 258 228, 256 250
-             L 254 280"
-          fill="rgba(255, 255, 255, 0.22)"
+          d="M 86 280
+             C 96 244, 108 208, 114 176
+             C 118 152, 126 118, 136 96
+             C 142 84, 156 84, 160 98
+             C 164 82, 180 78, 188 92
+             C 194 74, 212 72, 218 90
+             C 226 76, 244 80, 246 98
+             C 248 118, 240 148, 234 166
+             C 242 152, 254 140, 264 142
+             C 272 144, 272 162, 264 184
+             C 256 206, 246 226, 224 246
+             L 196 280"
           stroke="#64748b"
           strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
         />
+        {/* Inner finger separation lines */}
+        <path d="M 160 98 C 156 122, 150 144, 146 164" stroke="#64748b" strokeWidth="1.4" />
+        <path d="M 188 92 C 184 118, 178 144, 172 166" stroke="#64748b" strokeWidth="1.4" />
+        <path d="M 218 90 C 214 118, 206 146, 198 172" stroke="#64748b" strokeWidth="1.4" />
 
-        {/* Left Pinky (A) */}
+        {/* Active finger highlight overlays */}
         <path
-          d="M 128 140 C 126 116, 128 96, 136 93 C 144 91, 150 108, 150 136"
+          d="M 122 152 C 128 124, 134 102, 138 94 C 144 84, 156 86, 158 100 L 146 164"
           fill={fillFor('l-pinky')}
           stroke={strokeFor('l-pinky')}
           strokeWidth={widthFor('l-pinky')}
-          strokeLinecap="round"
+          opacity={activeFinger === 'l-pinky' ? 1 : 0}
         />
-
-        {/* Left Ring (S) */}
         <path
-          d="M 154 136 C 154 106, 158 80, 168 78 C 177 76, 182 102, 181 134"
+          d="M 146 164 L 160 98 C 164 82, 180 78, 188 92 L 172 166"
           fill={fillFor('l-ring')}
           stroke={strokeFor('l-ring')}
           strokeWidth={widthFor('l-ring')}
-          strokeLinecap="round"
+          opacity={activeFinger === 'l-ring' ? 1 : 0}
         />
-
-        {/* Left Middle (D) */}
         <path
-          d="M 185 134 C 186 100, 192 70, 202 69 C 212 68, 216 98, 214 135"
+          d="M 172 166 L 188 92 C 194 74, 212 72, 218 90 L 198 172"
           fill={fillFor('l-middle')}
           stroke={strokeFor('l-middle')}
           strokeWidth={widthFor('l-middle')}
-          strokeLinecap="round"
+          opacity={activeFinger === 'l-middle' ? 1 : 0}
         />
-
-        {/* Left Index (F) */}
         <path
-          d="M 218 136 C 221 104, 229 78, 239 79 C 249 80, 251 106, 246 140"
+          d="M 198 172 L 218 90 C 226 76, 244 80, 246 98 C 248 118, 240 148, 232 170"
           fill={fillFor('l-index')}
           stroke={strokeFor('l-index')}
           strokeWidth={widthFor('l-index')}
-          strokeLinecap="round"
+          opacity={activeFinger === 'l-index' ? 1 : 0}
         />
       </g>
 
-      {/* RIGHT HAND — mirrored organic anatomical outline */}
-      <g>
-        {/* Wrist & Palm */}
+      {/* RIGHT HAND — mirrored continuous realistic line-art */}
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {/* Outer hand & wrist silhouette */}
         <path
-          d="M 538 280 C 534 245, 526 210, 522 182 C 520 165, 516 148, 512 138
-             C 502 134, 488 134, 478 136
-             C 466 132, 452 132, 442 135
-             C 430 132, 416 133, 406 138
-             C 394 144, 386 156, 382 172
-             C 376 166, 362 162, 352 168
-             C 342 175, 346 190, 360 202
-             C 374 214, 382 228, 384 250
-             L 386 280"
-          fill="rgba(255, 255, 255, 0.22)"
+          d="M 554 280
+             C 544 244, 532 208, 526 176
+             C 522 152, 514 118, 504 96
+             C 498 84, 484 84, 480 98
+             C 476 82, 460 78, 452 92
+             C 446 74, 428 72, 422 90
+             C 414 76, 396 80, 394 98
+             C 392 118, 400 148, 406 166
+             C 398 152, 386 140, 376 142
+             C 368 144, 368 162, 376 184
+             C 384 206, 394 226, 416 246
+             L 444 280"
           stroke="#64748b"
           strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
         />
+        {/* Inner finger separation lines */}
+        <path d="M 480 98 C 484 122, 490 144, 494 164" stroke="#64748b" strokeWidth="1.4" />
+        <path d="M 452 92 C 456 118, 462 144, 468 166" stroke="#64748b" strokeWidth="1.4" />
+        <path d="M 422 90 C 426 118, 434 146, 442 172" stroke="#64748b" strokeWidth="1.4" />
 
-        {/* Right Index (J) */}
+        {/* Active finger highlight overlays */}
         <path
-          d="M 422 136 C 419 104, 411 78, 401 79 C 391 80, 389 106, 394 140"
+          d="M 442 172 L 422 90 C 414 76, 396 80, 394 98 C 392 118, 400 148, 408 170"
           fill={fillFor('r-index')}
           stroke={strokeFor('r-index')}
           strokeWidth={widthFor('r-index')}
-          strokeLinecap="round"
+          opacity={activeFinger === 'r-index' ? 1 : 0}
         />
-
-        {/* Right Middle (K) */}
         <path
-          d="M 455 134 C 454 100, 448 70, 438 69 C 428 68, 424 98, 426 135"
+          d="M 468 166 L 452 92 C 446 74, 428 72, 422 90 L 442 172"
           fill={fillFor('r-middle')}
           stroke={strokeFor('r-middle')}
           strokeWidth={widthFor('r-middle')}
-          strokeLinecap="round"
+          opacity={activeFinger === 'r-middle' ? 1 : 0}
         />
-
-        {/* Right Ring (L) */}
         <path
-          d="M 486 136 C 486 106, 482 80, 472 78 C 463 76, 458 102, 459 134"
+          d="M 494 164 L 480 98 C 476 82, 460 78, 452 92 L 468 166"
           fill={fillFor('r-ring')}
           stroke={strokeFor('r-ring')}
           strokeWidth={widthFor('r-ring')}
-          strokeLinecap="round"
+          opacity={activeFinger === 'r-ring' ? 1 : 0}
         />
-
-        {/* Right Pinky (;) */}
         <path
-          d="M 512 140 C 514 116, 512 96, 504 93 C 496 91, 490 108, 490 136"
+          d="M 518 152 C 512 124, 506 102, 502 94 C 496 84, 484 86, 482 100 L 494 164"
           fill={fillFor('r-pinky')}
           stroke={strokeFor('r-pinky')}
           strokeWidth={widthFor('r-pinky')}
-          strokeLinecap="round"
+          opacity={activeFinger === 'r-pinky' ? 1 : 0}
         />
       </g>
     </svg>
