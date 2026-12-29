@@ -303,6 +303,18 @@ function shuffle<T>(items: T[], rand: () => number): T[] {
 }
 
 const DRILL_BANKS: Record<string, string[]> = {
+  'home-fj': [
+    'fff', 'jjj', 'fjf', 'jfj', 'ff', 'jj', 'fj', 'jf', 'fffj', 'jjjf', 'fjjf', 'jffj',
+  ],
+  'home-dk': [
+    'ddd', 'kkk', 'fjdk', 'dkjf', 'df', 'jk', 'fd', 'kj', 'ddkk', 'kkdd', 'fdkj', 'jkdf', 'kid', 'did',
+  ],
+  'home-sl': [
+    'sss', 'lll', 'sldf', 'lkjf', 'sad', 'lad', 'fad', 'all', 'fall', 'sell', 'less', 'sled', 'silk',
+  ],
+  'home-a-semi': [
+    'aaa', ';;;', 'asdf', 'jkl;', 'ask', 'all', 'alas', 'dad', 'ads', 'add', 'lass', 'salad', 'flask',
+  ],
   'home-left': [
     'asdf', 'fdsa', 'aass', 'ddff', 'afsd', 'fdas', 'dad', 'sad', 'fad', 'add', 'ads', 'sass', 'daft', 'fast', 'last',
   ],
@@ -310,10 +322,16 @@ const DRILL_BANKS: Record<string, string[]> = {
     'jkl;', ';lkj', 'jjkk', 'll;;', 'jklj', 'lk;j', 'jk;l', 'l;jk', 'kjl;', 'lklj', 'jlk;', 'jjll',
   ],
   'home-full': [
-    'ask', 'dad', 'sad', 'lad', 'fall', 'all', 'salad', 'flask', 'glad', 'half', 'dash', 'gash', 'hash', 'lash', 'jag', 'lag', 'flag', 'glass', 'shall', 'slash', 'fads', 'lads', 'dads',
+    'ask', 'dad', 'sad', 'lad', 'fall', 'all', 'salad', 'flask', 'glad', 'half', 'dash', 'gash', 'hash', 'lash', 'jag', 'lag', 'flag', 'glass', 'shall', 'slash', 'fads', 'lads', 'dads', 'flash', 'hall', 'gala',
+  ],
+  'top-core': [
+    'fire', 'ride', 'like', 'side', 'kid', 'red', 'led', 'fed', 'use', 'due', 'rule', 'file', 'life', 'desk', 'risk', 'free', 'tree', 'true', 'user', 'sure',
   ],
   'top-row': [
     'quit', 'were', 'try', 'you', 'our', 'trip', 'power', 'write', 'quiet', 'type', 'port', 'true', 'wire', 'your', 'tour', 'rope', 'pure', 'poetry', 'query', 'route', 'equip', 'upper', 'tower', 'prior', 'require', 'report', 'export', 'proper', 'pretty', 'thirty', 'writer', 'pretty', 'quote', 'outer', 'utter', 'error', 'reply', 'entry', 'orbit', 'ivory', 'tower', 'worth', 'youth', 'royal', 'equity', 'output', 'petty', 'troop',
+  ],
+  'bottom-core': [
+    'can', 'man', 'van', 'came', 'name', 'same', 'line', 'mine', 'fine', 'nine', 'main', 'claim', 'calm', 'scan', 'mice', 'nice', 'vine', 'coin', 'join', 'mind',
   ],
   'bottom-row': [
     'zinc', 'box', 'cave', 'van', 'ban', 'man', 'zoom', 'calm', 'exam', 'next', 'move', 'name', 'beam', 'comb', 'navy', 'envy', 'numb', 'vex', 'maze', 'civic', 'cabin', 'venom', 'index', 'exact', 'zebra', 'mix', 'zero', 'zone', 'voice', 'bench', 'branch', 'combine', 'number', 'common', 'manual', 'member', 'maximum', 'minimum', 'balance', 'confirm', 'submit', 'convex', 'mobile', 'vacuum',
@@ -336,6 +354,9 @@ const DRILL_BANKS: Record<string, string[]> = {
   'bigrams': [
     'there', 'their', 'other', 'water', 'winter', 'inner', 'another', 'father', 'mother', 'gather', 'rather', 'letter', 'better', 'butter', 'matter', 'summer', 'dinner', 'winner', 'runner', 'sister', 'master', 'faster', 'center', 'finger', 'longer', 'strong', 'change', 'chance', 'charge', 'branch', 'method', 'growth', 'smooth', 'rhythm', 'simple', 'sample', 'office', 'notice', 'action', 'nation', 'motion', 'station', 'reason', 'season', 'person', 'lesson', 'moment', 'common',
   ],
+  'phrases': [
+    'in the morning', 'on the table', 'with a smile', 'for the first time', 'step by step', 'every single day', 'keep your eyes up', 'steady and clean', 'across the country', 'before the deadline', 'at the same time', 'after a short break', 'ready for the test', 'focus on accuracy',
+  ],
   'numbers-symbols': [
     'Circular No. 48/2026 dated 27/12/2026:',
     'Amount: Rs. 14,500.00 (Fourteen Thousand Five Hundred).',
@@ -354,13 +375,20 @@ function detectDrillKey(title: string, basePrompt: string): string | null {
   // Prefer the specific lesson/module portion after "—" so phase titles don't shadow lesson names
   const specific = title.includes('—') ? title.split('—').slice(1).join(' ') : title;
   const hay = `${specific} ${basePrompt}`.toLowerCase();
+  if (hay.includes('index fingers') || hay.includes('fff jjj')) return 'home-fj';
+  if (hay.includes('middle fingers') || hay.includes('ddd kkk')) return 'home-dk';
+  if (hay.includes('ring fingers') || hay.includes('sss lll')) return 'home-sl';
+  if (hay.includes('pinky fingers') || hay.includes('aaa ;;;')) return 'home-a-semi';
   if (hay.includes('left hand home row') || hay.includes('asdf fdsa')) return 'home-left';
   if (hay.includes('right hand home row') || hay.includes('jkl; ;lkj')) return 'home-right';
   if (hay.includes('home row') || hay.includes('key lab') || hay.includes('blind keys')) return 'home-full';
-  if (hay.includes('combined top')) return 'combined-rows';
+  if (hay.includes('top row core')) return 'top-core';
+  if (hay.includes('combined home, top') || hay.includes('combined top')) return 'combined-rows';
   if (hay.includes('top row')) return 'top-row';
+  if (hay.includes('bottom row core')) return 'bottom-core';
   if (hay.includes('bottom row')) return 'bottom-row';
   if (hay.includes('shift') || hay.includes('capital')) return 'shift-caps';
+  if (hay.includes('everyday phrases')) return 'phrases';
   if (hay.includes('letter pairs') || hay.includes('bigram')) return 'bigrams';
   if (hay.includes('common words') || hay.includes('word builder')) return 'common-words';
   if (hay.includes('number') || hay.includes('symbol') || hay.includes('dates')) return 'numbers-symbols';
