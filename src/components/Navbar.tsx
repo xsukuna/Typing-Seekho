@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: '/', label: 'Home' },
   { href: '/simulator', label: 'Exam Simulator' },
   { href: '/learn', label: '45-Day Course' },
+  { href: '/studio', label: 'Free Studio' },
   { href: '/practice', label: 'Practice Centre' },
   { href: '/dashboard', label: 'Dashboard' },
   { href: '/instructor', label: 'Instructor' },
