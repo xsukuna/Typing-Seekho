@@ -1,9 +1,16 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ENGLISH_ARTICLES, HINDI_ARTICLES } from '@/lib/content-library';
+import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import {
+  PRACTICE_CATEGORIES,
+  PRACTICE_LIBRARY,
+  PracticeCategory,
+  PracticeEntry,
+  buildPracticePassage,
+} from '@/lib/practice-library';
 import { HINDI_LAYOUTS, HindiLayoutId, REMINGTON_GAIL_MAP } from '@/lib/hindi-layouts';
 import {
+  BookOpen,
   CheckCircle2,
   Clock,
   FileUp,
@@ -14,46 +21,32 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 
-function buildTextToKdLength(
+function pickUnseenEntry(
   lang: 'en' | 'hi',
-  targetKd: number,
-  seed: number,
-  customText: string
-): string {
-  const safeTarget = Math.max(100, Math.min(50000, targetKd));
-  if (customText.trim().length > 0) {
-    const base = customText.trim();
-    if (base.length >= safeTarget) return base.slice(0, safeTarget);
-    const parts: string[] = [];
-    let len = 0;
-    while (len < safeTarget) {
-      parts.push(base);
-      len += base.length + 1;
-    }
-    return parts.join(' ').slice(0, safeTarget);
+  category: 'All' | PracticeCategory,
+  seenIds: Set<string>,
+  excludeId?: string
+): { entry: PracticeEntry; resetSeen: boolean } {
+  const pool = PRACTICE_LIBRARY.filter(
+    (e) => e.language === lang && (category === 'All' || e.category === category)
+  );
+  const fallbackPool = pool.length > 0 ? pool : PRACTICE_LIBRARY.filter((e) => e.language === lang);
+  const unseen = fallbackPool.filter((e) => !seenIds.has(e.id) && e.id !== excludeId);
+  if (unseen.length > 0) {
+    const picked = unseen[Math.floor(Math.random() * unseen.length)];
+    return { entry: picked, resetSeen: false };
   }
-
-  const articles = lang === 'hi' ? HINDI_ARTICLES : ENGLISH_ARTICLES;
-  const parts: string[] = [];
-  let len = 0;
-  let idx = seed % articles.length;
-  while (len < safeTarget) {
-    const art = articles[idx % articles.length];
-    for (const p of art.paragraphs) {
-      parts.push(p);
-      len += p.length + 1;
-      if (len >= safeTarget) break;
-    }
-    idx++;
-  }
-  return parts.join(' ').slice(0, safeTarget);
+  const different = fallbackPool.filter((e) => e.id !== excludeId);
+  const freshPool = different.length > 0 ? different : fallbackPool;
+  return { entry: freshPool[Math.floor(Math.random() * freshPool.length)], resetSeen: true };
 }
 
 export default function FreeStudioPage() {
   const [lang, setLang] = useState<'en' | 'hi'>('en');
+  const [category, setCategory] = useState<'All' | PracticeCategory>('All');
   const [hindiLayout, setHindiLayout] = useState<HindiLayoutId>('mangal-remington-gail');
-  const [targetKd, setTargetKd] = useState<number>(5000);
-  const [customKdInput, setCustomKdInput] = useState<string>('5000');
+  const [targetKd, setTargetKd] = useState<number>(8000);
+  const [customKdInput, setCustomKdInput] = useState<string>('8000');
 
   const [timerEnabled, setTimerEnabled] = useState<boolean>(false);
   const [timerMinutes, setTimerMinutes] = useState<number>(10);
@@ -66,7 +59,9 @@ export default function FreeStudioPage() {
   const [customSourceText, setCustomSourceText] = useState<string>('');
   const [showCustomBox, setShowCustomBox] = useState<boolean>(false);
   const [uploadStatus, setUploadStatus] = useState<string>('');
-  const [seed, setSeed] = useState<number>(1);
+
+  const [activeEntry, setActiveEntry] = useState<PracticeEntry>(() => PRACTICE_LIBRARY[0]);
+  const [seenIds, setSeenIds] = useState<string[]>(() => [PRACTICE_LIBRARY[0].id]);
 
   const [typed, setTyped] = useState<string>('');
   const [startedAt, setStartedAt] = useState<number | null>(null);
@@ -75,10 +70,30 @@ export default function FreeStudioPage() {
 
   const activeCharRef = useRef<HTMLSpanElement | null>(null);
 
-  const passage = useMemo(
-    () => buildTextToKdLength(lang, targetKd, seed, customSourceText),
-    [lang, targetKd, seed, customSourceText]
+  const poolSize = useMemo(
+    () =>
+      PRACTICE_LIBRARY.filter(
+        (e) => e.language === lang && (category === 'All' || e.category === category)
+      ).length,
+    [lang, category]
   );
+
+  const passage = useMemo(
+    () =>
+      buildPracticePassage({
+        entry: activeEntry,
+        targetKd,
+        customText: customSourceText,
+      }),
+    [activeEntry, targetKd, customSourceText]
+  );
+
+  const clearTypingState = useCallback(() => {
+    setTyped('');
+    setStartedAt(null);
+    setElapsedSecs(0);
+    setSubmitted(false);
+  }, []);
 
   useEffect(() => {
     if (autoScroll && highlightErrors && activeCharRef.current) {
@@ -106,12 +121,28 @@ export default function FreeStudioPage() {
     }
   }, [typed.length, passage.length, startedAt, submitted]);
 
-  function resetSession(newSeed?: number) {
-    setTyped('');
-    setStartedAt(null);
-    setElapsedSecs(0);
-    setSubmitted(false);
-    if (newSeed !== undefined) setSeed(newSeed);
+  const handleNewText = useCallback(
+    (nextLang = lang, nextCategory = category) => {
+      const seenSet = new Set(seenIds);
+      const { entry, resetSeen } = pickUnseenEntry(
+        nextLang,
+        nextCategory,
+        seenSet,
+        activeEntry.id
+      );
+      setActiveEntry(entry);
+      setSeenIds(resetSeen ? [entry.id] : [...seenIds, entry.id]);
+      clearTypingState();
+    },
+    [lang, category, seenIds, activeEntry.id, clearTypingState]
+  );
+
+  function resetSession(pickFresh = false) {
+    if (pickFresh) {
+      handleNewText();
+    } else {
+      clearTypingState();
+    }
   }
 
   function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -242,7 +273,8 @@ export default function FreeStudioPage() {
               type="button"
               onClick={() => {
                 setLang(l);
-                resetSession();
+                setCategory('All');
+                handleNewText(l, 'All');
               }}
               className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
                 lang === l
@@ -253,6 +285,31 @@ export default function FreeStudioPage() {
               {l === 'en' ? 'English' : 'Hindi'}
             </button>
           ))}
+        </div>
+
+        {/* Category Filter */}
+        <div className="flex items-center gap-1.5">
+          <span className="text-xs font-semibold text-slate-500">Topic:</span>
+          <select
+            value={category}
+            onChange={(e) => {
+              const nextCat = e.target.value as 'All' | PracticeCategory;
+              setCategory(nextCat);
+              handleNewText(lang, nextCat);
+            }}
+            className="rounded-lg border border-slate-300 px-2 py-1 text-xs font-medium dark:border-slate-700 dark:bg-slate-800"
+          >
+            <option value="All">All Topics ({PRACTICE_LIBRARY.filter((e) => e.language === lang).length})</option>
+            {PRACTICE_CATEGORIES.map((c) => {
+              const count = PRACTICE_LIBRARY.filter((e) => e.language === lang && e.category === c).length;
+              if (count === 0) return null;
+              return (
+                <option key={c} value={c}>
+                  {c} ({count})
+                </option>
+              );
+            })}
+          </select>
         </div>
 
         {lang === 'hi' && (
@@ -272,7 +329,7 @@ export default function FreeStudioPage() {
         {/* KD Length */}
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-xs font-semibold text-slate-500">Length (KD):</span>
-          {[2000, 5000, 10000, 15000].map((kd) => (
+          {[5000, 8000, 10000, 15000, 50000].map((kd) => (
             <button
               key={kd}
               type="button"
@@ -433,19 +490,40 @@ export default function FreeStudioPage() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => resetSession(seed + 1)}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+              onClick={() => handleNewText()}
+              className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
             >
               <Shuffle className="h-3.5 w-3.5" /> New Text
             </button>
             <button
               type="button"
-              onClick={() => resetSession()}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+              onClick={() => resetSession(false)}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
             >
               <RotateCcw className="h-3.5 w-3.5" /> Restart
             </button>
           </div>
+        </div>
+
+        {/* Active Library Entry Banner */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs dark:border-slate-800 dark:bg-slate-950/60">
+          <div className="flex flex-wrap items-center gap-2">
+            <BookOpen className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+            <span className="rounded bg-indigo-100 px-2 py-0.5 font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+              {customSourceText.trim() ? 'Custom Upload' : activeEntry.category}
+            </span>
+            <span className="font-semibold text-slate-900 dark:text-white">
+              {customSourceText.trim() ? 'Your Custom Passage' : activeEntry.title}
+            </span>
+            {!customSourceText.trim() && (
+              <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                {activeEntry.difficulty}
+              </span>
+            )}
+          </div>
+          <span className="text-slate-500">
+            Library: {PRACTICE_LIBRARY.filter((e) => e.language === lang).length} titles · {seenIds.length}/{poolSize} explored
+          </span>
         </div>
 
         {/* Passage Pane */}
