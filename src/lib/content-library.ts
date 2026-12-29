@@ -313,13 +313,13 @@ const DRILL_BANKS: Record<string, string[]> = {
     'ask', 'dad', 'sad', 'lad', 'fall', 'all', 'salad', 'flask', 'glad', 'half', 'dash', 'gash', 'hash', 'lash', 'jag', 'lag', 'flag', 'glass', 'shall', 'slash', 'fads', 'lads', 'dads',
   ],
   'top-row': [
-    'quit', 'were', 'try', 'you', 'our', 'trip', 'power', 'write', 'quiet', 'type', 'port', 'true', 'wire', 'your', 'tour', 'rope', 'pure', 'poetry', 'query', 'route', 'equip', 'upper', 'tower', 'prior',
+    'quit', 'were', 'try', 'you', 'our', 'trip', 'power', 'write', 'quiet', 'type', 'port', 'true', 'wire', 'your', 'tour', 'rope', 'pure', 'poetry', 'query', 'route', 'equip', 'upper', 'tower', 'prior', 'require', 'report', 'export', 'proper', 'pretty', 'thirty', 'writer', 'pretty', 'quote', 'outer', 'utter', 'error', 'reply', 'entry', 'orbit', 'ivory', 'tower', 'worth', 'youth', 'royal', 'equity', 'output', 'petty', 'troop',
   ],
   'bottom-row': [
-    'zinc', 'box', 'cave', 'van', 'ban', 'man', 'zoom', 'calm', 'exam', 'next', 'move', 'name', 'beam', 'comb', 'navy', 'envy', 'numb', 'vex', 'maze', 'civic', 'cabin', 'venom', 'index', 'exact',
+    'zinc', 'box', 'cave', 'van', 'ban', 'man', 'zoom', 'calm', 'exam', 'next', 'move', 'name', 'beam', 'comb', 'navy', 'envy', 'numb', 'vex', 'maze', 'civic', 'cabin', 'venom', 'index', 'exact', 'zebra', 'mix', 'zero', 'zone', 'voice', 'bench', 'branch', 'combine', 'number', 'common', 'manual', 'member', 'maximum', 'minimum', 'balance', 'confirm', 'submit', 'convex', 'mobile', 'vacuum',
   ],
   'shift-caps': [
-    'India', 'Delhi', 'Mumbai', 'Patna', 'Jaipur', 'Bhopal', 'Lucknow', 'Kanpur', 'Nagpur', 'Pune', 'Surat', 'Indore', 'Thane', 'Agra', 'Nashik', 'Ranchi', 'Kochi', 'Shimla', 'Assam', 'Kerala', 'Punjab', 'Bihar', 'Gujarat',
+    'India', 'Delhi', 'Mumbai', 'Patna', 'Jaipur', 'Bhopal', 'Lucknow', 'Kanpur', 'Nagpur', 'Pune', 'Surat', 'Indore', 'Thane', 'Agra', 'Nashik', 'Ranchi', 'Kochi', 'Shimla', 'Assam', 'Kerala', 'Punjab', 'Bihar', 'Gujarat', 'Rajasthan', 'Monday', 'Tuesday', 'Friday', 'January', 'August', 'December', 'SSC', 'RRB', 'AIIMS', 'LDC', 'JSA', 'DEO', 'CBTST', 'DEST', 'UR', 'OBC', 'EWS', 'New Delhi', 'Uttar Pradesh', 'Madhya Pradesh', 'High Court',
   ],
   'common-words': [
     'the', 'and', 'for', 'that', 'with', 'this', 'from', 'have', 'they', 'will', 'what', 'when', 'make', 'like', 'time', 'just', 'know', 'take', 'into', 'year', 'your', 'good', 'some', 'could', 'them', 'other', 'than', 'then', 'work', 'first', 'well', 'even', 'want', 'give', 'most', 'very', 'after', 'back', 'only', 'over', 'think', 'also', 'come', 'should', 'place', 'world', 'still', 'house', 'small', 'found', 'great', 'right', 'every', 'under', 'never', 'while', 'might', 'story', 'about', 'paper', 'clear', 'check', 'point', 'order', 'state', 'daily', 'learn', 'speed', 'build',
