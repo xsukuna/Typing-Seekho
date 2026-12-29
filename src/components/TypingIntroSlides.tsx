@@ -1,13 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Play } from 'lucide-react';
 
 type FingerId =
   | 'l-pinky'
   | 'l-ring'
   | 'l-middle'
   | 'l-index'
+  | 'l-thumb'
+  | 'r-thumb'
   | 'r-index'
   | 'r-middle'
   | 'r-ring'
@@ -18,189 +20,444 @@ interface IntroSlide {
   highlightKey: string;
   suffix: string;
   activeFinger: FingerId;
+  /** Visual offset of the active fingertip so it lands directly on the target key */
+  reachX?: number;
+  reachY?: number;
   subtext: string;
 }
 
-const PHASE_1_SLIDES: IntroSlide[] = [
-  {
-    prefix: 'Type the',
-    highlightKey: 'f',
-    suffix: 'key using your left index finger.',
-    activeFinger: 'l-index',
-    subtext: 'Rest your left fingers on A S D F and right fingers on J K L ;. Feel the raised bump on F.',
-  },
-  {
-    prefix: 'Type the',
-    highlightKey: 'j',
-    suffix: 'key using your right index finger.',
-    activeFinger: 'r-index',
-    subtext: 'Feel the raised bump on J with your right index finger. Keep both thumbs lightly over Space.',
-  },
-  {
-    prefix: 'Type the',
-    highlightKey: 'd',
-    suffix: 'key using your left middle finger.',
-    activeFinger: 'l-middle',
-    subtext: 'Keep your other fingers resting lightly on the home row—never lift your whole hand.',
-  },
-  {
-    prefix: 'Type the',
-    highlightKey: 'k',
-    suffix: 'key using your right middle finger.',
-    activeFinger: 'r-middle',
-    subtext: 'Tap lightly and return to the home row. Use your right thumb for Spacebar.',
-  },
-];
-
-const PHASE_2_SLIDES: IntroSlide[] = [
-  {
-    prefix: 'Reach up to',
-    highlightKey: 'e',
-    suffix: 'using your left middle finger, then return to D.',
-    activeFinger: 'l-middle',
-    subtext: 'Move only the reaching finger upward, then bring it straight back to the home row.',
-  },
-  {
-    prefix: 'Reach down to',
-    highlightKey: 'c',
-    suffix: 'using your left middle finger, then return to D.',
-    activeFinger: 'l-middle',
-    subtext: 'Keep your eyes on the screen—never look down at the keyboard.',
-  },
-  {
-    prefix: 'Reach down to',
-    highlightKey: 'm',
-    suffix: 'using your right index finger, then return to J.',
-    activeFinger: 'r-index',
-    subtext: 'Accuracy above 95% first will naturally build your speed to 45+ WPM.',
-  },
-];
+const SLIDES_BY_LESSON: Record<string, IntroSlide[]> = {
+  'p1-l1': [
+    {
+      prefix: 'Type the',
+      highlightKey: 'f',
+      suffix: 'key using your left index finger.',
+      activeFinger: 'l-index',
+      subtext: 'Feel the small raised bump on F with your left index finger while your other fingers rest lightly on A, S, D.',
+    },
+    {
+      prefix: 'Type the',
+      highlightKey: 'j',
+      suffix: 'key using your right index finger.',
+      activeFinger: 'r-index',
+      subtext: 'Feel the raised bump on J with your right index finger while your other fingers rest on K, L, ;.',
+    },
+    {
+      prefix: 'Tap the',
+      highlightKey: 'space',
+      suffix: 'bar using your right thumb.',
+      activeFinger: 'r-thumb',
+      subtext: 'Use a gentle downward tap with your right thumb after each word without lifting your wrists.',
+    },
+  ],
+  'p1-l2': [
+    {
+      prefix: 'Type the',
+      highlightKey: 'd',
+      suffix: 'key using your left middle finger.',
+      activeFinger: 'l-middle',
+      subtext: 'Keep your left index anchored on F while your middle finger taps D cleanly.',
+    },
+    {
+      prefix: 'Type the',
+      highlightKey: 'k',
+      suffix: 'key using your right middle finger.',
+      activeFinger: 'r-middle',
+      subtext: 'Keep your right index anchored on J while your middle finger taps K cleanly.',
+    },
+  ],
+  'p1-l3': [
+    {
+      prefix: 'Type the',
+      highlightKey: 's',
+      suffix: 'key using your left ring finger.',
+      activeFinger: 'l-ring',
+      subtext: 'Tap S with your left ring finger without lifting your index or middle fingers off D and F.',
+    },
+    {
+      prefix: 'Type the',
+      highlightKey: 'l',
+      suffix: 'key using your right ring finger.',
+      activeFinger: 'r-ring',
+      subtext: 'Tap L cleanly with your right ring finger and keep your eyes focused on the screen.',
+    },
+  ],
+  'p1-l4': [
+    {
+      prefix: 'Type the',
+      highlightKey: 'a',
+      suffix: 'key using your left pinky finger.',
+      activeFinger: 'l-pinky',
+      subtext: 'Keep your left hand relaxed and press A with the tip of your left little finger.',
+    },
+    {
+      prefix: 'Type the',
+      highlightKey: ';',
+      suffix: 'key using your right pinky finger.',
+      activeFinger: 'r-pinky',
+      subtext: 'Press semicolon (;) with your right little finger, keeping your index finger near J.',
+    },
+  ],
+  'p1-l5': [
+    {
+      prefix: 'Reach right to',
+      highlightKey: 'g',
+      suffix: 'using your left index finger, then return to F.',
+      activeFinger: 'l-index',
+      reachX: 46,
+      reachY: 0,
+      subtext: 'Slide only your left index finger one key inward to G, tap it, and return right back to F.',
+    },
+    {
+      prefix: 'Reach left to',
+      highlightKey: 'h',
+      suffix: 'using your right index finger, then return to J.',
+      activeFinger: 'r-index',
+      reachX: -46,
+      reachY: 0,
+      subtext: 'Slide only your right index finger inward to H, then bring it immediately back to the J bump.',
+    },
+    {
+      prefix: 'Anchor back on',
+      highlightKey: 'f',
+      suffix: 'and J after every reach.',
+      activeFinger: 'l-index',
+      subtext: 'Returning to F and J after G and H keeps your whole hand aligned without looking down.',
+    },
+  ],
+  'p2-l1': [
+    {
+      prefix: 'Reach up to',
+      highlightKey: 'e',
+      suffix: 'using your left middle finger, then return to D.',
+      activeFinger: 'l-middle',
+      reachX: -8,
+      reachY: -44,
+      subtext: 'Extend your left middle finger upward from D to E, then return it right back to D.',
+    },
+    {
+      prefix: 'Reach up to',
+      highlightKey: 'i',
+      suffix: 'using your right middle finger, then return to K.',
+      activeFinger: 'r-middle',
+      reachX: -6,
+      reachY: -44,
+      subtext: 'Extend your right middle finger upward from K to I while J, L, ; stay relaxed on the home row.',
+    },
+    {
+      prefix: 'Reach up to',
+      highlightKey: 'r',
+      suffix: 'using your left index finger, then return to F.',
+      activeFinger: 'l-index',
+      reachX: -8,
+      reachY: -44,
+      subtext: 'Reach up from F to R cleanly, tap once, and return to the F bump.',
+    },
+    {
+      prefix: 'Reach up to',
+      highlightKey: 'u',
+      suffix: 'using your right index finger, then return to J.',
+      activeFinger: 'r-index',
+      reachX: -8,
+      reachY: -44,
+      subtext: 'Reach up from J to U cleanly and return straight to J.',
+    },
+  ],
+  'p2-l2': [
+    {
+      prefix: 'Reach up to',
+      highlightKey: 'q',
+      suffix: 'using your left pinky finger, then return to A.',
+      activeFinger: 'l-pinky',
+      reachX: -10,
+      reachY: -44,
+      subtext: 'Left pinky handles Q (up from A); left ring finger handles W (up from S).',
+    },
+    {
+      prefix: 'Reach up to',
+      highlightKey: 't',
+      suffix: 'using your left index finger, then return to F.',
+      activeFinger: 'l-index',
+      reachX: 38,
+      reachY: -44,
+      subtext: 'Left index stretches diagonally up-right to T, while right index reaches up-left to Y.',
+    },
+    {
+      prefix: 'Reach up to',
+      highlightKey: 'o',
+      suffix: 'using your right ring finger, then return to L.',
+      activeFinger: 'r-ring',
+      reachX: -8,
+      reachY: -44,
+      subtext: 'Right ring finger taps O (up from L) and right pinky taps P (up from ;).',
+    },
+    {
+      prefix: 'Reach up to',
+      highlightKey: 'p',
+      suffix: 'using your right pinky finger, then return to ;.',
+      activeFinger: 'r-pinky',
+      reachX: -10,
+      reachY: -44,
+      subtext: 'Always return your pinky to semicolon (;) so your right hand never drifts.',
+    },
+  ],
+  'p2-l3': [
+    {
+      prefix: 'Reach down to',
+      highlightKey: 'c',
+      suffix: 'using your left middle finger, then return to D.',
+      activeFinger: 'l-middle',
+      reachX: 12,
+      reachY: 42,
+      subtext: 'Curl your left middle finger down-right from D to C while keeping F anchored.',
+    },
+    {
+      prefix: 'Reach down to',
+      highlightKey: 'm',
+      suffix: 'using your right index finger, then return to J.',
+      activeFinger: 'r-index',
+      reachX: 16,
+      reachY: 42,
+      subtext: 'Curl your right index finger down-right from J to M, then return to J.',
+    },
+    {
+      prefix: 'Reach down to',
+      highlightKey: 'v',
+      suffix: 'using your left index finger, then return to F.',
+      activeFinger: 'l-index',
+      reachX: 18,
+      reachY: 42,
+      subtext: 'Left index finger handles V (down from F), while right index handles N (down-left from J).',
+    },
+    {
+      prefix: 'Reach down to',
+      highlightKey: 'n',
+      suffix: 'using your right index finger, then return to J.',
+      activeFinger: 'r-index',
+      reachX: -28,
+      reachY: 42,
+      subtext: 'Move only the index finger to N and return right back to the J bump.',
+    },
+  ],
+  'p2-l4': [
+    {
+      prefix: 'Reach down to',
+      highlightKey: 'z',
+      suffix: 'using your left pinky finger, then return to A.',
+      activeFinger: 'l-pinky',
+      reachX: 12,
+      reachY: 42,
+      subtext: 'Left pinky reaches down to Z (from A); left ring finger reaches down to X (from S).',
+    },
+    {
+      prefix: 'Reach down to',
+      highlightKey: 'x',
+      suffix: 'using your left ring finger, then return to S.',
+      activeFinger: 'l-ring',
+      reachX: 12,
+      reachY: 42,
+      subtext: 'Keep your wrist steady—curl just the ring finger downward to X.',
+    },
+    {
+      prefix: 'Reach down to',
+      highlightKey: 'b',
+      suffix: 'using your left index finger, then return to F.',
+      activeFinger: 'l-index',
+      reachX: 54,
+      reachY: 42,
+      subtext: 'Left index stretches down-right to B, then returns to F before the next word.',
+    },
+  ],
+  'p2-l5': [
+    {
+      prefix: 'Reach up to',
+      highlightKey: 'e',
+      suffix: 'and return smoothly to Home Row.',
+      activeFinger: 'l-middle',
+      reachX: -8,
+      reachY: -44,
+      subtext: 'Combined words mix top, home, and bottom rows—return to A S D F / J K L ; after each reach.',
+    },
+    {
+      prefix: 'Reach down to',
+      highlightKey: 'c',
+      suffix: 'without looking at your hands.',
+      activeFinger: 'l-middle',
+      reachX: 12,
+      reachY: 42,
+      subtext: 'Trust the bumps on F and J whenever you transition from top row to bottom row.',
+    },
+    {
+      prefix: 'Keep anchored on',
+      highlightKey: 'f',
+      suffix: 'and J to hit 15+ WPM cleanly.',
+      activeFinger: 'l-index',
+      subtext: 'Accuracy above 95% first will naturally build your rhythm across all three rows.',
+    },
+  ],
+};
 
 const KEYBOARD_ROWS = [
-  ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
-  ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';'],
-  ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/'],
+  { offset: 'pl-0', keys: ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'] },
+  { offset: 'pl-4', keys: ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';'] },
+  { offset: 'pl-10', keys: ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/'] },
 ];
 
-function HandOverlaySVG({ activeFinger }: { activeFinger: FingerId }) {
-  const strokeFor = (f: FingerId) => (activeFinger === f ? '#2563eb' : '#64748b');
-  const widthFor = (f: FingerId) => (activeFinger === f ? 2.6 : 1.5);
-  const fillFor = (f: FingerId) =>
-    activeFinger === f ? 'rgba(37, 99, 235, 0.14)' : 'transparent';
+const HOME_KEYS = new Set(['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';']);
+
+function HandOverlaySVG({
+  activeFinger,
+  reachX = 0,
+  reachY = 0,
+}: {
+  activeFinger: FingerId;
+  reachX?: number;
+  reachY?: number;
+}) {
+  const is = (f: FingerId) => activeFinger === f;
+  const strokeFor = (f: FingerId) => (is(f) ? '#0284c7' : '#64748b');
+  const widthFor = (f: FingerId) => (is(f) ? 2.8 : 1.45);
+  const fillFor = (f: FingerId) => (is(f) ? 'rgba(14, 165, 233, 0.16)' : 'transparent');
+  const transformFor = (f: FingerId) =>
+    is(f) && (reachX !== 0 || reachY !== 0)
+      ? `translate(${reachX * 0.65}px, ${reachY * 0.65}px)`
+      : undefined;
 
   return (
     <svg
-      viewBox="0 0 640 280"
+      viewBox="0 0 640 285"
       className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-full w-full"
       aria-hidden="true"
     >
       {/* LEFT HAND — continuous realistic line-art matching reference */}
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        {/* Outer hand & wrist silhouette */}
+        {/* Wrist, outer pinky side, thumb & inner palm */}
         <path
-          d="M 86 280
-             C 96 244, 108 208, 114 176
-             C 118 152, 126 118, 136 96
-             C 142 84, 156 84, 160 98
-             C 164 82, 180 78, 188 92
-             C 194 74, 212 72, 218 90
-             C 226 76, 244 80, 246 98
-             C 248 118, 240 148, 234 166
+          d="M 86 285
+             C 96 248, 108 212, 114 178
+             C 117 162, 120 144, 124 130"
+          stroke="#64748b"
+          strokeWidth="1.45"
+        />
+        <path
+          d="M 234 166
              C 242 152, 254 140, 264 142
              C 272 144, 272 162, 264 184
-             C 256 206, 246 226, 224 246
-             L 196 280"
+             C 256 206, 246 228, 224 248
+             L 196 285"
           stroke="#64748b"
-          strokeWidth="1.5"
+          strokeWidth="1.45"
         />
-        {/* Inner finger separation lines */}
-        <path d="M 160 98 C 156 122, 150 144, 146 164" stroke="#64748b" strokeWidth="1.4" />
-        <path d="M 188 92 C 184 118, 178 144, 172 166" stroke="#64748b" strokeWidth="1.4" />
-        <path d="M 218 90 C 214 118, 206 146, 198 172" stroke="#64748b" strokeWidth="1.4" />
+        {/* Left Thumb highlight if active */}
+        {is('l-thumb') && (
+          <path
+            d="M 234 166 C 242 152, 254 140, 264 142 C 272 144, 272 162, 264 184"
+            fill="rgba(14, 165, 233, 0.16)"
+            stroke="#0284c7"
+            strokeWidth="2.8"
+          />
+        )}
 
-        {/* Active finger highlight overlays */}
+        {/* Left Pinky (A) */}
         <path
-          d="M 122 152 C 128 124, 134 102, 138 94 C 144 84, 156 86, 158 100 L 146 164"
+          d="M 124 130 C 128 110, 134 96, 140 90 C 148 84, 158 86, 160 100 L 146 164"
+          style={{ transform: transformFor('l-pinky'), transition: 'transform 220ms ease' }}
           fill={fillFor('l-pinky')}
           stroke={strokeFor('l-pinky')}
           strokeWidth={widthFor('l-pinky')}
-          opacity={activeFinger === 'l-pinky' ? 1 : 0}
         />
+
+        {/* Left Ring (S) */}
         <path
-          d="M 146 164 L 160 98 C 164 82, 180 78, 188 92 L 172 166"
+          d="M 146 164 L 160 100 C 164 82, 180 78, 188 92 L 172 166"
+          style={{ transform: transformFor('l-ring'), transition: 'transform 220ms ease' }}
           fill={fillFor('l-ring')}
           stroke={strokeFor('l-ring')}
           strokeWidth={widthFor('l-ring')}
-          opacity={activeFinger === 'l-ring' ? 1 : 0}
         />
+
+        {/* Left Middle (D) */}
         <path
           d="M 172 166 L 188 92 C 194 74, 212 72, 218 90 L 198 172"
+          style={{ transform: transformFor('l-middle'), transition: 'transform 220ms ease' }}
           fill={fillFor('l-middle')}
           stroke={strokeFor('l-middle')}
           strokeWidth={widthFor('l-middle')}
-          opacity={activeFinger === 'l-middle' ? 1 : 0}
         />
+
+        {/* Left Index (F) */}
         <path
           d="M 198 172 L 218 90 C 226 76, 244 80, 246 98 C 248 118, 240 148, 232 170"
+          style={{ transform: transformFor('l-index'), transition: 'transform 220ms ease' }}
           fill={fillFor('l-index')}
           stroke={strokeFor('l-index')}
           strokeWidth={widthFor('l-index')}
-          opacity={activeFinger === 'l-index' ? 1 : 0}
         />
       </g>
 
       {/* RIGHT HAND — mirrored continuous realistic line-art */}
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        {/* Outer hand & wrist silhouette */}
+        {/* Wrist, outer pinky side, thumb & inner palm */}
         <path
-          d="M 554 280
-             C 544 244, 532 208, 526 176
-             C 522 152, 514 118, 504 96
-             C 498 84, 484 84, 480 98
-             C 476 82, 460 78, 452 92
-             C 446 74, 428 72, 422 90
-             C 414 76, 396 80, 394 98
-             C 392 118, 400 148, 406 166
+          d="M 554 285
+             C 544 248, 532 212, 526 178
+             C 523 162, 520 144, 516 130"
+          stroke="#64748b"
+          strokeWidth="1.45"
+        />
+        <path
+          d="M 406 166
              C 398 152, 386 140, 376 142
              C 368 144, 368 162, 376 184
-             C 384 206, 394 226, 416 246
-             L 444 280"
+             C 384 206, 394 228, 416 248
+             L 444 285"
           stroke="#64748b"
-          strokeWidth="1.5"
+          strokeWidth="1.45"
         />
-        {/* Inner finger separation lines */}
-        <path d="M 480 98 C 484 122, 490 144, 494 164" stroke="#64748b" strokeWidth="1.4" />
-        <path d="M 452 92 C 456 118, 462 144, 468 166" stroke="#64748b" strokeWidth="1.4" />
-        <path d="M 422 90 C 426 118, 434 146, 442 172" stroke="#64748b" strokeWidth="1.4" />
+        {/* Right Thumb highlight if active (Spacebar) */}
+        {is('r-thumb') && (
+          <path
+            d="M 406 166 C 398 152, 386 140, 376 142 C 368 144, 368 162, 376 184 C 382 198, 388 212, 400 226"
+            fill="rgba(14, 165, 233, 0.18)"
+            stroke="#0284c7"
+            strokeWidth="2.8"
+          />
+        )}
 
-        {/* Active finger highlight overlays */}
+        {/* Right Index (J) */}
         <path
           d="M 442 172 L 422 90 C 414 76, 396 80, 394 98 C 392 118, 400 148, 408 170"
+          style={{ transform: transformFor('r-index'), transition: 'transform 220ms ease' }}
           fill={fillFor('r-index')}
           stroke={strokeFor('r-index')}
           strokeWidth={widthFor('r-index')}
-          opacity={activeFinger === 'r-index' ? 1 : 0}
         />
+
+        {/* Right Middle (K) */}
         <path
           d="M 468 166 L 452 92 C 446 74, 428 72, 422 90 L 442 172"
+          style={{ transform: transformFor('r-middle'), transition: 'transform 220ms ease' }}
           fill={fillFor('r-middle')}
           stroke={strokeFor('r-middle')}
           strokeWidth={widthFor('r-middle')}
-          opacity={activeFinger === 'r-middle' ? 1 : 0}
         />
+
+        {/* Right Ring (L) */}
         <path
-          d="M 494 164 L 480 98 C 476 82, 460 78, 452 92 L 468 166"
+          d="M 494 164 L 480 100 C 476 82, 460 78, 452 92 L 468 166"
+          style={{ transform: transformFor('r-ring'), transition: 'transform 220ms ease' }}
           fill={fillFor('r-ring')}
           stroke={strokeFor('r-ring')}
           strokeWidth={widthFor('r-ring')}
-          opacity={activeFinger === 'r-ring' ? 1 : 0}
         />
+
+        {/* Right Pinky (;) */}
         <path
-          d="M 518 152 C 512 124, 506 102, 502 94 C 496 84, 484 86, 482 100 L 494 164"
+          d="M 516 130 C 512 110, 506 96, 500 90 C 492 84, 482 86, 480 100 L 494 164"
+          style={{ transform: transformFor('r-pinky'), transition: 'transform 220ms ease' }}
           fill={fillFor('r-pinky')}
           stroke={strokeFor('r-pinky')}
           strokeWidth={widthFor('r-pinky')}
-          opacity={activeFinger === 'r-pinky' ? 1 : 0}
         />
       </g>
     </svg>
@@ -209,26 +466,29 @@ function HandOverlaySVG({ activeFinger }: { activeFinger: FingerId }) {
 
 export function TypingIntroSlides({
   phase,
+  lessonKey,
   onDone,
 }: {
   phase: 1 | 2;
+  lessonKey: string;
   onDone: () => void;
 }) {
-  const slides = phase === 1 ? PHASE_1_SLIDES : PHASE_2_SLIDES;
+  const defaultSlides = phase === 1 ? SLIDES_BY_LESSON['p1-l1'] : SLIDES_BY_LESSON['p2-l1'];
+  const slides = SLIDES_BY_LESSON[lessonKey] ?? defaultSlides;
   const [index, setIndex] = useState(0);
-  const slide = slides[index];
-  const isLast = index === slides.length - 1;
+  const slide = slides[Math.min(index, slides.length - 1)];
+  const isLast = index >= slides.length - 1;
 
   return (
     <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-8 shadow-md dark:border-slate-800 dark:bg-slate-900">
       <div className="flex items-center justify-between text-xs text-slate-500">
-        <span className="font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
+        <span className="font-semibold uppercase tracking-wide text-blue-600 dark:text-blue-400">
           Phase {phase} Finger Guide · Slide {index + 1} of {slides.length}
         </span>
         <button
           type="button"
           onClick={onDone}
-          className="font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-300"
+          className="font-semibold text-slate-600 hover:text-blue-600 dark:text-slate-300"
         >
           Skip →
         </button>
@@ -238,7 +498,7 @@ export function TypingIntroSlides({
       <div className="mt-6 text-center">
         <h2 className="flex flex-wrap items-center justify-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
           <span>{slide.prefix}</span>
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 font-mono text-lg font-bold text-white shadow-sm">
+          <span className="inline-flex min-w-[2.25rem] items-center justify-center rounded-lg bg-blue-600 px-2.5 py-1 font-mono text-lg font-bold text-white shadow-sm">
             {slide.highlightKey}
           </span>
           <span>{slide.suffix}</span>
@@ -249,22 +509,33 @@ export function TypingIntroSlides({
       </div>
 
       {/* Keyboard + Overlaid Transparent Hands */}
-      <div className="relative mx-auto mt-6 max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 px-5 pt-6 pb-20 dark:border-slate-800 dark:bg-slate-950">
-        <div className="space-y-2">
+      <div className="relative mx-auto mt-6 max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-slate-100/70 px-5 pt-6 pb-20 dark:border-slate-800 dark:bg-slate-950">
+        <div className="space-y-1.5">
+          {/* Subtle Number Row (like reference background keyboard) */}
+          <div className="flex justify-center gap-1.5">
+            {Array.from({ length: 11 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-9 w-10 rounded-md border border-slate-200/80 bg-white/50 dark:border-slate-800 dark:bg-slate-900/50"
+              />
+            ))}
+          </div>
+
+          {/* Letter Rows */}
           {KEYBOARD_ROWS.map((row, rIdx) => (
-            <div key={rIdx} className="flex justify-center gap-1.5">
-              {row.map((key) => {
+            <div key={rIdx} className={`flex justify-center gap-1.5 ${row.offset}`}>
+              {row.keys.map((key) => {
                 const active = key === slide.highlightKey;
-                const isHome = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';'].includes(key);
+                const isHome = HOME_KEYS.has(key);
                 return (
                   <div
                     key={key}
-                    className={`flex h-11 w-11 items-center justify-center rounded-lg border font-mono text-sm font-bold transition ${
+                    className={`flex h-10 w-10 items-center justify-center rounded-md border font-mono text-sm font-semibold transition ${
                       active
                         ? 'border-blue-600 bg-blue-600 text-white shadow-md'
                         : isHome
-                        ? 'border-slate-300 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
-                        : 'border-slate-200 bg-white/70 text-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-500'
+                        ? 'border-slate-300 bg-white/80 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                        : 'border-slate-200/80 bg-white/50 text-slate-400 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-500'
                     }`}
                   >
                     {isHome || active ? key : ''}
@@ -273,19 +544,47 @@ export function TypingIntroSlides({
               })}
             </div>
           ))}
+
+          {/* Spacebar Row */}
+          <div className="flex justify-center pt-0.5">
+            <div
+              className={`flex h-9 w-64 items-center justify-center rounded-md border font-mono text-xs font-semibold transition ${
+                slide.highlightKey === 'space'
+                  ? 'border-blue-600 bg-blue-600 text-white shadow-md'
+                  : 'border-slate-200/80 bg-white/60 text-slate-400 dark:border-slate-800 dark:bg-slate-900/60'
+              }`}
+            >
+              {slide.highlightKey === 'space' ? 'SPACE' : ''}
+            </div>
+          </div>
         </div>
 
-        <HandOverlaySVG activeFinger={slide.activeFinger} />
+        <HandOverlaySVG
+          activeFinger={slide.activeFinger}
+          reachX={slide.reachX}
+          reachY={slide.reachY}
+        />
       </div>
 
       <div className="mt-6 flex items-center justify-between">
-        <button
-          type="button"
-          onClick={onDone}
-          className="text-xs font-semibold text-slate-500 hover:text-indigo-600 dark:text-slate-400"
-        >
-          Skip →
-        </button>
+        <div className="flex items-center gap-3">
+          {index > 0 && (
+            <button
+              type="button"
+              onClick={() => setIndex((i) => Math.max(0, i - 1))}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Prev
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onDone}
+            className="text-xs font-semibold text-slate-500 hover:text-blue-600 dark:text-slate-400"
+          >
+            Skip →
+          </button>
+        </div>
 
         {isLast ? (
           <button

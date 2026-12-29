@@ -191,7 +191,11 @@ function LearnSessionInner() {
   if (showIntro && introPhase !== null) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-8">
-        <TypingIntroSlides phase={introPhase} onDone={() => setShowIntro(false)} />
+        <TypingIntroSlides
+          phase={introPhase}
+          lessonKey={lessonKey}
+          onDone={() => setShowIntro(false)}
+        />
       </div>
     );
   }
@@ -301,6 +305,15 @@ function LearnSessionInner() {
             >
               <RotateCcw className="h-3.5 w-3.5" /> Restart
             </button>
+            {introPhase !== null && (
+              <button
+                type="button"
+                onClick={() => setShowIntro(true)}
+                className="inline-flex items-center gap-1 rounded-lg border border-blue-300 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-300"
+              >
+                Finger Guide
+              </button>
+            )}
           </div>
         </div>
 
