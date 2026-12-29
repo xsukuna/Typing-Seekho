@@ -318,6 +318,9 @@ const DRILL_BANKS: Record<string, string[]> = {
   'bottom-row': [
     'zinc', 'box', 'cave', 'van', 'ban', 'man', 'zoom', 'calm', 'exam', 'next', 'move', 'name', 'beam', 'comb', 'navy', 'envy', 'numb', 'vex', 'maze', 'civic', 'cabin', 'venom', 'index', 'exact', 'zebra', 'mix', 'zero', 'zone', 'voice', 'bench', 'branch', 'combine', 'number', 'common', 'manual', 'member', 'maximum', 'minimum', 'balance', 'confirm', 'submit', 'convex', 'mobile', 'vacuum',
   ],
+  'combined-rows': [
+    'combine', 'power', 'next', 'write', 'calm', 'export', 'branch', 'confirm', 'number', 'member', 'verify', 'compute', 'provide', 'welcome', 'outcome', 'venture', 'improve', 'connect', 'context', 'convert', 'network', 'browser', 'monitor', 'minimum', 'maximum', 'balance', 'percent', 'project', 'promote', 'prepare', 'extreme', 'example', 'examine', 'execute', 'victory', 'journey', 'century', 'quality', 'require', 'request',
+  ],
   'shift-caps': [
     'India', 'Delhi', 'Mumbai', 'Jaipur', 'Bhopal', 'Lucknow', 'Pune', 'Kochi', 'Shimla', 'Assam', 'Kerala', 'Punjab', 'Bihar', 'Gujarat', 'Rajasthan', 'Odisha', 'Sikkim', 'Ladakh', 'Varanasi', 'Bengaluru', 'Hyderabad', 'Kolkata', 'Chennai', 'Ganga', 'Yamuna', 'Himalaya', 'Monday', 'Wednesday', 'Friday', 'January', 'August', 'December',
     'Aarav', 'Ananya', 'Vikram', 'Priya', 'Rohan', 'Meera', 'Kabir', 'Neha', 'Arjun', 'Kavita', 'Siddharth', 'Pooja', 'Aditya', 'Ritu', 'Nikhil', 'Shreya',
@@ -354,6 +357,7 @@ function detectDrillKey(title: string, basePrompt: string): string | null {
   if (hay.includes('left hand home row') || hay.includes('asdf fdsa')) return 'home-left';
   if (hay.includes('right hand home row') || hay.includes('jkl; ;lkj')) return 'home-right';
   if (hay.includes('home row') || hay.includes('key lab') || hay.includes('blind keys')) return 'home-full';
+  if (hay.includes('combined top')) return 'combined-rows';
   if (hay.includes('top row')) return 'top-row';
   if (hay.includes('bottom row')) return 'bottom-row';
   if (hay.includes('shift') || hay.includes('capital')) return 'shift-caps';
