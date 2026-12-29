@@ -46,6 +46,7 @@ export default function FreeStudioPage() {
   const [category, setCategory] = useState<'All' | PracticeCategory>('All');
   const [hindiLayout, setHindiLayout] = useState<HindiLayoutId>('mangal-remington-gail');
   const [targetKd, setTargetKd] = useState<number>(8000);
+  const [wholeChapter, setWholeChapter] = useState<boolean>(true);
   const [customKdInput, setCustomKdInput] = useState<string>('8000');
 
   const [timerEnabled, setTimerEnabled] = useState<boolean>(false);
@@ -83,9 +84,10 @@ export default function FreeStudioPage() {
       buildPracticePassage({
         entry: activeEntry,
         targetKd,
+        wholeChapter,
         customText: customSourceText,
       }),
-    [activeEntry, targetKd, customSourceText]
+    [activeEntry, targetKd, wholeChapter, customSourceText]
   );
 
   const clearTypingState = useCallback(() => {
@@ -326,20 +328,35 @@ export default function FreeStudioPage() {
           </select>
         )}
 
-        {/* KD Length */}
+        {/* KD Length / Whole Chapter */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-semibold text-slate-500">Length (KD):</span>
+          <span className="text-xs font-semibold text-slate-500">Length:</span>
+          <button
+            type="button"
+            onClick={() => {
+              setWholeChapter(true);
+              resetSession(false);
+            }}
+            className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
+              wholeChapter
+                ? 'bg-emerald-600 text-white'
+                : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+            }`}
+          >
+            Full Chapter
+          </button>
           {[5000, 8000, 10000, 15000, 50000].map((kd) => (
             <button
               key={kd}
               type="button"
               onClick={() => {
+                setWholeChapter(false);
                 setTargetKd(kd);
                 setCustomKdInput(String(kd));
-                resetSession();
+                resetSession(false);
               }}
               className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
-                targetKd === kd
+                !wholeChapter && targetKd === kd
                   ? 'bg-slate-900 text-white dark:bg-indigo-600'
                   : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
               }`}
@@ -360,8 +377,9 @@ export default function FreeStudioPage() {
             onClick={() => {
               const n = parseInt(customKdInput, 10);
               if (n >= 100 && n <= 50000) {
+                setWholeChapter(false);
                 setTargetKd(n);
-                resetSession();
+                resetSession(false);
               }
             }}
             className="rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-indigo-700"
@@ -532,7 +550,7 @@ export default function FreeStudioPage() {
           onCopy={(e) => e.preventDefault()}
           onCut={(e) => e.preventDefault()}
           onContextMenu={(e) => e.preventDefault()}
-          className={`mt-4 max-h-60 select-none overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono leading-relaxed dark:border-slate-800 dark:bg-slate-950 ${
+          className={`mt-4 max-h-60 select-none overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono leading-relaxed dark:border-slate-800 dark:bg-slate-950 ${
             boldText ? 'font-bold' : 'font-normal'
           }`}
         >

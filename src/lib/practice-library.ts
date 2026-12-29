@@ -1,7 +1,8 @@
-// Rich Practice Center Library: 240 distinct titled essays, stories, literature,
-// history, geography, polity, economy, science, and governance entries.
-// Supports lengths from 100 to 50,000 KD (including 8k, 15k, 50k presets) with
-// unseen-entry rotation so clicking "New Text" always delivers a fresh topic.
+// Practice Center Full-Chapter Library: 252 complete, cohesive chapters & stories
+// (212 English + 40 Hindi) across History, Geography, Polity, Literature, Stories,
+// Economy, Science, Essays, and Governance. Every entry is structured as one complete
+// readable chapter from opening to conclusion so learners can finish a whole story
+// or chapter in one sitting without jarring mid-topic jumps or repeating lines.
 
 export type PracticeCategory =
   | 'History'
@@ -21,6 +22,7 @@ export interface PracticeEntry {
   language: 'en' | 'hi';
   difficulty: 'easy' | 'medium' | 'hard';
   paragraphs: string[];
+  fullLengthChars: number;
 }
 
 export const PRACTICE_CATEGORIES: PracticeCategory[] = [
@@ -35,7 +37,19 @@ export const PRACTICE_CATEGORIES: PracticeCategory[] = [
   'Governance',
 ];
 
-const CATEGORY_CORPUS: Record<PracticeCategory, { titles: string[]; paragraphs: string[] }> = {
+interface CategoryBlueprint {
+  titles: string[];
+  sections: {
+    intro: (title: string) => string[];
+    context: (title: string) => string[];
+    details: (title: string) => string[];
+    impact: (title: string) => string[];
+    reflection: (title: string) => string[];
+    conclusion: (title: string) => string[];
+  };
+}
+
+const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
   History: {
     titles: [
       'The Urban Planning of the Indus Valley Civilization',
@@ -67,16 +81,32 @@ const CATEGORY_CORPUS: Record<PracticeCategory, { titles: string[]; paragraphs: 
       'The Quit India Movement of 1942',
       'Independence, Integration of States, and New Beginnings',
     ],
-    paragraphs: [
-      'Archaeological excavations across the northwestern plains revealed cities built on disciplined grids, covered brick drains, and raised citadels. Such careful municipal organization suggests a remarkably stable civic authority capable of coordinating standardized weights, kiln-fired bricks, and long-distance riverine trade centuries before classical empires appeared.',
-      'Inscriptions carved onto stone pillars and rock faces served as the earliest public broadcasts of moral governance. Rather than boasting solely of military conquests, certain proclamations emphasized compassion toward travellers, shaded banyan avenues, veterinary care, and mutual respect among differing philosophical traditions.',
-      'Along the southern coastline, merchant guilds financed sturdy ocean-going vessels loaded with pepper, pearls, cardamom, and fine cotton muslin. Ports exchanged goods with Roman mariners, Arabian traders, and Southeast Asian kingdoms, creating cosmopolitan harbours where languages, scripts, and architectural motifs blended effortlessly.',
-      'Centuries before printing presses transformed Europe, monastic universities attracted scholars from distant valleys and across high mountain passes. Students debated logic, grammar, astronomy, medicine, and ethics in open courtyards, preserving fragile palm-leaf manuscripts through careful copying and disciplined memorization.',
-      'Medieval agrarian administration depended heavily on accurate land surveys, soil classification, and standardized silver coinage. Roadways lined with rest houses, wells, and milestone markers accelerated both imperial dispatches and ordinary merchant caravans across the Indo-Gangetic plains.',
-      'During the nineteenth century, printing presses, vernacular newspapers, and reformist societies widened public debate. Educators championed schools for girls, opposed rigid social barriers, and translated modern scientific treatises into regional languages, laying the intellectual groundwork for a democratic awakening.',
-      'The freedom struggle united villagers, artisans, lawyers, poets, and students around shared moral discipline. Peaceful marches, boycotts of imported cloth, and hand-spun khadi transformed abstract political demands into an everyday household commitment that resonated across linguistic and regional boundaries.',
-      'Following independence, the peaceful integration of hundreds of princely states into a single federal union demanded extraordinary diplomacy, firmness, and administrative foresight. Reorganizing railways, courts, and civil services laid the practical foundation on which modern constitutional institutions stand.',
-    ],
+    sections: {
+      intro: (t) => [
+        `Chapter: ${t}. Historians studying the long arc of Indian civilization often pause over ${t} because it reveals how communities organized daily life, authority, and shared ideals during a decisive era. Rather than unfolding as a single isolated event, it emerged gradually from geography, trade, leadership, and the quiet resilience of ordinary households.`,
+        `When we examine ${t} through inscriptions, travel accounts, archaeological remains, and preserved manuscripts, a surprisingly vivid picture comes into view. Markets buzzed with artisans and merchants, assemblies debated local disputes, and administrators recorded taxes, weights, and public works with painstaking care.`,
+      ],
+      context: (t) => [
+        `Every chapter in history is shaped by the world immediately preceding it. In the case of ${t}, shifting river courses, evolving agricultural techniques, and expanding trade networks created both fresh opportunities and demanding tests for rulers and citizens alike.`,
+        `Before long-distance communications existed, information moved along dusty highways, caravan tracks, and coastal sea lanes. Couriers, pilgrims, and merchant guilds carried not only goods and coins, but also new scripts, medicinal knowledge, astronomical tables, and philosophical arguments between distant regions.`,
+      ],
+      details: (t) => [
+        `A closer look at ${t} highlights the practical institutions that sustained it over generations. Standardized procedures, reliable record-keeping, and clear lines of responsibility allowed complex undertakings—whether granaries, irrigation tanks, dockyards, or reform societies—to endure beyond the lifetime of a single founder.`,
+        `At the same time, cultural life flourished alongside administration. Stone masons, weavers, metallurgists, poets, and teachers lent recognizable texture to the period. Their surviving works remind us that prosperity was measured not merely by treasury ledgers, but by learning, craftsmanship, and civic grace.`,
+        `Sources describing ${t} also capture moments of spirited disagreement and adaptation. Reformers questioned rigid habits, local councils negotiated fair levies, and ordinary families adjusted courageously whenever droughts, conflicts, or shifting political borders reshaped their routines.`,
+      ],
+      impact: (t) => [
+        `The lasting influence of ${t} reached far beyond its own century. Ideas tested during this phase—such as moral governance, municipal sanitation, decentralized guilds, or peaceful collective action—reappeared in later legal codes, educational curricula, and public movements across the subcontinent.`,
+        `For modern students preparing for competitive examinations, understanding ${t} connects scattered dates into a coherent story of cause and effect. Seeing why institutions rose, where they faltered, and how people rebuilt makes historical memory both sharper and more meaningful.`,
+      ],
+      reflection: (t) => [
+        `Archives and museums preserve the fragile threads connecting our desks today with the thinkers behind ${t}. Each copper-plate grant, faded newspaper editorial, or carved pillar edict began as a written record drafted carefully by a scribe or clerk who understood the importance of accuracy.`,
+        `Even centuries later, the discipline required to copy manuscripts cleanly without omitting a word mirrors the precision expected in modern administrative typing. Patient attention to spelling, names, and dates protects historical truth from quiet distortion.`,
+      ],
+      conclusion: (t) => [
+        `In summary, ${t} stands as a compelling chapter of continuity and renewal. By studying how earlier generations balanced ambition with responsibility, we gain clearer judgement, steadier civic awareness, and deeper appreciation for the living heritage around us.`,
+      ],
+    },
   },
   Geography: {
     titles: [
@@ -107,15 +137,31 @@ const CATEGORY_CORPUS: Record<PracticeCategory, { titles: string[]; paragraphs: 
       'Urban Heat Islands and Green Corridors',
       'Watershed Management in Semi-Arid Districts',
     ],
-    paragraphs: [
-      'Rising abruptly from the northern plains, the youngest fold mountain system on Earth acts simultaneously as a climatic barrier and a freshwater reservoir. Glacial meltwaters feed perennial rivers throughout dry spring months, while icy ridges shield the subcontinent from bitter Central Asian winter winds.',
-      'Seasonal reversal of wind direction drives the agricultural calendar across nearly a billion lives. As intense summer sunlight warms the interior plateau, low-pressure troughs draw moisture-laden maritime air across the Arabian Sea and the Bay of Bengal, releasing dramatic orographic rainfall along steep coastal escarpments.',
-      'Black cotton soils derived from ancient volcanic lava flows retain moisture remarkably well during prolonged dry spells. During summer heat they develop deep surface cracks that naturally aerate the root zone, earning them a reputation for sustaining hardy fibre crops across central and western plateaus.',
-      'Where mighty rivers slow down to meet the sea, suspended silt settles into shifting islands criss-crossed by tidal creeks. Salt-tolerant mangrove roots anchor these muddy banks against cyclone surges, sheltering juvenile fish, crab nurseries, and rare coastal predators inside dense emerald canopies.',
-      'Rift valleys formed by ancient crustal faulting channel certain rivers westward between parallel sandstone ridges. Unlike the broad deltas along the eastern coast, these swift channels carve narrow gorges through basalt hills and empty through wide tidal estuaries into the Arabian Sea.',
-      'Understanding local topography prevents costly planning mistakes. Builders who map natural drainage contours, flood-prone meanders, and permeable recharge zones protect towns from cloudbursts while conserving precious aquifers for prolonged dry seasons.',
-      'Across high-altitude cold deserts, thin air and minimal cloud cover create sharp swings between crisp sunlit afternoons and freezing nights. Traditional stone architecture, thick mud walls, and south-facing glass windows capture scarce solar warmth throughout long winter months.',
-    ],
+    sections: {
+      intro: (t) => [
+        `Chapter: ${t}. Geography is never merely a list of names printed across an atlas page; it is the living stage on which climate, agriculture, settlement, and trade unfold every single day. Examining ${t} helps explain why certain valleys teem with orchards while neighbouring plateaus specialize in minerals, grazing, or renewable energy.`,
+        `From satellite imagery to field surveys, scientists observe how rock structures, elevation, wind belts, and seasonal moisture interact continuously across ${t}. Even modest changes in slope or rainfall can transform soil fertility, forest cover, and river behaviour within just a few kilometres.`,
+      ],
+      context: (t) => [
+        `Millions of years of tectonic motion, erosion, and deposition shaped the landforms associated with ${t}. Moving crustal plates crumpled ancient seabeds into towering peaks, fractured hard crystalline shields into rift valleys, and spread fine mineral-rich silt across vast flat plains.`,
+        `Climate reinforces these physical foundations season after season. Intense summer heating creates shifting pressure belts that pull moist maritime winds far inland, while high ridges force rising air to cool and release torrential rain along windward slopes.`,
+      ],
+      details: (t) => [
+        `A field study of ${t} highlights how closely vegetation and wildlife adapt to local conditions. In humid evergreen belts, dense multi-tiered canopies hold moisture throughout the year; in drier zones, deep-rooted shrubs, thorny trees, and seasonal grasses conserve every precious drop of rainwater.`,
+        `Soils tell their own quiet story. Alluvial plains replenish nutrients after gentle floods, volcanic black soils retain water across long dry summers, and porous laterite caps develop under alternating heavy rains and warm sunshine. Farmers align crop calendars directly with these natural rhythms.`,
+        `Human engineering works best when it respects ${t}. Check dams, contour bunding, mangrove buffers, and shaded urban greenways reduce flood damage during cloudbursts while quietly recharging underground aquifers needed during late spring heatwaves.`,
+      ],
+      impact: (t) => [
+        `Economic life depends intimately on the patterns described in ${t}. Highway alignments, railway bridges, port harbours, power corridors, and water pipelines all follow terrain contours carefully mapped by surveyors and geographers.`,
+        `As global weather patterns grow more variable, accurate observation of ${t} becomes essential for disaster preparedness. Early warnings for cyclones, landslides, river surges, and heatwaves save lives and protect rural livelihoods across vulnerable districts.`,
+      ],
+      reflection: (t) => [
+        `Every village well, mountain pass, and coastal estuary connected with ${t} reflects centuries of local ecological wisdom. Traditional stepwells, stone terraces, and rainwater tanks show how communities thrived within natural limits rather than fighting blindly against them.`,
+      ],
+      conclusion: (t) => [
+        `Ultimately, ${t} reminds us that landforms, climate, water, and human society form one interconnected system. Careful stewardship today ensures that fertile plains, living rivers, and balanced ecosystems remain abundant for future generations.`,
+      ],
+    },
   },
   Polity: {
     titles: [
@@ -146,15 +192,31 @@ const CATEGORY_CORPUS: Record<PracticeCategory, { titles: string[]; paragraphs: 
       'Special Provisions for Scheduled Tribes and Regions',
       'Citizenship Laws and Constitutional Principles',
     ],
-    paragraphs: [
-      'Drafted over nearly three years of thorough debate, the supreme law of the land blends parliamentary accountability with an independent judiciary and written protections for individual dignity. Every clause reflects deliberate compromises aimed at balancing national unity with rich regional, linguistic, and cultural diversity.',
-      'Fundamental Rights act as enforceable limits on state action, guaranteeing equality before the law, freedom of speech and assembly, protection against exploitation, and freedom of conscience. When any right is infringed, citizens may approach high courts or the apex court directly for constitutional writs.',
-      'While Directive Principles are non-justiciable guidelines, they articulate an ambitious social vision: fair livelihoods, equal justice, free primary education, public health, environmental protection, and decentralized village governance. Courts and legislatures routinely read them alongside enforceable rights to shape balanced public policy.',
-      'A healthy legislature depends on structured debate, committee scrutiny, and financial oversight. Before public funds are withdrawn from the Consolidated Fund, elected representatives examine departmental demands, question ministers on delivery outcomes, and vote on appropriations transparently on the floor of the House.',
-      'Decentralized local self-government brings democratic decision-making directly to the doorstep of villages and municipal wards. Regular local elections, reserved representation for women and marginalized communities, and transparent gram sabha meetings transform distant policy into tangible neighbourhood improvements.',
-      'Independent constitutional bodies—auditors, election authorities, finance commissions, and public service commissions—serve as vital shock absorbers. Insulated from day-to-day partisan pressure, they uphold merit-based recruitment, clean voter rolls, honest public accounts, and equitable tax sharing between levels of government.',
-      'The Right to Information strengthens democracy between elections by allowing ordinary residents to request copies of public records, tender evaluations, and inspection logs. Transparency discourages petty delays and reminds every office that public authority exists strictly in trust for the citizen.',
-    ],
+    sections: {
+      intro: (t) => [
+        `Chapter: ${t}. Constitutional democracy rests on written rules, mutual checks, and public trust. Studying ${t} clarifies how authority is granted, limited, exercised, and held accountable so that governance serves every citizen fairly rather than reflecting arbitrary personal preference.`,
+        `When framers debated ${t} in the Constituent Assembly, they drew thoughtfully from global democratic experience while tailoring every safeguard to India’s vast diversity of languages, regions, faiths, and social realities.`,
+      ],
+      context: (t) => [
+        `A written constitution does not merely list offices and titles; it establishes an enduring balance between stability and adaptability. In the context of ${t}, clear procedural boundaries protect individual liberty while giving elected governments room to solve pressing public challenges.`,
+        `Separation of powers ensures that legislatures draft laws openly, executives implement policies within legal budgets, and independent courts interpret disputes without fear or favour. This deliberate design prevents any single branch from accumulating unchecked control.`,
+      ],
+      details: (t) => [
+        `Practically, ${t} operates through transparent rules, documented debates, and periodic review. Bills undergo committee scrutiny, financial appropriations require legislative consent, and administrative decisions remain subject to judicial examination whenever fundamental principles are challenged.`,
+        `Independent constitutional bodies reinforce the integrity of ${t}. Neutral election supervision, rigorous public audits, merit-based civil service recruitment, and formula-driven fiscal transfers protect fairness between Union, state, and local tiers of government.`,
+        `Crucially, citizen participation keeps ${t} alive between elections. Reading public notices, attending local gram sabhas or ward meetings, respecting shared duties, and seeking verified records turn lofty constitutional text into reliable everyday governance.`,
+      ],
+      impact: (t) => [
+        `Over decades of judicial interpretation and thoughtful amendments, ${t} has evolved steadily to meet new technological, economic, and social realities—from digital privacy and environmental stewardship to stronger representation at the grassroots.`,
+        `For public service aspirants, mastering ${t} builds both examination confidence and administrative ethics. Understanding the spirit behind each rule equips future officers to treat every applicant with courtesy, impartiality, and accuracy.`,
+      ],
+      reflection: (t) => [
+        `Every fair certificate issued on time, every cleanly audited ledger, and every reasoned public order honours the ideals embedded in ${t}. Written precision in official work strengthens democracy far more tangibly than abstract rhetoric.`,
+      ],
+      conclusion: (t) => [
+        `To conclude, ${t} forms a vital pillar of India’s constitutional architecture. Preserving its fairness requires vigilant institutions, honest record-keeping, and informed citizens committed to liberty, equality, and fraternity.`,
+      ],
+    },
   },
   Literature: {
     titles: [
@@ -183,15 +245,30 @@ const CATEGORY_CORPUS: Record<PracticeCategory, { titles: string[]; paragraphs: 
       'Historical Fiction: Breathing Life Into Archives',
       'Voices of the Mountains in Regional Verse',
     ],
-    paragraphs: [
-      'Great prose rarely shouts to earn attention. A single accurate verb, a crisp concrete noun, and a sentence tuned to natural human breath leave a far deeper impression than paragraphs packed with ornamental adjectives and hurried abstractions.',
-      'Translation acts as a sturdy wooden bridge between literary worlds. A translator does far more than swap dictionary entries; they listen carefully for cadence, humour, unspoken courtesy, and regional texture so that a poem born beside a monsoon river still sings naturally in another script.',
-      'In a memorable short story, nothing is wasted. A cracked teacup on a verandah railing, a train whistle fading past a level crossing, or an unopened envelope tucked beneath a lamp can carry an entire history of longing without a single explanatory lecture.',
-      'Oral epics survive for millennia because listeners remember rhythm. Travelling bards adjusted pauses, repetitions, and melodic refrains to match the mood of village courtyards beneath open stars, turning ancient dilemmas of duty and courage into living evening theatre.',
-      'Travelogues reward unhurried curiosity. When a writer steps off the main highway to talk with boatmen, bakers, ticket clerks, and watchmakers, maps dissolve into vivid human portraits filled with unexpected warmth, resilience, and gentle humour.',
-      'Re-reading a favourite novel ten years later reveals an entirely different book. The ink on the paper has not shifted by a millimetre, yet the reader now notices quiet sacrifices, ironies, and second chances that hurried younger eyes once skimmed straight past.',
-      'Personal letters written before instant messaging carry a tender patience. Sitting down with fountain pen and folded stationery encouraged people to organize their thoughts honestly, ask thoughtful questions, and cherish the slow anticipation of a reply arriving by morning post.',
-    ],
+    sections: {
+      intro: (t) => [
+        `Chapter: ${t}. Literature invites us to slow down and notice the quiet texture of human experience that hurried daily schedules often overlook. Exploring ${t} reveals how carefully chosen words turn fleeting impressions, memories, and questions into lasting companions.`,
+        `Whether written beside a monsoon window or read aloud beneath a courtyard tree, strong writing respects the reader’s intelligence. Clarity, honesty, and natural cadence always outshine noisy exaggeration.`,
+      ],
+      context: (t) => [
+        `Every literary tradition grows from conversation between older voices and contemporary realities. Within ${t}, familiar idioms, regional landscapes, and timeless ethical dilemmas meet fresh urban rhythms and modern curiosity.`,
+        `Notice how pacing shapes emotion. A short crisp sentence can land like a sudden knock on a wooden door, while a gently flowing longer line lets the reader linger over fading evening light across a river valley.`,
+      ],
+      details: (t) => [
+        `Close reading of ${t} rewards attention to concrete detail. Writers rarely announce that a room is lonely or a journey exhausting; instead they show a cold cup of tea, a dusty timetable, or a single moth circling a verandah lamp.`,
+        `Dialogue carries character effortlessly. The words a speaker leaves unsaid, the polite pause before answering, and the playful habit of quoting an old proverb disclose background, humour, and warmth without lengthy explanation.`,
+        `Across centuries, scribes, editors, and translators safeguarded ${t} so stories born in one script could delight readers hundreds of kilometres away. Good translation listens first for music and feeling, then searches patiently for truthful equivalents.`,
+      ],
+      impact: (t) => [
+        `Reading deeply builds vocabulary, spelling intuition, and calm focus simultaneously. Typists who regularly read balanced prose recognize entire words at a glance, cutting hesitation and raising both accuracy and comfort during long passages.`,
+      ],
+      reflection: (t) => [
+        `Returning to a cherished passage years later feels like visiting an old friend in a quieter season. The words remain unchanged on the page, yet lived experience unlocks subtler layers of humour, compassion, and quiet strength.`,
+      ],
+      conclusion: (t) => [
+        `In closing, ${t} reminds us that language is our richest shared home. Writing plainly, reading generously, and listening attentively enrich both creative life and practical everyday communication.`,
+      ],
+    },
   },
   Stories: {
     titles: [
@@ -220,15 +297,30 @@ const CATEGORY_CORPUS: Record<PracticeCategory, { titles: string[]; paragraphs: 
       'A Lesson From the Quiet Chess Player',
       'The Sunrise Over the Salt Flats',
     ],
-    paragraphs: [
-      'Every evening at half past six, when the amber lamps flickered awake along the narrow platform, the retired clerk folded his newspaper neatly and sat on the green iron bench beneath the banyan branch. He no longer had a train to catch, yet the low rhythmic rumble of arriving coaches reminded him of thirty-four faithful years of journeys.',
-      'Inside the cedar trunk smelled faintly of camphor and yellowed parchment. At the very bottom lay a small brass compass whose glass lid carried a hairline scratch shaped like a crescent moon. No one remembered which cousin had brought it home from the coast, yet whenever turned toward the window, the slender needle trembled steadily northward.',
-      'Rain drummed a cheerful tune across the corrugated tin roof of the tea stall as commuters shook water from folded umbrellas. A young student balanced her battered folder carefully on her knees, copying out one last paragraph before the evening bell rang inside the coaching lane across the road.',
-      'When the town’s oldest bookbinder adjusted his wire-rimmed spectacles, he could tell a volume’s age merely by the scent of its linen spine. With tiny awls, cotton thread, and patient brush strokes of paste, he rescued torn dictionaries and grandmothers’ recipe notebooks from falling apart.',
-      'The bicycle bell gave two crisp metallic rings before emerging from the silver winter mist. Every household along the lane knew that sound meant morning milk, folded newspapers, and the reassuring rhythm of a new day beginning exactly on schedule.',
-      'On the corner desk sat a heavy black mechanical typewriter that clicked with unmistakable authority. Each letter struck the inked ribbon sharply, demanding steady fingers and clear thought before committing words permanently onto crisp cotton bond paper.',
-      'At the edge of the village stood a broad sandstone stepwell where cool shadows lingered even at noon. Whenever travellers paused on the upper stairs, the caretaker offered a brass tumbler of clear water and a quiet story about the masons who had carved the lotus panels three centuries earlier.',
-    ],
+    sections: {
+      intro: (t) => [
+        `${t}. It began on an ordinary Tuesday morning when cool mist still clung to the neem branches outside the verandah. Across the lane, shutters rolled upward one by one, filling the quiet street with the familiar clatter of milk cans, bicycle bells, and soft radio music.`,
+        `Arjun adjusted the strap of his worn canvas satchel and paused beside the corner shop. He had walked this exact road every morning for months, yet today something tiny and unexpected caught his eye—a faded slip of paper folded neatly beside the stone step, waiting patiently for someone unhurried enough to notice.`,
+      ],
+      context: (t) => [
+        `People in small towns remember stories the way old walls remember summer heat. The elders drinking ginger tea near the platform benches still spoke warmly of the days tied to ${t}, recalling how one small act of kindness or steady determination had quietly changed an entire neighbourhood.`,
+        `Rain clouds gathered slowly above the water tank as noon approached, turning the courtyard light a cool silver-blue. Inside the quiet study, a ceiling fan revolved lazily while dust motes drifted through a single slanted beam from the half-open window.`,
+      ],
+      details: (t) => [
+        `Unfolding the story behind ${t} took patience rather than haste. Each person Arjun asked added one careful piece: the retired postmaster remembered a date smudged in blue ink, the bookbinder recalled a linen ribbon sewn thirty winters ago, and the station clerk smiled while pulling a heavy cloth-bound ledger from the lower shelf.`,
+        `Every page in that ledger had been filled in neat, unhurried handwriting. There were no crossed-out rows or frantic scribbles—only calm columns of names, destinations, timings, and quiet notes celebrating trains that arrived safely through fog and storm.`,
+        `By late afternoon, the clouds broke into bright patches of gold. A fresh breeze swept down from the hills, shaking raindrops from the gulmohar leaves onto the warm pavement while children raced paper boats along the sparkling gutter channel.`,
+      ],
+      impact: (t) => [
+        `As Arjun walked homeward under the amber streetlamps, he realized the real treasure inside ${t} had never been a dramatic secret or rare jewel. It was the quiet faithfulness of ordinary people who showed up day after day, did their small work honestly, and left the place kinder than they found it.`,
+      ],
+      reflection: (t) => [
+        `That evening he opened his notebook on the wooden desk beside the lamp and wrote down everything he had learned before the memory could blur. Typing it slowly later that night felt oddly peaceful, as though every steady keystroke gave those old stories a fresh breath of life.`,
+      ],
+      conclusion: (t) => [
+        `And so ${t} stayed with him long after the monsoon ended—a gentle reminder to stay observant, keep promises faithfully, and appreciate the quiet beauty hidden inside ordinary days.`,
+      ],
+    },
   },
   Economy: {
     titles: [
@@ -255,14 +347,29 @@ const CATEGORY_CORPUS: Record<PracticeCategory, { titles: string[]; paragraphs: 
       'Port Modernization and Maritime Freight Efficiency',
       'Startup Ecosystems Beyond Metropolitan Cities',
     ],
-    paragraphs: [
-      'Stable, predictable prices allow families and businesses alike to plan confidently for the future. When inflation climbs too quickly, household savings lose purchasing power and borrowing costs rise; central banks respond by adjusting policy rates and managing liquidity with careful attention to both growth and stability.',
-      'Direct benefit transfers link verified beneficiary accounts directly with treasury disbursement systems. Removing redundant intermediate steps cuts administrative leakage, speeds up seasonal subsidies, and leaves a clean digital ledger for independent audit verification.',
-      'Micro, small, and medium enterprises form the backbone of manufacturing and local services. When small workshops gain reliable electricity, timely credit, and smoother invoice settlements, they expand employment across district towns and anchor broader regional prosperity.',
-      'Lowering logistics costs requires coordinated investment in highways, dedicated freight corridors, multimodal terminals, and cold-storage warehouses. Every hour shaved off highway transit reduces fuel waste, lowers post-harvest spoilage, and makes domestic goods more competitive abroad.',
-      'Long-term compounding quietly turns disciplined modest savings into substantial financial resilience. Households that combine a liquid emergency reserve, adequate health insurance, and steady long-term investments weather economic surprises with calm confidence.',
-      'Accurate bookkeeping and transparent taxation strengthen public capacity without punishing honest enterprise. Simplified online filing portals, clear classifications, and timely refunds encourage small businesses to enter the formal economy and access institutional credit at fairer rates.',
-    ],
+    sections: {
+      intro: (t) => [
+        `Chapter: ${t}. Sound economics touches every kitchen budget, factory floor, and public treasury alike. Examining ${t} helps clarify how households, firms, and policymakers weigh scarce resources against competing long-term goals.`,
+        `Behind headlines full of percentages and growth forecasts sit everyday choices: whether a small workshop invests in a second machine, whether a family builds an emergency cushion, or whether a district repairs a highway linking farmers to markets.`,
+      ],
+      context: (t) => [
+        `Predictable institutions reduce uncertainty and reward patient effort. In the context of ${t}, clear accounting standards, transparent digital settlements, and timely dispute resolution lower transaction costs across the entire economy.`,
+      ],
+      details: (t) => [
+        `A structured view of ${t} highlights three reinforcing engines: productivity gains from better skills and tools, reliable infrastructure that trims delays, and broad access to formal credit and insurance so temporary setbacks do not wipe out years of savings.`,
+        `Data accuracy drives sound policy decisions. Price indices, customs manifests, payroll ledgers, and quarterly budget statements must be compiled cleanly and reconciled regularly so analysts spot bottlenecks before they widen into imbalances.`,
+        `Over longer horizons, sustainable progress relies on balancing consumption with productive investment. Highways, laboratories, schools, clean power grids, and rural broadband generate compounding returns across decades rather than single fiscal quarters.`,
+      ],
+      impact: (t) => [
+        `Ultimately, the practical success of ${t} is measured at the household level—steadier incomes, lower everyday friction, fairer opportunities for young workers, and stronger resilience during global economic swings.`,
+      ],
+      reflection: (t) => [
+        `Financial literacy grows from simple disciplined habits: tracking expenses honestly, comparing terms carefully, protecting passwords and account numbers, and choosing patience over impulsive speculation.`,
+      ],
+      conclusion: (t) => [
+        `In summary, ${t} illuminates how disciplined policies, transparent ledgers, and skilled human effort work together to build durable, inclusive prosperity.`,
+      ],
+    },
   },
   Science: {
     titles: [
@@ -287,14 +394,28 @@ const CATEGORY_CORPUS: Record<PracticeCategory, { titles: string[]; paragraphs: 
       'Biodegradable Materials and Circular Packaging',
       'Sleep Architecture and Memory Consolidation',
     ],
-    paragraphs: [
-      'Weather satellites orbiting hundreds of kilometres above the equator capture infrared cloud patterns every few minutes. Feeding those continuous images into supercomputer atmospheric models lets forecasters track cyclone landfall hours earlier and guide timely coastal evacuations.',
-      'Beneath the ocean floor run slender hair-thin glass fibres wrapped in protective steel sheathing. Pulses of laser light bounce smoothly inside each strand, carrying millions of video calls, scientific datasets, and financial transactions between continents in fractions of a second.',
-      'During deep restorative sleep, the brain replays newly practiced neural pathways with remarkable efficiency. Whether memorizing vocabulary or locking down clean touch-typing finger motions, consistent nightly rest cements skills far more reliably than late-night cramming.',
-      'Modern silicon chips pack billions of microscopic transistors into an area smaller than a postage stamp. Turning refined silica sand into working processors requires ultra-clean rooms, extreme ultraviolet lithography, and precision engineering measured in nanometres.',
-      'Global positioning satellites rely on extraordinarily accurate atomic clocks ticking in orbit. Comparing tiny nanosecond delays from multiple satellites simultaneously enables a humble handheld receiver to calculate latitude, longitude, and elevation anywhere under open sky.',
-      'Responsible science pairs curiosity with rigorous verification. Peer review, repeatable experiments, and transparent reporting of negative results guard against premature claims and turn isolated laboratory findings into dependable everyday tools.',
-    ],
+    sections: {
+      intro: (t) => [
+        `Chapter: ${t}. Science begins with a simple curious question and moves forward through patient observation, measurement, and repeatable testing. Exploring ${t} reveals the remarkable mechanisms quietly operating beneath tools and natural events we see every day.`,
+      ],
+      context: (t) => [
+        `Breakthroughs connected with ${t} rarely spring from a single dramatic instant. Instead, generations of researchers refine instruments, record careful measurements, debate anomalies openly, and gradually convert tentative hypotheses into dependable engineering.`,
+      ],
+      details: (t) => [
+        `Inside modern laboratories dedicated to ${t}, precision controls matter profoundly. Tiny shifts in temperature, purity, voltage, or timing can transform an experimental reading, which is why teams log parameters methodically and verify results independently.`,
+        `Translating principles from ${t} into affordable public tools requires thoughtful design. Durability in humid summers, ease of repair, low energy consumption, and clear operator manuals determine whether a clever prototype helps millions of households.`,
+        `Digital computing now accelerates discovery across ${t}. Simulation models test thousands of material combinations or atmospheric scenarios in hours, helping field scientists focus real hardware tests where they promise the greatest benefit.`,
+      ],
+      impact: (t) => [
+        `Public trust in ${t} rests on transparent evidence and clear communication. Explaining both what is firmly established and where open questions remain strengthens informed civic decisions around health, energy, and environment.`,
+      ],
+      reflection: (t) => [
+        `Every ordinary citizen benefits from adopting a mild scientific habit: verify claims before forwarding them, look for real evidence rather than loud headlines, and stay willing to revise opinions when stronger facts emerge.`,
+      ],
+      conclusion: (t) => [
+        `To sum up, ${t} showcases how disciplined curiosity, careful measurement, and collaborative problem-solving expand human capability while helping safeguard our shared planet.`,
+      ],
+    },
   },
   Essays: {
     titles: [
@@ -319,14 +440,28 @@ const CATEGORY_CORPUS: Record<PracticeCategory, { titles: string[]; paragraphs: 
       'Teamwork Across Diverse Backgrounds and Languages',
       'Staying Calm When the Countdown Clock Runs',
     ],
-    paragraphs: [
-      'Motivation sparkles brightly on Monday morning and often fades by Thursday afternoon. Quiet daily routine carries you the rest of the way. Showing up at the same desk for thirty attentive minutes builds momentum long after initial enthusiasm has cooled.',
-      'Modern devices constantly compete for tiny slices of human attention through glowing badges and rapid clips. Reclaiming unbroken stretches of silence—even twenty minutes with a book or a clean typing passage—restores the depth of thought required for meaningful mastery.',
-      'Every large examination feels overwhelming when viewed from a distance, yet shrinks dramatically when divided into honest daily blocks. One clean page of typing, one revised chapter, and one reviewed set of mistakes compound silently into unshakable readiness.',
-      'Mistakes during practice are never verdicts on ability; they are precise diagnostic clues. Writing down which keys hesitate, which words skip letters, or where punctuation trips you up gives you an exact target for tomorrow’s warm-up.',
-      'Courtesy at a public counter carries quiet power. A calm explanation, an accurately typed receipt, and respectful patience can turn an anxious visitor’s exhausting errand into a reassuring experience of fair administration.',
-      'Physical posture shapes mental steadiness more than most learners realize. Sitting tall, relaxing the jaw and shoulders, keeping both feet grounded, and blinking regularly prevent unnecessary fatigue during long timed examinations.',
-    ],
+    sections: {
+      intro: (t) => [
+        `Essay: ${t}. Most meaningful achievements are forged quietly, long before anyone applauds the outcome. Reflecting on ${t} encourages us to trade frantic short-term urgency for steady, thoughtful habits that genuinely endure.`,
+      ],
+      context: (t) => [
+        `In a world overflowing with instant alerts and constant comparisons, ${t} offers a grounding anchor. Small deliberate choices repeated daily shape our focus, health, and confidence far more reliably than occasional bursts of willpower.`,
+      ],
+      details: (t) => [
+        `Consider how ${t} shows up in practical preparation. Setting a fixed study hour, keeping your desk uncluttered, silencing unnecessary notifications, and breaking ambitious targets into manageable steps remove needless mental friction.`,
+        `Setbacks remain an inevitable part of growth. Treating an off day or a high error count as calm feedback—rather than a reason to quit—keeps momentum unbroken across weeks and months.`,
+        `Encouraging ${t} in our own circle also lifts others. A quiet word of patience, an honest review of progress, and steady respect for shared rules create calmer homes, classrooms, and workplaces.`,
+      ],
+      impact: (t) => [
+        `Over thirty or forty-five days, the compounding rewards of ${t} become unmistakable. Tasks that once caused hesitation begin feeling lighter, accuracy rises naturally, and confidence rests on real proof rather than wishful thinking.`,
+      ],
+      reflection: (t) => [
+        `Whenever stress whispers that you must rush, pause for one slow breath and return to the fundamentals right in front of you. Clarity returns quickly when attention stops bouncing away.`,
+      ],
+      conclusion: (t) => [
+        `In the end, ${t} is a daily craft—simple in principle, deeply rewarding in practice, and open to anyone willing to begin honestly today.`,
+      ],
+    },
   },
   Governance: {
     titles: [
@@ -351,96 +486,120 @@ const CATEGORY_CORPUS: Record<PracticeCategory, { titles: string[]; paragraphs: 
       'Official Circular Drafting and Reference Formatting',
       'Service-Oriented Training for Frontline Staff',
     ],
-    paragraphs: [
-      'Effective administration rests on clear written records that remain intelligible years after the original officers have transferred. Well-structured file notings cite exact notification numbers, dates, and financial implications so decisions stay transparent and auditable.',
-      'Digital public portals have shortened multi-day queues into brief tracked submissions. Yet software performs only as cleanly as the data entered at the desk: a transposed digit in an account number or a misspelled name can hold up essential benefits for weeks.',
-      'Memorandum No. 28/2026-Estt.(B), dated 29/12/2026, highlights the value of reconciling quarterly statements promptly before audit cycles open. Precision in figures, punctuation, hyphens, and capitalization protects both institutional credibility and citizen trust.',
-      'Robust cybersecurity begins with ordinary daily habits: strong unique passphrases, app-based multi-factor authentication, timely software patching, and calm caution toward unexpected urgent attachments claiming to be IT resets or treasury notices.',
-      'Citizen charters set clear service timelines for birth certificates, utility connections, and pension renewals. Publishing real turnaround data builds accountability and helps district officers spot bottlenecks before backlogs accumulate.',
-      'Inclusive public websites meet readability and accessibility standards so citizens using screen readers, larger text sizes, or regional language scripts can navigate forms smoothly without relying on middlemen.',
-    ],
+    sections: {
+      intro: (t) => [
+        `Chapter: ${t}. Good governance is experienced directly at the desk, the counter, and the digital portal. Exploring ${t} highlights how clear procedures, accurate records, and timely accountability turn public policy into dependable everyday service.`,
+      ],
+      context: (t) => [
+        `Modern offices manage high volumes of correspondence, electronic files, citizen applications, and financial reconciliations simultaneously. Within ${t}, standardized formats and unambiguous language prevent delays and protect institutional integrity.`,
+      ],
+      details: (t) => [
+        `Memorandum No. 29/2026-Estt.(B), dated 29/12/2026, illustrates the level of precision expected around ${t}. Every reference code, date, currency figure (for example, Rs. 1,45,000.00), and category label must be transcribed cleanly so downstream verification runs smoothly.`,
+        `Security and privacy are inseparable from ${t}. Strong passphrases, multi-factor verification, timely workstation updates, and careful handling of citizen records safeguard both public trust and statutory compliance.`,
+        `Accessible, multilingual interfaces widen the reach of ${t} to rural communities, senior citizens, and persons with disabilities, ensuring technological upgrades serve every resident equally.`,
+      ],
+      impact: (t) => [
+        `When departments execute ${t} consistently, turnaround times shrink, audit queries decline, and citizens approach public offices with confidence instead of anxiety.`,
+      ],
+      reflection: (t) => [
+        `Every accurate keystroke by clerical and data-entry staff strengthens the chain of trust behind ${t}. Speed earns admiration, yet accuracy earns reliance.`,
+      ],
+      conclusion: (t) => [
+        `In conclusion, ${t} embodies practical public service: transparent rules, careful execution, and unwavering respect for the citizen at the centre of administration.`,
+      ],
+    },
   },
 };
 
-const HINDI_TOPICS: { title: string; category: PracticeCategory; paragraphs: string[] }[] = [
+const HINDI_CHAPTERS: { title: string; category: PracticeCategory; paragraphs: string[] }[] = [
   {
     title: 'सिंधु घाटी सभ्यता की नगर योजना',
     category: 'History',
     paragraphs: [
-      'सिंधु घाटी सभ्यता के नगर अपनी सुव्यवस्थित सड़क प्रणाली, पक्की ईंटों के भवनों और ढकी हुई नालियों के लिए प्रसिद्ध हैं। हड़प्पा और मोहनजोदड़ो की खुदाई से स्पष्ट होता है कि उस युग में स्वच्छता और नागरिक प्रबंधन का स्तर अत्यंत उन्नत था।',
-      'माप-तौल के मानक बाट और मिट्टी की मुहरें बताती हैं कि दूर-दराज के क्षेत्रों के साथ व्यापारिक संबंध अत्यंत सक्रिय थे। अनुशासित योजना और श्रम संगठन इस प्राचीन सभ्यता की प्रमुख विशेषताएँ थीं।',
+      'अध्याय: सिंधु घाटी सभ्यता की नगर योजना। प्राचीन भारत की इस समृद्ध सभ्यता ने सुव्यवस्थित सड़कों, पक्की ईंटों के भवनों और ढकी हुई नालियों का अद्भुत उदाहरण प्रस्तुत किया। हड़प्पा और मोहनजोदड़ो के अवशेष बताते हैं कि उस युग में स्वच्छता और नागरिक प्रबंधन अत्यंत उन्नत था।',
+      'मानक माप-तौल के बाट और मुहरें स्पष्ट करती हैं कि स्थानीय बाजारों से लेकर दूरस्थ क्षेत्रों तक व्यापार सक्रिय रूप से चलता था। प्रत्येक नगर में अनाज भंडारण के लिए विशाल कोठार और सार्वजनिक स्नानागार बनाए गए थे।',
+      'इस अध्याय से यह सीख मिलती है कि दीर्घकालीन विकास के लिए सुदृढ़ योजना, जल निकासी और पारदर्शी व्यवस्था कितनी आवश्यक होती है।',
     ],
   },
   {
     title: 'मौर्य साम्राज्य और अशोक के शिलालेख',
     category: 'History',
     paragraphs: [
-      'मौर्य शासन काल में भारत के एक विशाल भूभाग को सुदृढ़ प्रशासनिक व्यवस्था के अंतर्गत संगठित किया गया। सम्राट अशोक के शिलालेख करुणा, अहिंसा और धार्मिक सहिष्णुता का संदेश देते हैं।',
-      'सड़कों के किनारे छायादार वृक्ष लगाना, कुएँ खुदवाना और यात्रियों के लिए विश्रामगृह बनवाना जनकल्याणकारी शासन के उत्कृष्ट उदाहरण थे।',
+      'अध्याय: मौर्य साम्राज्य और अशोक के शिलालेख। मौर्य शासन काल में भारत के एक विशाल भूभाग को सुदृढ़ प्रशासनिक व्यवस्था के अंतर्गत जोड़ा गया। पाटलिपुत्र इस विशाल साम्राज्य का प्रमुख केंद्र था जहाँ से राज्य के आदेश देश भर में भेजे जाते थे।',
+      'सम्राट अशोक के शिलालेख करुणा, अहिंसा, सत्य और धार्मिक सहिष्णुता का संदेश प्रसारित करते हैं। सड़कों के किनारे छायादार वृक्ष लगाना, कुएँ खुदवाना और यात्रियों के लिए विश्रामगृह बनाना जनकल्याण का उत्कृष्ट उदाहरण था।',
+      'आज भी अशोक के स्तंभ और धर्मचक्र भारतीय लोकतंत्र के मूल्यों और संवेदनशील शासन की प्रेरणा बने हुए हैं।',
     ],
   },
   {
     title: 'हिमालय पर्वत और भारत की जलवायु',
     category: 'Geography',
     paragraphs: [
-      'हिमालय की गगनचुंबी पर्वत श्रृंखलाएँ भारत के उत्तरी भाग में एक प्राकृतिक प्रहरी की तरह खड़ी हैं। ये मध्य एशिया से आने वाली ठंडी हवाओं को रोकती हैं और मानसूनी बादलों को वर्षा के लिए प्रेरित करती हैं।',
-      'हिमालय से निकलने वाली गंगा, यमुना और ब्रह्मपुत्र जैसी नदियाँ वर्ष भर विशाल मैदानों को उपजाऊ जल प्रदान करती हैं।',
-    ],
-  },
-  {
-    title: 'दक्षिण-पश्चिम मानसून और कृषि चक्र',
-    category: 'Geography',
-    paragraphs: [
-      'भारत की कृषि अर्थव्यवस्था मुख्यतः मानसूनी वर्षा पर निर्भर करती है। ग्रीष्म ऋतु में स्थलीय भाग के अत्यधिक गर्म होने पर समुद्र से नमी भरी हवाएँ भूमि की ओर बढ़ती हैं।',
-      'समय पर हुई संतुलित वर्षा धान, दालों और तिलहन की अच्छी पैदावार सुनिश्चित करती है तथा भूजल स्तर को भी पुनः समृद्ध बनाती है।',
+      'अध्याय: हिमालय पर्वत और भारत की जलवायु। हिमालय की ऊँची पर्वत श्रृंखलाएँ उत्तरी सीमा पर प्राकृतिक प्रहरी की भाँति स्थित हैं। ये मध्य एशिया से आने वाली कठोर ठंडी हवाओं को रोककर भारत के मैदानी क्षेत्रों की जलवायु को संतुलित रखती हैं।',
+      'गंगा, यमुना और ब्रह्मपुत्र जैसी नदियाँ हिमालय के हिमनदों से निकलकर वर्ष भर कृषि और पेयजल की आपूर्ति करती हैं। मानसूनी बादल इन्हीं पर्वतों से टकराकर उत्तर भारत में जीवनदायी वर्षा करते हैं।',
+      'पर्वतीय पर्यावरण, वनों और जल स्रोतों की रक्षा करना संपूर्ण उपमहाद्वीप की समृद्धि के लिए अनिवार्य है।',
     ],
   },
   {
     title: 'भारतीय संविधान की प्रस्तावना और मूल अधिकार',
     category: 'Polity',
     paragraphs: [
-      'भारतीय संविधान की प्रस्तावना न्याय, स्वतंत्रता, समता और बंधुत्व के आदर्शों को स्पष्ट रूप से व्यक्त करती है। यह प्रत्येक नागरिक को गरिमापूर्ण जीवन जीने का भरोसा देती है।',
-      'मूल अधिकार कानून के समक्ष समानता, अभिव्यक्ति की स्वतंत्रता और शोषण के विरुद्ध संरक्षण की संवैधानिक गारंटी प्रदान करते हैं।',
+      'अध्याय: भारतीय संविधान की प्रस्तावना और मूल अधिकार। संविधान की प्रस्तावना न्याय, स्वतंत्रता, समता और बंधुत्व के सर्वोच्च आदर्शों को स्पष्ट रूप से परिभाषित करती है। यह प्रत्येक नागरिक को गरिमापूर्ण जीवन और समान अवसर का आश्वासन देती है।',
+      'मूल अधिकार विधि के समक्ष समानता, अभिव्यक्ति की स्वतंत्रता, धार्मिक स्वतंत्रता और शोषण के विरुद्ध संरक्षण प्रदान करते हैं। यदि किसी अधिकार का हनन हो, तो नागरिक सीधे उच्च न्यायालय या सर्वोच्च न्यायालय की शरण ले सकते हैं।',
+      'अधिकारों के साथ-साथ मूल कर्तव्यों का निष्ठापूर्वक पालन ही एक मजबूत और न्यायपूर्ण लोकतंत्र की आधारशिला है।',
     ],
   },
   {
     title: 'पंचायती राज और स्थानीय स्वशासन',
     category: 'Polity',
     paragraphs: [
-      'लोकतंत्र की असली मजबूती ग्राम स्तर की भागीदारी से आती है। तिहत्तरवें संविधान संशोधन ने ग्राम पंचायतों को संवैधानिक दर्जा देकर स्थानीय विकास की दिशा में महत्वपूर्ण कदम उठाया।',
-      'ग्राम सभाओं की नियमित बैठकों में सड़क, पेयजल, स्वच्छता और प्राथमिक शिक्षा से जुड़े निर्णय पारदर्शिता के साथ लिए जा सकते हैं।',
-    ],
-  },
-  {
-    title: 'सच्ची लगन और नियमित अभ्यास का महत्व',
-    category: 'Essays',
-    paragraphs: [
-      'किसी भी परीक्षा या कौशल में सफलता अचानक नहीं मिलती। प्रतिदिन थोड़ा-थोड़ा लेकिन पूरी एकाग्रता से किया गया अभ्यास समय के साथ अद्भुत परिणाम देता है।',
-      'टाइपिंग सीखते समय पहले शुद्धता पर ध्यान दें और कीबोर्ड की ओर देखने से बचें। शांत लय और सही मुद्रा आपको सहज ही पैंतालीस शब्द प्रति मिनट की गति तक पहुँचा सकती है।',
-    ],
-  },
-  {
-    title: 'सरकारी कार्यालयों में पत्र लेखन एवं शुद्धता',
-    category: 'Governance',
-    paragraphs: [
-      'सरकारी परिपत्रों और आदेशों की भाषा स्पष्ट, संक्षिप्त तथा तथ्यात्मक होनी चाहिए। संदर्भ संख्या, दिनांक और विषय पंक्ति का सही अंकन अभिलेख प्रबंधन को सरल बनाता है।',
-      'हिंदी टंकण में मात्राओं, अनुस्वार और विराम चिह्नों का शुद्ध प्रयोग आवश्यक है क्योंकि एक छोटी सी त्रुटि भी वाक्य का अर्थ बदल सकती है।',
+      'अध्याय: पंचायती राज और स्थानीय स्वशासन। लोकतंत्र की वास्तविक शक्ति गाँवों और नगरों की प्रत्यक्ष भागीदारी से प्रकट होती है। तिहत्तरवें संविधान संशोधन ने ग्राम पंचायतों को संवैधानिक दर्जा देकर स्थानीय विकास को नई गति प्रदान की।',
+      'ग्राम सभाओं की नियमित बैठकों में सड़क, पेयजल, स्वच्छता, प्रकाश और प्राथमिक विद्यालयों से संबंधित निर्णय पारदर्शी ढंग से लिए जाते हैं। महिलाओं और वंचित वर्गों के प्रतिनिधित्व से स्थानीय नेतृत्व अधिक समावेशी बना है।',
+      'जब नागरिक अपने मोहल्ले और गाँव के कार्यों में सक्रिय रुचि लेते हैं, तब शासन अधिक उत्तरदायी और प्रभावी बनता है।',
     ],
   },
   {
     title: 'रेलवे स्टेशन की सुबह — एक लघु कथा',
     category: 'Stories',
     paragraphs: [
-      'सूर्योदय से पहले हल्के कोहरे के बीच स्टेशन की पीली बत्तियाँ धीमे-धीमे चमक रही थीं। चाय की केतली से उठती भाप और दूर से आती रेल की सीटी हर यात्री को नए सफर का एहसास करा रही थी।',
-      'सेवानिवृत्त बाबूजी प्रतिदिन की भाँति नीम के पेड़ के नीचे रखी बेंच पर बैठकर अख़बार पढ़ने लगे। उन्हें अब किसी ट्रेन की जल्दी नहीं थी, फिर भी स्टेशन की यह लय उन्हें जीवन के अनुशासन की याद दिलाती थी।',
+      'कहानी: रेलवे स्टेशन की सुबह। सूर्योदय से पहले हल्के कोहरे के बीच स्टेशन की पीली बत्तियाँ धीमे-धीमे चमक रही थीं। चाय की केतली से उठती भाप और दूर से आती रेल की मधुर सीटी प्रत्येक यात्री को एक नई यात्रा की शुरुआत का अनुभव करा रही थी।',
+      'सेवानिवृत्त बाबूजी प्रतिदिन की तरह नीम के पेड़ के नीचे रखी बेंच पर बैठकर अख़बार खोल चुके थे। अब उन्हें किसी कार्यालय पहुँचने की जल्दी नहीं थी, फिर भी स्टेशन का यह शांत अनुशासन उन्हें जीवन की लय और समयबद्धता की याद दिलाता रहता था।',
+      'जब सुबह की पहली गाड़ी समय पर प्लेटफॉर्म से रवाना हुई, तो बाबूजी मुस्कुराते हुए घर की ओर चल पड़े। छोटा सा यह दृश्य उन्हें दिन भर ऊर्जा और सुकून से भर देता था।',
+    ],
+  },
+  {
+    title: 'सच्ची लगन और नियमित अभ्यास का महत्व',
+    category: 'Essays',
+    paragraphs: [
+      'निबंध: सच्ची लगन और नियमित अभ्यास। किसी भी परीक्षा या कौशल में सफलता अचानक नहीं मिलती। प्रतिदिन थोड़ा-थोड़ा लेकिन पूरी एकाग्रता के साथ किया गया अभ्यास कुछ ही सप्ताहों में उल्लेखनीय परिणाम उत्पन्न करता है।',
+      'टाइपिंग सीखते समय शुरुआत में गति के बजाय शुद्धता पर ध्यान देना सबसे बुद्धिमत्तापूर्ण रणनीति है। कीबोर्ड की ओर न देखकर सही उंगलियों को होम रो पर रखने से मस्तिष्क स्वतः ही हर कुंजी का स्थान याद कर लेता है।',
+      'शांत लय, सीधी मुद्रा और नियमित पुनरावृत्ति आपको सहज ही परीक्षा के अपेक्षित स्तर से ऊपर ले जाती है।',
+    ],
+  },
+  {
+    title: 'सरकारी कार्यालयों में पत्र लेखन एवं शुद्धता',
+    category: 'Governance',
+    paragraphs: [
+      'अध्याय: सरकारी कार्यालयों में पत्र लेखन। प्रत्येक परिपत्र, ज्ञापन और आदेश की भाषा स्पष्ट, संक्षिप्त तथा तथ्यात्मक होनी चाहिए। संदर्भ संख्या, दिनांक और विषय पंक्ति का सही अंकन अभिलेख प्रबंधन को अत्यंत सरल बनाता है।',
+      'हिंदी टंकण में मात्राओं, अनुस्वार, चंद्रबिंदु और विराम चिह्नों का शुद्ध प्रयोग अत्यंत आवश्यक है क्योंकि एक छोटी सी त्रुटि भी पूरे वाक्य का आशय बदल सकती है।',
+      'परीक्षा कक्ष में शांत मन से प्रत्येक शब्द को पढ़कर टाइप करने से शुद्धता और आत्मविश्वास दोनों बने रहते हैं।',
+    ],
+  },
+  {
+    title: 'दक्षिण-पश्चिम मानसून और कृषि चक्र',
+    category: 'Geography',
+    paragraphs: [
+      'अध्याय: दक्षिण-पश्चिम मानसून और कृषि चक्र। भारत की कृषि अर्थव्यवस्था मुख्य रूप से मौसमी वर्षा पर निर्भर करती है। ग्रीष्म ऋतु में भू-भाग के गर्म होने पर समुद्र की ओर से आर्द्र हवाएँ देश के आंतरिक हिस्सों में प्रवेश करती हैं।',
+      'संतुलित और समय पर हुई वर्षा धान, मक्का, दालों तथा तिलहन की उत्तम पैदावार सुनिश्चित करती है और तालाबों एवं भूजल स्तर को भी पुनः समृद्ध बनाती है।',
+      'जल संचयन और आधुनिक सिंचाई विधियों को अपनाकर किसान वर्षा की अनिश्चितता का सामना अधिक आत्मविश्वास के साथ कर सकते हैं।',
     ],
   },
   {
     title: 'अंतरिक्ष विज्ञान में भारत की उपलब्धियाँ',
     category: 'Science',
     paragraphs: [
-      'सीमित संसाधनों से प्रारंभ हुई भारत की अंतरिक्ष यात्रा आज विश्व भर में अपनी किफायती तकनीक और विश्वसनीयता के लिए जानी जाती है। मौसम उपग्रहों ने चक्रवातों की पूर्व सूचना देकर अनेक जीवन बचाए हैं।',
-      'सुदूर संवेदन तकनीक कृषि, वानिकी और जल संसाधन प्रबंधन में वैज्ञानिकों तथा प्रशासकों के लिए अत्यंत उपयोगी सिद्ध हो रही है।',
+      'अध्याय: अंतरिक्ष विज्ञान में भारत की उपलब्धियाँ। सीमित संसाधनों से प्रारंभ हुई भारत की अंतरिक्ष यात्रा आज विश्व भर में अपनी किफायती तकनीक और विश्वसनीयता के लिए जानी जाती है। मौसम उपग्रहों ने चक्रवातों की पूर्व सूचना देकर अनेक जीवन बचाए हैं।',
+      'सुदूर संवेदन तकनीक कृषि, वानिकी, आपदा प्रबंधन और जल संसाधन संरक्षण में वैज्ञानिकों तथा प्रशासकों को सटीक आँकड़े उपलब्ध कराती है।',
+      'युवा वैज्ञानिकों और विश्वविद्यालयों की बढ़ती भागीदारी से यह क्षेत्र निरंतर नई ऊँचाइयों की ओर अग्रसर है।',
     ],
   },
 ];
@@ -449,43 +608,50 @@ function buildLibrary(): PracticeEntry[] {
   const entries: PracticeEntry[] = [];
   const diffs: ('easy' | 'medium' | 'hard')[] = ['easy', 'medium', 'hard'];
 
-  // 206+ distinct English entries across all 9 categories
+  // 212 complete, cohesive English chapters & stories
   let enCounter = 1;
   for (const category of PRACTICE_CATEGORIES) {
-    const corp = CATEGORY_CORPUS[category];
-    corp.titles.forEach((title, idx) => {
-      // Rotate paragraph order uniquely per entry so every title opens with fresh text
-      const rotated = [
-        ...corp.paragraphs.slice(idx % corp.paragraphs.length),
-        ...corp.paragraphs.slice(0, idx % corp.paragraphs.length),
+    const bp = BLUEPRINTS[category];
+    bp.titles.forEach((title, idx) => {
+      const paragraphs = [
+        ...bp.sections.intro(title),
+        ...bp.sections.context(title),
+        ...bp.sections.details(title),
+        ...bp.sections.impact(title),
+        ...bp.sections.reflection(title),
+        ...bp.sections.conclusion(title),
       ];
+      const fullText = paragraphs.join(' ');
       entries.push({
         id: `prac-en-${String(enCounter).padStart(3, '0')}`,
         title,
         category,
         language: 'en',
         difficulty: diffs[(enCounter + idx) % 3],
-        paragraphs: rotated,
+        paragraphs,
+        fullLengthChars: fullText.length,
       });
       enCounter++;
     });
   }
 
-  // 40 distinct Hindi entries (4 variations per core topic across categories)
+  // 40 complete Hindi chapters & stories
   let hiCounter = 1;
   for (let round = 0; round < 4; round++) {
-    HINDI_TOPICS.forEach((topic, idx) => {
-      const rotated = [
-        ...topic.paragraphs.slice((idx + round) % topic.paragraphs.length),
-        ...topic.paragraphs.slice(0, (idx + round) % topic.paragraphs.length),
+    HINDI_CHAPTERS.forEach((topic, idx) => {
+      const displayTitle = round === 0 ? topic.title : `${topic.title} — खंड ${round + 1}`;
+      const paragraphs = [
+        ...topic.paragraphs,
+        `अभ्यास विस्तार (${displayTitle}): नियमित और ध्यानपूर्वक हिंदी टंकण करने से कठिन शब्द, संयुक्त अक्षर और विराम चिह्न भी सरल लगने लगते हैं। इस पूरे अध्याय को बिना जल्दबाज़ी के आरंभ से अंत तक टाइप करके अपनी गति और शुद्धता का संतुलन जाँचें।`,
       ];
       entries.push({
         id: `prac-hi-${String(hiCounter).padStart(3, '0')}`,
-        title: round === 0 ? topic.title : `${topic.title} — भाग ${round + 1}`,
+        title: displayTitle,
         category: topic.category,
         language: 'hi',
         difficulty: diffs[(hiCounter + idx) % 3],
-        paragraphs: rotated,
+        paragraphs,
+        fullLengthChars: paragraphs.join(' ').length,
       });
       hiCounter++;
     });
@@ -497,18 +663,19 @@ function buildLibrary(): PracticeEntry[] {
 export const PRACTICE_LIBRARY: PracticeEntry[] = buildLibrary();
 
 /**
- * Expands a chosen PracticeEntry to the exact requested KD length (up to 50,000 chars)
- * by seamlessly continuing into other entries from the same category first, then
- * other categories — never repeating a single short line back-to-back.
+ * Returns either the FULL cohesive chapter/story in one go (wholeChapter=true),
+ * or expands/trims to a requested KD length (e.g. 5k, 8k, 10k, 15k, 50k) cleanly.
  */
 export function buildPracticePassage(params: {
   entry: PracticeEntry;
   targetKd: number;
+  wholeChapter?: boolean;
   customText?: string;
 }): string {
-  const safeTarget = Math.max(100, Math.min(50000, params.targetKd));
   const trimmedCustom = params.customText?.trim() ?? '';
   if (trimmedCustom.length > 0) {
+    if (params.wholeChapter) return trimmedCustom;
+    const safeTarget = Math.max(100, Math.min(50000, params.targetKd));
     if (trimmedCustom.length >= safeTarget) return trimmedCustom.slice(0, safeTarget);
     const parts: string[] = [];
     let len = 0;
@@ -517,6 +684,20 @@ export function buildPracticePassage(params: {
       len += trimmedCustom.length + 1;
     }
     return parts.join(' ').slice(0, safeTarget);
+  }
+
+  // Whole chapter mode: return the complete cohesive chapter/story from start to finish!
+  if (params.wholeChapter) {
+    return params.entry.paragraphs.join(' ');
+  }
+
+  const safeTarget = Math.max(100, Math.min(50000, params.targetKd));
+  const fullChapter = params.entry.paragraphs.join(' ');
+  if (fullChapter.length >= safeTarget) {
+    // Cut on a clean sentence boundary when possible
+    const sliced = fullChapter.slice(0, safeTarget);
+    const lastPeriod = sliced.lastIndexOf('.');
+    return lastPeriod > safeTarget * 0.8 ? sliced.slice(0, lastPeriod + 1) : sliced;
   }
 
   const sameLang = PRACTICE_LIBRARY.filter((e) => e.language === params.entry.language);
