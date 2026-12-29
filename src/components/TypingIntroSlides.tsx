@@ -83,138 +83,128 @@ const KEYBOARD_ROWS = [
 ];
 
 function HandOverlaySVG({ activeFinger }: { activeFinger: FingerId }) {
-  const strokeFor = (f: FingerId) => (activeFinger === f ? '#2563eb' : '#94a3b8');
-  const widthFor = (f: FingerId) => (activeFinger === f ? 3 : 1.6);
+  const strokeFor = (f: FingerId) => (activeFinger === f ? '#2563eb' : '#64748b');
+  const widthFor = (f: FingerId) => (activeFinger === f ? 2.6 : 1.5);
   const fillFor = (f: FingerId) =>
-    activeFinger === f ? 'rgba(37, 99, 235, 0.14)' : 'rgba(255, 255, 255, 0.25)';
+    activeFinger === f ? 'rgba(37, 99, 235, 0.16)' : 'rgba(255, 255, 255, 0.18)';
 
   return (
     <svg
-      viewBox="0 0 640 260"
+      viewBox="0 0 640 280"
       className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-full w-full"
       aria-hidden="true"
     >
-      {/* LEFT HAND */}
+      {/* LEFT HAND — organic anatomical outline */}
       <g>
-        {/* Palm */}
+        {/* Wrist & Palm */}
         <path
-          d="M 105 255 L 118 175 Q 120 155 135 150 L 245 148 Q 262 152 266 175 L 278 255"
-          fill="rgba(255,255,255,0.22)"
-          stroke="#94a3b8"
-          strokeWidth="1.6"
+          d="M 102 280 C 106 245, 114 210, 118 182 C 120 165, 124 148, 128 138
+             C 138 134, 152 134, 162 136
+             C 174 132, 188 132, 198 135
+             C 210 132, 224 133, 234 138
+             C 246 144, 254 156, 258 172
+             C 264 166, 278 162, 288 168
+             C 298 175, 294 190, 280 202
+             C 266 214, 258 228, 256 250
+             L 254 280"
+          fill="rgba(255, 255, 255, 0.22)"
+          stroke="#64748b"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
+
         {/* Left Pinky (A) */}
-        <rect
-          x="124"
-          y="96"
-          width="24"
-          height="62"
-          rx="12"
+        <path
+          d="M 128 140 C 126 116, 128 96, 136 93 C 144 91, 150 108, 150 136"
           fill={fillFor('l-pinky')}
           stroke={strokeFor('l-pinky')}
           strokeWidth={widthFor('l-pinky')}
+          strokeLinecap="round"
         />
+
         {/* Left Ring (S) */}
-        <rect
-          x="156"
-          y="78"
-          width="25"
-          height="78"
-          rx="12"
+        <path
+          d="M 154 136 C 154 106, 158 80, 168 78 C 177 76, 182 102, 181 134"
           fill={fillFor('l-ring')}
           stroke={strokeFor('l-ring')}
           strokeWidth={widthFor('l-ring')}
+          strokeLinecap="round"
         />
+
         {/* Left Middle (D) */}
-        <rect
-          x="189"
-          y="70"
-          width="26"
-          height="84"
-          rx="13"
+        <path
+          d="M 185 134 C 186 100, 192 70, 202 69 C 212 68, 216 98, 214 135"
           fill={fillFor('l-middle')}
           stroke={strokeFor('l-middle')}
           strokeWidth={widthFor('l-middle')}
+          strokeLinecap="round"
         />
+
         {/* Left Index (F) */}
-        <rect
-          x="223"
-          y="78"
-          width="26"
-          height="78"
-          rx="13"
+        <path
+          d="M 218 136 C 221 104, 229 78, 239 79 C 249 80, 251 106, 246 140"
           fill={fillFor('l-index')}
           stroke={strokeFor('l-index')}
           strokeWidth={widthFor('l-index')}
-        />
-        {/* Left Thumb */}
-        <path
-          d="M 255 170 Q 285 176 296 196 Q 288 212 266 205"
-          fill="rgba(255,255,255,0.22)"
-          stroke="#94a3b8"
-          strokeWidth="1.6"
+          strokeLinecap="round"
         />
       </g>
 
-      {/* RIGHT HAND */}
+      {/* RIGHT HAND — mirrored organic anatomical outline */}
       <g>
-        {/* Palm */}
+        {/* Wrist & Palm */}
         <path
-          d="M 362 255 L 374 175 Q 378 152 395 148 L 505 150 Q 520 155 522 175 L 535 255"
-          fill="rgba(255,255,255,0.22)"
-          stroke="#94a3b8"
-          strokeWidth="1.6"
+          d="M 538 280 C 534 245, 526 210, 522 182 C 520 165, 516 148, 512 138
+             C 502 134, 488 134, 478 136
+             C 466 132, 452 132, 442 135
+             C 430 132, 416 133, 406 138
+             C 394 144, 386 156, 382 172
+             C 376 166, 362 162, 352 168
+             C 342 175, 346 190, 360 202
+             C 374 214, 382 228, 384 250
+             L 386 280"
+          fill="rgba(255, 255, 255, 0.22)"
+          stroke="#64748b"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
-        {/* Right Thumb */}
-        <path
-          d="M 385 170 Q 355 176 344 196 Q 352 212 374 205"
-          fill="rgba(255,255,255,0.22)"
-          stroke="#94a3b8"
-          strokeWidth="1.6"
-        />
+
         {/* Right Index (J) */}
-        <rect
-          x="391"
-          y="78"
-          width="26"
-          height="78"
-          rx="13"
+        <path
+          d="M 422 136 C 419 104, 411 78, 401 79 C 391 80, 389 106, 394 140"
           fill={fillFor('r-index')}
           stroke={strokeFor('r-index')}
           strokeWidth={widthFor('r-index')}
+          strokeLinecap="round"
         />
+
         {/* Right Middle (K) */}
-        <rect
-          x="425"
-          y="70"
-          width="26"
-          height="84"
-          rx="13"
+        <path
+          d="M 455 134 C 454 100, 448 70, 438 69 C 428 68, 424 98, 426 135"
           fill={fillFor('r-middle')}
           stroke={strokeFor('r-middle')}
           strokeWidth={widthFor('r-middle')}
+          strokeLinecap="round"
         />
+
         {/* Right Ring (L) */}
-        <rect
-          x="459"
-          y="78"
-          width="25"
-          height="78"
-          rx="12"
+        <path
+          d="M 486 136 C 486 106, 482 80, 472 78 C 463 76, 458 102, 459 134"
           fill={fillFor('r-ring')}
           stroke={strokeFor('r-ring')}
           strokeWidth={widthFor('r-ring')}
+          strokeLinecap="round"
         />
+
         {/* Right Pinky (;) */}
-        <rect
-          x="492"
-          y="96"
-          width="24"
-          height="62"
-          rx="12"
+        <path
+          d="M 512 140 C 514 116, 512 96, 504 93 C 496 91, 490 108, 490 136"
           fill={fillFor('r-pinky')}
           stroke={strokeFor('r-pinky')}
           strokeWidth={widthFor('r-pinky')}
+          strokeLinecap="round"
         />
       </g>
     </svg>
