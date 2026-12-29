@@ -342,15 +342,17 @@ const DRILL_BANKS: Record<string, string[]> = {
 };
 
 function detectDrillKey(title: string, basePrompt: string): string | null {
-  const hay = `${title} ${basePrompt}`.toLowerCase();
+  // Prefer the specific lesson/module portion after "—" so phase titles don't shadow lesson names
+  const specific = title.includes('—') ? title.split('—').slice(1).join(' ') : title;
+  const hay = `${specific} ${basePrompt}`.toLowerCase();
   if (hay.includes('left hand home row') || hay.includes('asdf fdsa')) return 'home-left';
   if (hay.includes('right hand home row') || hay.includes('jkl; ;lkj')) return 'home-right';
   if (hay.includes('home row') || hay.includes('key lab') || hay.includes('blind keys')) return 'home-full';
   if (hay.includes('top row')) return 'top-row';
   if (hay.includes('bottom row')) return 'bottom-row';
   if (hay.includes('shift') || hay.includes('capital')) return 'shift-caps';
-  if (hay.includes('common words') || hay.includes('word builder')) return 'common-words';
   if (hay.includes('letter pairs') || hay.includes('bigram')) return 'bigrams';
+  if (hay.includes('common words') || hay.includes('word builder')) return 'common-words';
   if (hay.includes('number') || hay.includes('symbol') || hay.includes('dates')) return 'numbers-symbols';
   return null;
 }
