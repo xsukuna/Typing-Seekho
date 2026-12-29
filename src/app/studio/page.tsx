@@ -134,6 +134,10 @@ export default function FreeStudioPage() {
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
+    if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'a'].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+      return;
+    }
     if (!backspaceAllowed) {
       const blocked = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
       if (blocked.includes(e.key) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z')) {
@@ -392,10 +396,16 @@ export default function FreeStudioPage() {
       <div className="rounded-2xl border-2 border-indigo-500 bg-white p-6 shadow-md dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3 text-sm font-semibold">
-            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1 font-mono text-white">
-              <Clock className="h-3.5 w-3.5 text-amber-400" />
-              {formatTime(displaySecs)}
-            </span>
+            {timerEnabled ? (
+              <span className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1 font-mono text-white">
+                <Clock className="h-3.5 w-3.5 text-amber-400" />
+                {formatTime(displaySecs)}
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                No Timer
+              </span>
+            )}
             <span className="text-indigo-600 dark:text-indigo-400">{netWpm} WPM</span>
             <span className="text-slate-600 dark:text-slate-300">{kdph.toLocaleString()} KDPH</span>
             <span className={accuracy >= 95 ? 'text-emerald-600' : 'text-amber-600'}>
@@ -429,7 +439,10 @@ export default function FreeStudioPage() {
         {/* Passage Pane */}
         <div
           style={{ fontSize: `${fontSize}px` }}
-          className={`mt-4 max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono leading-relaxed dark:border-slate-800 dark:bg-slate-950 ${
+          onCopy={(e) => e.preventDefault()}
+          onCut={(e) => e.preventDefault()}
+          onContextMenu={(e) => e.preventDefault()}
+          className={`mt-4 max-h-60 select-none overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono leading-relaxed dark:border-slate-800 dark:bg-slate-950 ${
             boldText ? 'font-bold' : 'font-normal'
           }`}
         >
@@ -466,6 +479,11 @@ export default function FreeStudioPage() {
             setTyped(e.target.value);
           }}
           onKeyDown={handleKeyDown}
+          onPaste={(e) => e.preventDefault()}
+          onCopy={(e) => e.preventDefault()}
+          onCut={(e) => e.preventDefault()}
+          onDrop={(e) => e.preventDefault()}
+          onContextMenu={(e) => e.preventDefault()}
           spellCheck={false}
           autoCorrect="off"
           autoCapitalize="off"

@@ -312,7 +312,12 @@ function LearnSessionInner() {
           )}
         </div>
 
-        <div className="mt-4 max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-base leading-relaxed tracking-wide dark:border-slate-800 dark:bg-slate-950">
+        <div
+          onCopy={(e) => e.preventDefault()}
+          onCut={(e) => e.preventDefault()}
+          onContextMenu={(e) => e.preventDefault()}
+          className="mt-4 max-h-60 select-none overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-base leading-relaxed tracking-wide dark:border-slate-800 dark:bg-slate-950"
+        >
           {prompt.split('').map((char, idx) => {
             const isCurrent = idx === typed.length;
             let cls = 'text-slate-400 dark:text-slate-500';
@@ -345,6 +350,11 @@ function LearnSessionInner() {
             setTyped(e.target.value);
           }}
           onKeyDown={handleKeyDown}
+          onPaste={(e) => e.preventDefault()}
+          onCopy={(e) => e.preventDefault()}
+          onCut={(e) => e.preventDefault()}
+          onDrop={(e) => e.preventDefault()}
+          onContextMenu={(e) => e.preventDefault()}
           spellCheck={false}
           autoCorrect="off"
           autoCapitalize="off"
