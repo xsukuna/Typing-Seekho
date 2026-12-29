@@ -2,6 +2,36 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+.dark body {
+  background-color: #070b14;
+  color: #e2e8f0;
+}
+
+.dark .bg-white,
+.dark .bg-white\/90,
+.dark .bg-white\/80 {
+  background-color: #0f172a !important;
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-slate-100\/70 {
+  background-color: #131c31 !important;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #0b1220;
+  color: #f1f5f9;
+  border-color: #1e293b;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
