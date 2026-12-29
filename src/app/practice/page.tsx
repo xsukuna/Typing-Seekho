@@ -21,7 +21,7 @@ export default function PracticePage() {
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-8">
       <div>
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
-          Practice Centre
+          Mock Studio
         </h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           Free-form timed runs, custom durations, and passage filters. Scores here never count toward exam readiness.

@@ -177,7 +177,7 @@ export default function FreeStudioPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
-            Free Practice Studio
+            Practice Center
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Practice at your own pace with no timer (or optional timer), custom KD length (5,000–15,000+), Backspace ON/OFF, and custom text upload.
