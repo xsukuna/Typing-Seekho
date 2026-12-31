@@ -579,17 +579,20 @@ export default function FreeStudioPage() {
           {highlightText || highlightErrors ? (
             passage.split('').map((char, idx) => {
               const isCurrent = idx === typed.length;
-              let cls = 'text-slate-400 dark:text-slate-500';
+              const baseColor = highlightText
+                ? 'text-slate-400 dark:text-slate-500'
+                : 'text-slate-800 dark:text-slate-200';
+              let cls = baseColor;
               if (idx < typed.length) {
                 const isCorrect = typed[idx] === char;
                 if (isCorrect) {
                   cls = highlightText
                     ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-slate-700 dark:text-slate-300';
+                    : baseColor;
                 } else {
                   cls = highlightErrors
                     ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300'
-                    : 'text-slate-700 dark:text-slate-300';
+                    : baseColor;
                 }
               } else if (isCurrent && highlightText) {
                 cls = 'bg-indigo-600 text-white rounded px-0.5';
