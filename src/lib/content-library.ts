@@ -1,4 +1,4 @@
-// Rich, authentic, non-repeating English and Hindi typing content library.
+﻿// Rich, authentic, non-repeating English and Hindi typing content library.
 // Every paragraph is unique prose written specifically for government exam aspirants
 // and touch-typing learners so long sessions (10–60 min) stay engaging and never loop
 // a single sentence back-to-back.
@@ -126,10 +126,10 @@ export const ENGLISH_ARTICLES: TopicArticle[] = [
     category: 'Administration',
     difficulty: 'hard',
     paragraphs: [
-      'Memorandum No. 14/2026-Estt.(B), dated 28/12/2026, reminds all attached offices that quarterly Utilization Certificates (UCs) must reconcile opening balances, fresh grants-in-aid, and unspent allocations down to the exact rupee—for instance, Rs. 4,82,750.00—before 15/01/2027.',
+      'Memorandum No. 14/2026-Estt.(B), dated 28/12/2026, reminds all attached offices that quarterly Utilization Certificates (UCs) must reconcile opening balances, fresh grants-in-aid, and unspent allocations down to the exact rupee-for instance, Rs. 4,82,750.00-before 15/01/2027.',
       'Drafting crisp official letters requires stripping away vague phrasing. Reference numbers such as TS-2026/HR/049-Rev.2, precise dates in DD/MM/YYYY format, and clearly numbered action points allow busy officers to approve proposals without returning files for routine clarification.',
       'When transcribing committee minutes, punctuation marks carry legal weight. Misplacing a comma in a clause, omitting a hyphen in a compound post title like "Junior Accounts Assistant-cum-Typist," or swapping uppercase acronyms (OBC/EWS/PwBD) can alter interpretation during audit scrutiny.',
-      'Under Section 8(1)(j) and allied archival directives, confidential personal data—including PAN, bank IFSC codes, and residential addresses—must be handled strictly on authorized workstations, with periodic log reviews verifying compliance across every clerical desk.',
+      'Under Section 8(1)(j) and allied archival directives, confidential personal data-including PAN, bank IFSC codes, and residential addresses-must be handled strictly on authorized workstations, with periodic log reviews verifying compliance across every clerical desk.',
     ],
   },
   {
@@ -138,7 +138,7 @@ export const ENGLISH_ARTICLES: TopicArticle[] = [
     category: 'Technology',
     difficulty: 'hard',
     paragraphs: [
-      'Modern offices process thousands of emails, PDF circulars, and spreadsheet attachments every week. Phishing campaigns exploit routine urgency—mimicking HR notices, tax refunds, or IT password resets—to trick rushed staff into clicking forged URLs or opening macro-enabled files.',
+      'Modern offices process thousands of emails, PDF circulars, and spreadsheet attachments every week. Phishing campaigns exploit routine urgency-mimicking HR notices, tax refunds, or IT password resets-to trick rushed staff into clicking forged URLs or opening macro-enabled files.',
       'Strong authentication combines long, memorable passphrases with hardware keys or app-based multi-factor codes (TOTP). Reusing a single password across personal shopping portals and official e-Office dashboards turns one minor breach into an enterprise-wide incident.',
       'Regular offline backups follow the practical 3-2-1 rule: keep three copies of critical records, across two distinct storage media, with at least one copy isolated offline. When ransomware strikes an unpatched workstation, verified backups cut recovery time from weeks to hours.',
       'Routine software patching, least-privilege folder permissions, and calm skepticism toward unexpected urgency form the strongest defensive layer. Technology blocks many automated probes, yet alert human judgement remains indispensable at every desk.',
@@ -152,7 +152,7 @@ export const ENGLISH_ARTICLES: TopicArticle[] = [
     paragraphs: [
       'Integrating gigawatts of utility-scale solar parks and offshore wind turbines poses a fascinating engineering challenge: supply peaks when clouds clear or winds gust, whereas household demand spikes sharply between 18:30 and 22:00 hrs across summer evenings.',
       'Grid operators maintain frequency close to 50.00 Hz by pairing weather forecasting models with pumped-hydro reservoirs, lithium-iron-phosphate (LFP) battery banks, and fast-ramping peaking units. Real-time SCADA telemetry samples substation loads several times per second.',
-      'On the consumer side, smart time-of-day tariffs encourage factories, cold-storage plants, and electric-vehicle depots to shift flexible charging loads toward sunny midday windows—lowering wholesale energy costs while reducing curtailment across desert transmission lines.',
+      'On the consumer side, smart time-of-day tariffs encourage factories, cold-storage plants, and electric-vehicle depots to shift flexible charging loads toward sunny midday windows-lowering wholesale energy costs while reducing curtailment across desert transmission lines.',
       'Transparent regulatory filings (Form D-4, Annexure-II) track aggregate technical and commercial (AT&C) losses district by district, helping state utilities prioritize feeder upgrades, capacitor banks, and automated billing accuracy.',
     ],
   },
@@ -372,8 +372,8 @@ const DRILL_BANKS: Record<string, string[]> = {
 };
 
 function detectDrillKey(title: string, basePrompt: string): string | null {
-  // Prefer the specific lesson/module portion after "—" so phase titles don't shadow lesson names
-  const specific = title.includes('—') ? title.split('—').slice(1).join(' ') : title;
+  // Prefer the specific lesson/module portion after "-" so phase titles don't shadow lesson names
+  const specific = title.includes('-') ? title.split('-').slice(1).join(' ') : title;
   const hay = `${specific} ${basePrompt}`.toLowerCase();
   if (hay.includes('index fingers') || hay.includes('fff jjj')) return 'home-fj';
   if (hay.includes('middle fingers') || hay.includes('ddd kkk')) return 'home-dk';

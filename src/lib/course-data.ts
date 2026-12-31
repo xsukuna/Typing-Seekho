@@ -1,4 +1,4 @@
-export interface CoursePhase {
+﻿export interface CoursePhase {
   id: string;
   days: string;
   title: string;
@@ -68,7 +68,7 @@ export const COURSE_PHASES: CoursePhase[] = [
     focus: 'Sentences, commas, periods, dates, and figures',
     exitWpm: 24,
     exitAccuracy: 95,
-    fingerTip: 'Keep your eyes on the screen when typing numbers—use the top number row.',
+    fingerTip: 'Keep your eyes on the screen when typing numbers-use the top number row.',
     lessons: [
       { id: 'p4-l1', title: 'Formal Sentences', prompt: 'The office will remain open from Monday to Friday.' },
       { id: 'p4-l2', title: 'Dates & Numbers', prompt: 'Circular No. 48/2026 dated 27/12/2026 for Rs. 15,000.' },
@@ -81,7 +81,7 @@ export const COURSE_PHASES: CoursePhase[] = [
     focus: 'Eliminate bursts and pauses with steady rhythm',
     exitWpm: 28,
     exitAccuracy: 95,
-    fingerTip: 'Type at a steady beat—slowing down slightly on hard words is faster than fixing mistakes.',
+    fingerTip: 'Type at a steady beat-slowing down slightly on hard words is faster than fixing mistakes.',
     lessons: [
       { id: 'p5-l1', title: 'Steady Rhythm Passage', prompt: '' },
       { id: 'p5-l2', title: 'Speed Ladder Run', prompt: '' },
@@ -107,7 +107,7 @@ export const COURSE_PHASES: CoursePhase[] = [
     focus: 'No-backspace discipline and 10–15 minute endurance',
     exitWpm: 35,
     exitAccuracy: 96,
-    fingerTip: 'In exams like RRB NTPC, Backspace is blocked—commit to every keystroke.',
+    fingerTip: 'In exams like RRB NTPC, Backspace is blocked-commit to every keystroke.',
     lessons: [
       { id: 'p7-l1', title: 'No-Backspace Precision Run', prompt: '' },
       { id: 'p7-l2', title: '15-Minute Endurance Passage', prompt: '' },
@@ -133,7 +133,7 @@ export const COURSE_PHASES: CoursePhase[] = [
     focus: 'Exam-day readiness at 40+ WPM and 96% accuracy',
     exitWpm: 40,
     exitAccuracy: 96,
-    fingerTip: 'You are ready for strict Exam Mode—stay calm, breathe evenly, and trust your muscle memory.',
+    fingerTip: 'You are ready for strict Exam Mode-stay calm, breathe evenly, and trust your muscle memory.',
     lessons: [
       { id: 'p9-l1', title: 'Final Readiness Passage', prompt: '' },
       { id: 'p9-l2', title: '45 WPM Exam Simulation', prompt: '' },

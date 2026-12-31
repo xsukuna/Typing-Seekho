@@ -52,6 +52,7 @@ export default function FreeStudioPage() {
   const [timerEnabled, setTimerEnabled] = useState<boolean>(false);
   const [timerMinutes, setTimerMinutes] = useState<number>(10);
   const [boldText, setBoldText] = useState<boolean>(false);
+  const [highlightText, setHighlightText] = useState<boolean>(true);
   const [highlightErrors, setHighlightErrors] = useState<boolean>(true);
   const [autoScroll, setAutoScroll] = useState<boolean>(true);
   const [backspaceAllowed, setBackspaceAllowed] = useState<boolean>(true);
@@ -98,10 +99,10 @@ export default function FreeStudioPage() {
   }, []);
 
   useEffect(() => {
-    if (autoScroll && highlightErrors && activeCharRef.current) {
+    if (autoScroll && (highlightText || highlightErrors) && activeCharRef.current) {
       activeCharRef.current.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
-  }, [typed.length, highlightErrors, autoScroll]);
+  }, [typed.length, highlightText, highlightErrors, autoScroll]);
 
   useEffect(() => {
     if (!startedAt || submitted) return;
@@ -431,14 +432,25 @@ export default function FreeStudioPage() {
           </button>
           <button
             type="button"
-            onClick={() => setHighlightErrors((h) => !h)}
+            onClick={() => setHighlightText((h) => !h)}
             className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${
-              highlightErrors
+              highlightText
                 ? 'border-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
                 : 'border-slate-300 dark:border-slate-700'
             }`}
           >
-            Highlight: {highlightErrors ? 'ON' : 'OFF'}
+            Text Highlight: {highlightText ? 'ON' : 'OFF'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setHighlightErrors((e) => !e)}
+            className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+              highlightErrors
+                ? 'border-red-600 bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300'
+                : 'border-slate-300 dark:border-slate-700'
+            }`}
+          >
+            Error Highlight: {highlightErrors ? 'ON' : 'OFF'}
           </button>
           <button
             type="button"
@@ -554,16 +566,22 @@ export default function FreeStudioPage() {
             boldText ? 'font-bold' : 'font-normal'
           }`}
         >
-          {highlightErrors ? (
+          {highlightText || highlightErrors ? (
             passage.split('').map((char, idx) => {
               const isCurrent = idx === typed.length;
               let cls = 'text-slate-400 dark:text-slate-500';
               if (idx < typed.length) {
-                cls =
-                  typed[idx] === char
+                const isCorrect = typed[idx] === char;
+                if (isCorrect) {
+                  cls = highlightText
                     ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300';
-              } else if (isCurrent) {
+                    : 'text-slate-700 dark:text-slate-300';
+                } else {
+                  cls = highlightErrors
+                    ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300'
+                    : 'text-slate-700 dark:text-slate-300';
+                }
+              } else if (isCurrent && highlightText) {
                 cls = 'bg-indigo-600 text-white rounded px-0.5';
               }
               return (

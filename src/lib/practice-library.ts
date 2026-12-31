@@ -1,4 +1,4 @@
-// Practice Center Full-Chapter Library: 252 complete, cohesive chapters & stories
+﻿// Practice Center Full-Chapter Library: 252 complete, cohesive chapters & stories
 // (212 English + 40 Hindi) across History, Geography, Polity, Literature, Stories,
 // Economy, Science, Essays, and Governance. Every entry is structured as one complete
 // readable chapter from opening to conclusion so learners can finish a whole story
@@ -91,12 +91,12 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
         `Before long-distance communications existed, information moved along dusty highways, caravan tracks, and coastal sea lanes. Couriers, pilgrims, and merchant guilds carried not only goods and coins, but also new scripts, medicinal knowledge, astronomical tables, and philosophical arguments between distant regions.`,
       ],
       details: (t) => [
-        `A closer look at ${t} highlights the practical institutions that sustained it over generations. Standardized procedures, reliable record-keeping, and clear lines of responsibility allowed complex undertakings—whether granaries, irrigation tanks, dockyards, or reform societies—to endure beyond the lifetime of a single founder.`,
+        `A closer look at ${t} highlights the practical institutions that sustained it over generations. Standardized procedures, reliable record-keeping, and clear lines of responsibility allowed complex undertakings-whether granaries, irrigation tanks, dockyards, or reform societies-to endure beyond the lifetime of a single founder.`,
         `At the same time, cultural life flourished alongside administration. Stone masons, weavers, metallurgists, poets, and teachers lent recognizable texture to the period. Their surviving works remind us that prosperity was measured not merely by treasury ledgers, but by learning, craftsmanship, and civic grace.`,
         `Sources describing ${t} also capture moments of spirited disagreement and adaptation. Reformers questioned rigid habits, local councils negotiated fair levies, and ordinary families adjusted courageously whenever droughts, conflicts, or shifting political borders reshaped their routines.`,
       ],
       impact: (t) => [
-        `The lasting influence of ${t} reached far beyond its own century. Ideas tested during this phase—such as moral governance, municipal sanitation, decentralized guilds, or peaceful collective action—reappeared in later legal codes, educational curricula, and public movements across the subcontinent.`,
+        `The lasting influence of ${t} reached far beyond its own century. Ideas tested during this phase-such as moral governance, municipal sanitation, decentralized guilds, or peaceful collective action-reappeared in later legal codes, educational curricula, and public movements across the subcontinent.`,
         `For modern students preparing for competitive examinations, understanding ${t} connects scattered dates into a coherent story of cause and effect. Seeing why institutions rose, where they faltered, and how people rebuilt makes historical memory both sharper and more meaningful.`,
       ],
       reflection: (t) => [
@@ -207,7 +207,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
         `Crucially, citizen participation keeps ${t} alive between elections. Reading public notices, attending local gram sabhas or ward meetings, respecting shared duties, and seeking verified records turn lofty constitutional text into reliable everyday governance.`,
       ],
       impact: (t) => [
-        `Over decades of judicial interpretation and thoughtful amendments, ${t} has evolved steadily to meet new technological, economic, and social realities—from digital privacy and environmental stewardship to stronger representation at the grassroots.`,
+        `Over decades of judicial interpretation and thoughtful amendments, ${t} has evolved steadily to meet new technological, economic, and social realities-from digital privacy and environmental stewardship to stronger representation at the grassroots.`,
         `For public service aspirants, mastering ${t} builds both examination confidence and administrative ethics. Understanding the spirit behind each rule equips future officers to treat every applicant with courtesy, impartiality, and accuracy.`,
       ],
       reflection: (t) => [
@@ -300,7 +300,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
     sections: {
       intro: (t) => [
         `${t}. It began on an ordinary Tuesday morning when cool mist still clung to the neem branches outside the verandah. Across the lane, shutters rolled upward one by one, filling the quiet street with the familiar clatter of milk cans, bicycle bells, and soft radio music.`,
-        `Arjun adjusted the strap of his worn canvas satchel and paused beside the corner shop. He had walked this exact road every morning for months, yet today something tiny and unexpected caught his eye—a faded slip of paper folded neatly beside the stone step, waiting patiently for someone unhurried enough to notice.`,
+        `Arjun adjusted the strap of his worn canvas satchel and paused beside the corner shop. He had walked this exact road every morning for months, yet today something tiny and unexpected caught his eye-a faded slip of paper folded neatly beside the stone step, waiting patiently for someone unhurried enough to notice.`,
       ],
       context: (t) => [
         `People in small towns remember stories the way old walls remember summer heat. The elders drinking ginger tea near the platform benches still spoke warmly of the days tied to ${t}, recalling how one small act of kindness or steady determination had quietly changed an entire neighbourhood.`,
@@ -308,7 +308,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       ],
       details: (t) => [
         `Unfolding the story behind ${t} took patience rather than haste. Each person Arjun asked added one careful piece: the retired postmaster remembered a date smudged in blue ink, the bookbinder recalled a linen ribbon sewn thirty winters ago, and the station clerk smiled while pulling a heavy cloth-bound ledger from the lower shelf.`,
-        `Every page in that ledger had been filled in neat, unhurried handwriting. There were no crossed-out rows or frantic scribbles—only calm columns of names, destinations, timings, and quiet notes celebrating trains that arrived safely through fog and storm.`,
+        `Every page in that ledger had been filled in neat, unhurried handwriting. There were no crossed-out rows or frantic scribbles-only calm columns of names, destinations, timings, and quiet notes celebrating trains that arrived safely through fog and storm.`,
         `By late afternoon, the clouds broke into bright patches of gold. A fresh breeze swept down from the hills, shaking raindrops from the gulmohar leaves onto the warm pavement while children raced paper boats along the sparkling gutter channel.`,
       ],
       impact: (t) => [
@@ -318,7 +318,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
         `That evening he opened his notebook on the wooden desk beside the lamp and wrote down everything he had learned before the memory could blur. Typing it slowly later that night felt oddly peaceful, as though every steady keystroke gave those old stories a fresh breath of life.`,
       ],
       conclusion: (t) => [
-        `And so ${t} stayed with him long after the monsoon ended—a gentle reminder to stay observant, keep promises faithfully, and appreciate the quiet beauty hidden inside ordinary days.`,
+        `And so ${t} stayed with him long after the monsoon ended-a gentle reminder to stay observant, keep promises faithfully, and appreciate the quiet beauty hidden inside ordinary days.`,
       ],
     },
   },
@@ -361,7 +361,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
         `Over longer horizons, sustainable progress relies on balancing consumption with productive investment. Highways, laboratories, schools, clean power grids, and rural broadband generate compounding returns across decades rather than single fiscal quarters.`,
       ],
       impact: (t) => [
-        `Ultimately, the practical success of ${t} is measured at the household level—steadier incomes, lower everyday friction, fairer opportunities for young workers, and stronger resilience during global economic swings.`,
+        `Ultimately, the practical success of ${t} is measured at the household level-steadier incomes, lower everyday friction, fairer opportunities for young workers, and stronger resilience during global economic swings.`,
       ],
       reflection: (t) => [
         `Financial literacy grows from simple disciplined habits: tracking expenses honestly, comparing terms carefully, protecting passwords and account numbers, and choosing patience over impulsive speculation.`,
@@ -449,7 +449,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       ],
       details: (t) => [
         `Consider how ${t} shows up in practical preparation. Setting a fixed study hour, keeping your desk uncluttered, silencing unnecessary notifications, and breaking ambitious targets into manageable steps remove needless mental friction.`,
-        `Setbacks remain an inevitable part of growth. Treating an off day or a high error count as calm feedback—rather than a reason to quit—keeps momentum unbroken across weeks and months.`,
+        `Setbacks remain an inevitable part of growth. Treating an off day or a high error count as calm feedback-rather than a reason to quit-keeps momentum unbroken across weeks and months.`,
         `Encouraging ${t} in our own circle also lifts others. A quiet word of patience, an honest review of progress, and steady respect for shared rules create calmer homes, classrooms, and workplaces.`,
       ],
       impact: (t) => [
@@ -459,7 +459,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
         `Whenever stress whispers that you must rush, pause for one slow breath and return to the fundamentals right in front of you. Clarity returns quickly when attention stops bouncing away.`,
       ],
       conclusion: (t) => [
-        `In the end, ${t} is a daily craft—simple in principle, deeply rewarding in practice, and open to anyone willing to begin honestly today.`,
+        `In the end, ${t} is a daily craft-simple in principle, deeply rewarding in practice, and open to anyone willing to begin honestly today.`,
       ],
     },
   },
@@ -558,7 +558,7 @@ const HINDI_CHAPTERS: { title: string; category: PracticeCategory; paragraphs: s
     ],
   },
   {
-    title: 'रेलवे स्टेशन की सुबह — एक लघु कथा',
+    title: 'रेलवे स्टेशन की सुबह - एक लघु कथा',
     category: 'Stories',
     paragraphs: [
       'कहानी: रेलवे स्टेशन की सुबह। सूर्योदय से पहले हल्के कोहरे के बीच स्टेशन की पीली बत्तियाँ धीमे-धीमे चमक रही थीं। चाय की केतली से उठती भाप और दूर से आती रेल की मधुर सीटी प्रत्येक यात्री को एक नई यात्रा की शुरुआत का अनुभव करा रही थी।',
@@ -639,7 +639,7 @@ function buildLibrary(): PracticeEntry[] {
   let hiCounter = 1;
   for (let round = 0; round < 4; round++) {
     HINDI_CHAPTERS.forEach((topic, idx) => {
-      const displayTitle = round === 0 ? topic.title : `${topic.title} — खंड ${round + 1}`;
+      const displayTitle = round === 0 ? topic.title : `${topic.title} - खंड ${round + 1}`;
       const paragraphs = [
         ...topic.paragraphs,
         `अभ्यास विस्तार (${displayTitle}): नियमित और ध्यानपूर्वक हिंदी टंकण करने से कठिन शब्द, संयुक्त अक्षर और विराम चिह्न भी सरल लगने लगते हैं। इस पूरे अध्याय को बिना जल्दबाज़ी के आरंभ से अंत तक टाइप करके अपनी गति और शुद्धता का संतुलन जाँचें।`,
