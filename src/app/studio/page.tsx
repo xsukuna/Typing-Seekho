@@ -65,6 +65,16 @@ export default function FreeStudioPage() {
   const [activeEntry, setActiveEntry] = useState<PracticeEntry>(() => PRACTICE_LIBRARY[0]);
   const [seenIds, setSeenIds] = useState<string[]>(() => [PRACTICE_LIBRARY[0].id]);
 
+  // Pick a random chapter/story every time Practice Center is opened
+  useEffect(() => {
+    const enPool = PRACTICE_LIBRARY.filter((e) => e.language === 'en');
+    if (enPool.length > 0) {
+      const randomEntry = enPool[Math.floor(Math.random() * enPool.length)];
+      setActiveEntry(randomEntry);
+      setSeenIds([randomEntry.id]);
+    }
+  }, []);
+
   const [typed, setTyped] = useState<string>('');
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [elapsedSecs, setElapsedSecs] = useState<number>(0);
