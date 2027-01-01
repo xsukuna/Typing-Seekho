@@ -1,4 +1,4 @@
-﻿// Practice Center Full-Chapter Library: 252 complete, cohesive chapters & stories
+// Practice Center Full-Chapter Library: 252 complete, cohesive chapters & stories
 // (212 English + 40 Hindi) across History, Geography, Polity, Literature, Stories,
 // Economy, Science, Essays, and Governance. Every entry is structured as one complete
 // readable chapter from opening to conclusion so learners can finish a whole story

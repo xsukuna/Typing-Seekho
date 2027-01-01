@@ -2,7 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { COURSE_PHASES, HINDI_COURSE_PHASES, TRAINING_MODULES } from '@/lib/course-data';
+import {
+  COURSE_PHASES,
+  HINDI_COURSE_PHASES,
+  HINDI_TRAINING_MODULES,
+  TRAINING_MODULES,
+} from '@/lib/course-data';
+import { HINDI_LAYOUTS, HindiLayoutId } from '@/lib/hindi-layouts';
 import { HINDI_ARTICLES } from '@/lib/content-library';
 import {
   CheckCircle2,
@@ -92,6 +98,7 @@ function parseCustomSeconds(val: string): number | null {
 export default function LearnPage() {
   const router = useRouter();
   const [lang, setLang] = useState<'en' | 'hi'>('en');
+  const [hindiLayout, setHindiLayout] = useState<HindiLayoutId>('mangal-remington-gail');
   const [durationSeconds, setDurationSeconds] = useState<number>(600);
   const [customDuration, setCustomDuration] = useState<string>('');
   const [toolLevel, setToolLevel] = useState<'All' | 'Beginner' | 'Intermediate' | 'Advanced'>('All');
@@ -127,13 +134,15 @@ export default function LearnPage() {
       prompt,
       tip,
       lang: lessonLang,
+      layout: hindiLayout,
       duration: String(durationSeconds),
       key: key ?? title,
     });
     router.push(`/learn/session?${params.toString()}`);
   }
 
-  const filteredTools = TRAINING_MODULES.filter(
+  const toolsSource = lang === 'hi' ? HINDI_TRAINING_MODULES : TRAINING_MODULES;
+  const filteredTools = toolsSource.filter(
     (m) => toolLevel === 'All' || m.level === toolLevel
   );
 
@@ -207,6 +216,23 @@ export default function LearnPage() {
             Hindi (हिंदी)
           </button>
         </div>
+
+        {lang === 'hi' && (
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold uppercase text-slate-500">Font / Layout:</span>
+            <select
+              value={hindiLayout}
+              onChange={(e) => setHindiLayout(e.target.value as HindiLayoutId)}
+              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium dark:border-slate-700 dark:bg-slate-800"
+            >
+              {HINDI_LAYOUTS.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase text-slate-500">Duration:</span>
@@ -510,7 +536,7 @@ export default function LearnPage() {
                     `${mod.name} (${mod.level})`,
                     mod.samplePrompt,
                     mod.whatYouDo,
-                    'en',
+                    lang,
                     `mod-${mod.id}`
                   )
                 }

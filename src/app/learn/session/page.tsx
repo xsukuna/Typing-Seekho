@@ -5,7 +5,12 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { COURSE_PHASES } from '@/lib/course-data';
 import { buildVariedSessionText } from '@/lib/content-library';
-import { HINDI_LAYOUTS, HindiLayoutId, REMINGTON_GAIL_MAP } from '@/lib/hindi-layouts';
+import {
+  HINDI_LAYOUTS,
+  HindiLayoutId,
+  INSCRIPT_MAP,
+  REMINGTON_GAIL_MAP,
+} from '@/lib/hindi-layouts';
 import { TypingIntroSlides } from '@/components/TypingIntroSlides';
 import {
   ArrowLeft,
@@ -41,6 +46,7 @@ function LearnSessionInner() {
   const promptParam = sp.get('prompt') ?? COURSE_PHASES[0].lessons[0].prompt;
   const tipParam = sp.get('tip') ?? COURSE_PHASES[0].fingerTip;
   const langParam = sp.get('lang') === 'hi' ? 'hi' : 'en';
+  const layoutParam = (sp.get('layout') as HindiLayoutId) ?? 'mangal-remington-gail';
   const durParam = Number(sp.get('duration') ?? '300');
   const lessonKey = sp.get('key') ?? titleParam;
 
@@ -49,7 +55,7 @@ function LearnSessionInner() {
   );
   const [customInput, setCustomInput] = useState('');
   const [customError, setCustomError] = useState('');
-  const [hindiLayout, setHindiLayout] = useState<HindiLayoutId>('mangal-remington-gail');
+  const [hindiLayout, setHindiLayout] = useState<HindiLayoutId>(layoutParam);
   const [seed, setSeed] = useState<number>(0);
 
   const [typed, setTyped] = useState('');
@@ -158,13 +164,18 @@ function LearnSessionInner() {
     }
     if (
       langParam === 'hi' &&
-      hindiLayout === 'mangal-remington-gail' &&
       e.key.length === 1 &&
       !e.ctrlKey &&
       !e.metaKey &&
       !e.altKey
     ) {
-      const mapped = REMINGTON_GAIL_MAP[e.key.toLowerCase()];
+      const keyMap =
+        hindiLayout === 'mangal-inscript'
+          ? INSCRIPT_MAP
+          : hindiLayout === 'mangal-remington-gail' || hindiLayout === 'mangal-remington-cbi'
+          ? REMINGTON_GAIL_MAP
+          : null;
+      const mapped = keyMap?.[e.key.toLowerCase()];
       if (mapped) {
         e.preventDefault();
         if (!startedAt) setStartedAt(Date.now());

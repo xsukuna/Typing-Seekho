@@ -1,4 +1,4 @@
-﻿export interface CoursePhase {
+export interface CoursePhase {
   id: string;
   days: string;
   title: string;
@@ -347,5 +347,96 @@ export const HINDI_COURSE_PHASES: CoursePhase[] = [
       { id: 'hi-m8-l1', title: '1. Full Hindi Exam Simulation', prompt: '' },
       { id: 'hi-m8-l2', title: '2. 45 WPM Hindi Stretch Test', prompt: '' },
     ],
+  },
+];
+
+export const HINDI_TRAINING_MODULES: TrainingModule[] = [
+  {
+    id: 'hi-key-lab',
+    name: 'कुंजी अभ्यास (Key Lab)',
+    level: 'Beginner',
+    whatYouDo: 'होम रो की कुंजियाँ दो-दो करके उंगली मार्गदर्शन के साथ सीखें',
+    movesOnWhen: 'नई कुंजियों पर दो बार 95% शुद्धता',
+    samplePrompt: 'कर सर हर पर मर नर तर वर घर दर',
+  },
+  {
+    id: 'hi-blind-keys',
+    name: 'ब्लाइंड कीज़ (Blind Keys)',
+    level: 'Beginner',
+    whatYouDo: 'बिना कीबोर्ड देखे स्पर्श स्मृति से हिंदी टाइपिंग का अभ्यास करें',
+    movesOnWhen: '95% शुद्धता',
+    samplePrompt: 'कमल नमन सुमन किरण कुमार मीरा',
+  },
+  {
+    id: 'hi-word-builder',
+    name: 'शब्द निर्माण (Word Builder)',
+    level: 'Beginner',
+    whatYouDo: 'सामान्य हिंदी शब्दों और मात्राओं (ि, ी, ु, ू) का अभ्यास करें',
+    movesOnWhen: '96% शुद्धता पर लक्ष्य गति',
+    samplePrompt: 'भारत सरकार कार्यालय आवेदन पत्र प्रमाणपत्र',
+  },
+  {
+    id: 'hi-rhythm-trainer',
+    name: 'लय प्रशिक्षक (Rhythm Trainer)',
+    level: 'Intermediate',
+    whatYouDo: 'बिना रुके और बिना हड़बड़ी के एकसमान लय में गद्यांश टाइप करें',
+    movesOnWhen: '3 मिनट तक स्थिर गति',
+    samplePrompt: '',
+  },
+  {
+    id: 'hi-speed-ladder',
+    name: 'स्पीड लैडर (Speed Ladder)',
+    level: 'Intermediate',
+    whatYouDo: 'हर शुद्ध प्रयास के साथ अपनी हिंदी गति 2 WPM बढ़ाएँ',
+    movesOnWhen: '95% शुद्धता पर स्तर पूर्ण',
+    samplePrompt: '',
+  },
+  {
+    id: 'hi-accuracy-gate',
+    name: 'शुद्धता द्वार (Accuracy Gate)',
+    level: 'Intermediate',
+    whatYouDo: 'गति से पहले बिना त्रुटि के शुद्ध मात्रा और संयुक्ताक्षर लिखें',
+    movesOnWhen: 'लगातार 5 शुद्ध पंक्तियाँ',
+    samplePrompt: '',
+  },
+  {
+    id: 'hi-weak-key-clinic',
+    name: 'कमज़ोर कुंजी क्लिनिक (Weak-Key Clinic)',
+    level: 'Intermediate',
+    whatYouDo: 'कठिन संयुक्ताक्षर (क्ष, त्र, ज्ञ, श्र), रेफ और नुक्ता का अभ्यास करें',
+    movesOnWhen: 'कठिन कुंजियों की त्रुटि आधी हो जाए',
+    samplePrompt: 'कर्म धर्म कार्य प्रकाश क्रम क्षेत्र पत्र ज्ञान श्रम',
+  },
+  {
+    id: 'hi-no-backspace',
+    name: 'नो-बैकस्पेस ट्रेनर (No-Backspace)',
+    level: 'Advanced',
+    whatYouDo: 'Backspace, Delete और Arrow कुंजियाँ बंद रखकर परीक्षा अभ्यास करें',
+    movesOnWhen: 'त्रुटियाँ परीक्षा सीमा के भीतर',
+    samplePrompt: '',
+  },
+  {
+    id: 'hi-numbers-symbols',
+    name: 'अंक और विराम चिह्न (Numbers & Symbols)',
+    level: 'Intermediate',
+    whatYouDo: 'दिनांक, परिपत्र संख्या, पूर्ण विराम (।) और कोष्ठक का अभ्यास करें',
+    movesOnWhen: '95% शुद्धता',
+    samplePrompt: 'परिपत्र संख्या 48/2026 दिनांक 29/12/2026 — राशि रु. 14,500.00।',
+  },
+  {
+    id: 'hi-copy-from-paper',
+    name: 'पेपर से टाइपिंग (Copy from Paper)',
+    level: 'Advanced',
+    whatYouDo: 'बिना पंक्ति छोड़े या दोहराए लंबे हिंदी गद्यांश टाइप करें',
+    movesOnWhen: 'कोई पंक्ति छूटे या दोहराई न जाए',
+    samplePrompt: '',
+  },
+  {
+    id: 'hi-stamina-builder',
+    name: 'स्टैमिना बिल्डर (Stamina Builder)',
+    level: 'Advanced',
+    whatYouDo: '10, 15 और 30 मिनट के लंबे हिंदी गद्यांशों पर सहनशक्ति बढ़ाएँ',
+    movesOnWhen: 'अंतिम तिहाई गति प्रारंभिक गति के 10% के भीतर',
+    samplePrompt: '',
   },
 ];
