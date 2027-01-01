@@ -1,11 +1,16 @@
-export type HindiLayoutId = 'mangal-inscript' | 'mangal-remington-gail' | 'kruti-dev-010';
+export type HindiLayoutId =
+  | 'mangal-inscript'
+  | 'mangal-remington-gail'
+  | 'kruti-dev-010'
+  | 'mangal-remington-cbi'
+  | 'devlys-010';
 
 export interface HindiLayoutInfo {
   id: HindiLayoutId;
   name: string;
-  scriptType: 'Unicode (Mangal)' | 'Legacy Font (Kruti Dev 010)';
+  scriptType: 'Unicode (Mangal)' | 'Legacy Font (Kruti Dev 010)' | 'Legacy Font (DevLys 010)';
   description: string;
-  release: 1;
+  release: 1 | 2;
 }
 
 export const HINDI_LAYOUTS: HindiLayoutInfo[] = [
@@ -25,10 +30,24 @@ export const HINDI_LAYOUTS: HindiLayoutInfo[] = [
   },
   {
     id: 'kruti-dev-010',
-    name: 'Kruti Dev 010',
+    name: 'Kruti Dev 010 (Remington)',
     scriptType: 'Legacy Font (Kruti Dev 010)',
-    description: 'Legacy ASCII-mapped Hindi font used in state and police exams.',
+    description: 'Legacy ASCII-mapped Hindi font used in state and railway exams.',
     release: 1,
+  },
+  {
+    id: 'mangal-remington-cbi',
+    name: 'Mangal (Remington CBI)',
+    scriptType: 'Unicode (Mangal)',
+    description: 'Remington CBI Unicode layout used in departmental exams.',
+    release: 2,
+  },
+  {
+    id: 'devlys-010',
+    name: 'DevLys 010 (Remington)',
+    scriptType: 'Legacy Font (DevLys 010)',
+    description: 'Legacy Remington font used in Rajasthan and HP state tests.',
+    release: 2,
   },
 ];
 
@@ -60,4 +79,35 @@ export const REMINGTON_GAIL_MAP: Record<string, string> = {
   b: 'इ',
   n: 'द',
   m: 'उ',
+};
+
+// Core InScript in-browser key mapping
+export const INSCRIPT_MAP: Record<string, string> = {
+  a: 'ो',
+  s: 'े',
+  d: '्',
+  f: 'ि',
+  g: 'ु',
+  h: 'प',
+  j: 'र',
+  k: 'क',
+  l: 'त',
+  ';': 'च',
+  q: 'ौ',
+  w: 'ै',
+  e: 'ा',
+  r: 'ी',
+  t: 'ू',
+  y: 'ब',
+  u: 'ह',
+  i: 'ग',
+  o: 'द',
+  p: 'ज',
+  z: 'ॉ',
+  x: 'ं',
+  c: 'म',
+  v: 'न',
+  b: 'व',
+  n: 'ल',
+  m: 'स',
 };

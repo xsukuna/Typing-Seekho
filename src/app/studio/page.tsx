@@ -65,14 +65,43 @@ export default function FreeStudioPage() {
   const [activeEntry, setActiveEntry] = useState<PracticeEntry>(() => PRACTICE_LIBRARY[0]);
   const [seenIds, setSeenIds] = useState<string[]>(() => [PRACTICE_LIBRARY[0].id]);
 
-  // Pick a random chapter/story every time Practice Center is opened
   useEffect(() => {
-    const enPool = PRACTICE_LIBRARY.filter((e) => e.language === 'en');
-    if (enPool.length > 0) {
-      const randomEntry = enPool[Math.floor(Math.random() * enPool.length)];
-      setActiveEntry(randomEntry);
-      setSeenIds([randomEntry.id]);
+    const savedLang = localStorage.getItem('ts_lang');
+    if (savedLang === 'hi') {
+      setLang('hi');
+      const hiPool = PRACTICE_LIBRARY.filter((e) => e.language === 'hi');
+      if (hiPool.length > 0) {
+        const picked = hiPool[Math.floor(Math.random() * hiPool.length)];
+        setActiveEntry(picked);
+        setSeenIds([picked.id]);
+      }
+    } else {
+      const enPool = PRACTICE_LIBRARY.filter((e) => e.language === 'en');
+      if (enPool.length > 0) {
+        const randomEntry = enPool[Math.floor(Math.random() * enPool.length)];
+        setActiveEntry(randomEntry);
+        setSeenIds([randomEntry.id]);
+      }
     }
+    const onLangChange = (e: Event) => {
+      const detail = (e as CustomEvent<'en' | 'hi'>).detail;
+      if (detail === 'en' || detail === 'hi') {
+        setLang(detail);
+        setCategory('All');
+        const pool = PRACTICE_LIBRARY.filter((item) => item.language === detail);
+        if (pool.length > 0) {
+          const picked = pool[Math.floor(Math.random() * pool.length)];
+          setActiveEntry(picked);
+          setSeenIds([picked.id]);
+          setTyped('');
+          setStartedAt(null);
+          setElapsedSecs(0);
+          setSubmitted(false);
+        }
+      }
+    };
+    window.addEventListener('ts-lang-change', onLangChange);
+    return () => window.removeEventListener('ts-lang-change', onLangChange);
   }, []);
 
   const [typed, setTyped] = useState<string>('');

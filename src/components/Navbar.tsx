@@ -19,16 +19,25 @@ const NAV_ITEMS = [
 export function Navbar() {
   const pathname = usePathname();
   const [dark, setDark] = useState(false);
+  const [siteLang, setSiteLang] = useState<'en' | 'hi'>('en');
 
   useEffect(() => {
     const saved = localStorage.getItem('ts_theme');
     if (saved === 'dark') setDark(true);
+    const savedLang = localStorage.getItem('ts_lang');
+    if (savedLang === 'hi') setSiteLang('hi');
   }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
     localStorage.setItem('ts_theme', dark ? 'dark' : 'light');
   }, [dark]);
+
+  function toggleSiteLang(next: 'en' | 'hi') {
+    setSiteLang(next);
+    localStorage.setItem('ts_lang', next);
+    window.dispatchEvent(new CustomEvent('ts-lang-change', { detail: next }));
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
@@ -60,6 +69,30 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div className="flex items-center rounded-lg border border-slate-200 p-0.5 text-xs font-semibold dark:border-slate-700">
+            <button
+              type="button"
+              onClick={() => toggleSiteLang('en')}
+              className={`rounded-md px-2 py-1 transition ${
+                siteLang === 'en'
+                  ? 'bg-indigo-600 text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleSiteLang('hi')}
+              className={`rounded-md px-2 py-1 transition ${
+                siteLang === 'hi'
+                  ? 'bg-indigo-600 text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+              }`}
+            >
+              हिंदी
+            </button>
+          </div>
           <button
             type="button"
             onClick={() => setDark((d) => !d)}

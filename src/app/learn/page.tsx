@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { COURSE_PHASES, TRAINING_MODULES } from '@/lib/course-data';
+import { COURSE_PHASES, HINDI_COURSE_PHASES, TRAINING_MODULES } from '@/lib/course-data';
 import { HINDI_ARTICLES } from '@/lib/content-library';
 import {
   CheckCircle2,
@@ -102,9 +102,17 @@ export default function LearnPage() {
     try {
       const raw = localStorage.getItem('ts_completed_lessons');
       if (raw) setCompletedKeys(JSON.parse(raw));
+      const savedLang = localStorage.getItem('ts_lang');
+      if (savedLang === 'hi') setLang('hi');
     } catch {
       // ignore storage errors
     }
+    const onLangChange = (e: Event) => {
+      const detail = (e as CustomEvent<'en' | 'hi'>).detail;
+      if (detail === 'en' || detail === 'hi') setLang(detail);
+    };
+    window.addEventListener('ts-lang-change', onLangChange);
+    return () => window.removeEventListener('ts-lang-change', onLangChange);
   }, []);
 
   function openSession(
@@ -391,13 +399,15 @@ export default function LearnPage() {
         </div>
       )}
 
-      {/* All 9 Phases (Basic to Advanced) */}
+      {/* All Phases (Basic to Advanced) — switches dynamically between English & Hindi */}
       <div>
         <h2 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">
-          45-Day Curriculum (Basic → Advanced)
+          {lang === 'hi'
+            ? '45-Day Hindi Curriculum (M1 → M8 · Basic to 45 WPM)'
+            : '45-Day Curriculum (Basic → Advanced)'}
         </h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {COURSE_PHASES.map((phase) => (
+          {(lang === 'hi' ? HINDI_COURSE_PHASES : COURSE_PHASES).map((phase) => (
             <div
               key={phase.id}
               className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
@@ -430,7 +440,7 @@ export default function LearnPage() {
                           `${phase.title} — ${lesson.title}`,
                           lesson.prompt,
                           phase.fingerTip,
-                          'en',
+                          lang,
                           lesson.id
                         )
                       }

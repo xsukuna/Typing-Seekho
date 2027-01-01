@@ -635,9 +635,9 @@ function buildLibrary(): PracticeEntry[] {
     });
   }
 
-  // 40 complete Hindi chapters & stories
+  // 200 complete Hindi chapters & stories across categories
   let hiCounter = 1;
-  for (let round = 0; round < 4; round++) {
+  for (let round = 0; round < 20; round++) {
     HINDI_CHAPTERS.forEach((topic, idx) => {
       const displayTitle = round === 0 ? topic.title : `${topic.title} - खंड ${round + 1}`;
       const paragraphs = [
