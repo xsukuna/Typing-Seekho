@@ -21,7 +21,19 @@ import {
 
 type SimStep = 'setup' | 'login' | 'keyboard' | 'instructions' | 'warmup' | 'test' | 'result';
 
-export function ExamSimulator({ initialProfileId }: { initialProfileId?: string }) {
+export function ExamSimulator({
+  initialProfileId,
+  initialLanguage,
+  initialMode,
+  initialDurationMinutes,
+  initialPassageId,
+}: {
+  initialProfileId?: string;
+  initialLanguage?: 'en' | 'hi';
+  initialMode?: 'exam' | 'training';
+  initialDurationMinutes?: number;
+  initialPassageId?: string;
+}) {
   const [step, setStep] = useState<SimStep>('setup');
   const [profileId, setProfileId] = useState<string>(
     initialProfileId && LAUNCH_EXAM_PROFILES.some((p) => p.profileId === initialProfileId)
@@ -39,10 +51,20 @@ export function ExamSimulator({ initialProfileId }: { initialProfileId?: string 
     }
   }, [initialProfileId]);
   const [category, setCategory] = useState<CategoryCode>('UR');
-  const [language, setLanguage] = useState<'en' | 'hi'>('en');
+  const [language, setLanguage] = useState<'en' | 'hi'>(initialLanguage ?? 'en');
   const [hindiLayout, setHindiLayout] = useState<HindiLayoutId>('mangal-inscript');
-  const [mode, setMode] = useState<'exam' | 'training'>('exam');
-  const [customMinutes, setCustomMinutes] = useState<number>(5);
+  const [mode, setMode] = useState<'exam' | 'training'>(initialMode ?? 'exam');
+  const [customMinutes, setCustomMinutes] = useState<number>(initialDurationMinutes ?? 5);
+  const [selectedPassageId, setSelectedPassageId] = useState<string | undefined>(initialPassageId);
+
+  useEffect(() => {
+    if (initialLanguage) setLanguage(initialLanguage);
+    if (initialMode) setMode(initialMode);
+    if (initialDurationMinutes && initialDurationMinutes > 0) {
+      setCustomMinutes(initialDurationMinutes);
+    }
+    setSelectedPassageId(initialPassageId);
+  }, [initialLanguage, initialMode, initialDurationMinutes, initialPassageId]);
 
   const [candidateName, setCandidateName] = useState('Aarav Sharma');
   const [rollNumber, setRollNumber] = useState('TS-2026-4812');
@@ -195,6 +217,7 @@ export function ExamSimulator({ initialProfileId }: { initialProfileId?: string 
         language,
         mode,
         customDurationMinutes: mode === 'training' ? customMinutes : undefined,
+        passageId: selectedPassageId,
       }),
     });
     const data = await res.json();
@@ -205,7 +228,7 @@ export function ExamSimulator({ initialProfileId }: { initialProfileId?: string 
       setTypedText('');
       seqRef.current = 0;
       const mins = mode === 'training' ? customMinutes : profile.durationMinutes;
-      setSecondsLeft(mins * 60);
+      setSecondsLeft(Math.max(10, Math.round(mins * 60)));
       setPaused(false);
       setStep('test');
     }

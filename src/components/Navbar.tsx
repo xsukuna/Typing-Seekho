@@ -27,6 +27,12 @@ export function Navbar() {
     if (saved === 'dark') setDark(true);
     const savedLang = localStorage.getItem('ts_lang');
     if (savedLang === 'hi') setSiteLang('hi');
+    const onSyncLang = (e: Event) => {
+      const next = (e as CustomEvent<'en' | 'hi'>).detail;
+      if (next === 'en' || next === 'hi') setSiteLang(next);
+    };
+    window.addEventListener('ts-lang-change', onSyncLang);
+    return () => window.removeEventListener('ts-lang-change', onSyncLang);
   }, []);
 
   useEffect(() => {

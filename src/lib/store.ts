@@ -1,5 +1,5 @@
 import { CategoryCode, ExamProfileVersion, LAUNCH_EXAM_PROFILES, getProfileById } from './exam-profiles';
-import { getPassageForExam, Passage } from './passages';
+import { getPassageById, getPassageForExam, Passage } from './passages';
 import { scoreAttempt, ScoringResult } from './scoring';
 
 export type AttemptStatus =
@@ -67,6 +67,7 @@ export function createAttempt(params: {
   language: 'en' | 'hi';
   mode: 'exam' | 'training';
   customDurationMinutes?: number;
+  passageId?: string;
 }): AttemptRecord {
   const userId = params.userId ?? 'guest';
   const seenPassageIds = new Set(
@@ -75,11 +76,10 @@ export function createAttempt(params: {
       .map((a) => a.passageId)
   );
   const profile = getProfileById(params.profileId) ?? profilesList[0];
-  const passage: Passage = getPassageForExam(
-    profile.profileId,
-    params.language,
-    seenPassageIds
-  );
+  const explicitPassage = params.passageId ? getPassageById(params.passageId) : undefined;
+  const passage: Passage =
+    explicitPassage ??
+    getPassageForExam(profile.profileId, params.language, seenPassageIds);
   const durationMinutes =
     params.mode === 'training' && params.customDurationMinutes
       ? params.customDurationMinutes

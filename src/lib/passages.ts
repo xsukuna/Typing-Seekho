@@ -86,7 +86,7 @@ function buildGeneratedPassages(): Passage[] {
     const text = chunks.join(' ');
     list.push({
       id: `en-gen-${String(i).padStart(3, '0')}`,
-      title: `${leadArticle.title} — Mock ${i}`,
+      title: `${leadArticle.title} - Mock ${i}`,
       language: 'en',
       difficulty: diff,
       topic: leadArticle.category,
@@ -122,7 +122,7 @@ function buildGeneratedPassages(): Passage[] {
     const text = chunks.join(' ');
     list.push({
       id: `hi-gen-${String(i).padStart(3, '0')}`,
-      title: `${leadArticle.title} — सेट ${i}`,
+      title: `${leadArticle.title} - सेट ${i}`,
       language: 'hi',
       difficulty: diff,
       topic: leadArticle.category,
@@ -138,6 +138,10 @@ function buildGeneratedPassages(): Passage[] {
 }
 
 export const PASSAGES: Passage[] = buildGeneratedPassages();
+
+export function getPassageById(id: string): Passage | undefined {
+  return PASSAGES.find((p) => p.id === id);
+}
 
 export function getPassageForExam(
   profileId: string,

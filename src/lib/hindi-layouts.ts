@@ -88,7 +88,8 @@ export const REMINGTON_GAIL_MAP: Record<string, string> = {
   '.': 'ण',
   '/': 'ध',
   '`': '़',
-  // Uppercase / Shifted keys (half-letters, long vowels, special chars)
+  '-': '-',
+  // Uppercase / Shifted keys
   A: '।',
   S: 'ै',
   D: 'क्',
@@ -101,7 +102,7 @@ export const REMINGTON_GAIL_MAP: Record<string, string> = {
   ':': 'रू',
   '"': 'ष्',
   Q: 'फ',
-  W: 'ॅ',
+  W: 'ँ',
   E: 'म्',
   R: 'त्',
   T: 'ज्',
@@ -121,8 +122,9 @@ export const REMINGTON_GAIL_MAP: Record<string, string> = {
   M: 'ड',
   '<': 'ढ',
   '>': 'झ',
-  '?': 'घ्',
+  '?': '?',
   '~': '्',
+  '_': 'ः',
 };
 
 // InScript normal + Shift keymap
@@ -158,7 +160,11 @@ export const INSCRIPT_MAP: Record<string, string> = {
   b: 'व',
   n: 'ल',
   m: 'स',
+  ',': ',',
+  '.': '.',
   '/': 'य',
+  '`': '्',
+  '-': '-',
   // Uppercase / Shifted keys
   A: 'ओ',
   S: 'ए',
@@ -183,6 +189,7 @@ export const INSCRIPT_MAP: Record<string, string> = {
   P: 'झ',
   '{': 'ढ',
   '}': 'ञ',
+  Z: 'ऑ',
   X: 'ँ',
   C: 'ण',
   V: 'ऩ',
@@ -191,6 +198,8 @@ export const INSCRIPT_MAP: Record<string, string> = {
   M: 'श',
   '<': 'ष',
   '>': '।',
+  '?': '?',
+  '_': 'ः',
 };
 
 export function isRemingtonLayout(layout: HindiLayoutId): boolean {
@@ -204,8 +213,12 @@ export function isRemingtonLayout(layout: HindiLayoutId): boolean {
 
 /**
  * Applies a single physical keystroke for the chosen Hindi layout.
- * Handles InScript, Remington GAIL/CBI, Kruti Dev 010, and DevLys 010,
- * including Remington short-i matra (ि) pre-consonant reordering.
+ * Handles:
+ * 1. InScript, Remington GAIL, Remington CBI, Kruti Dev 010, and DevLys 010.
+ * 2. Remington short-i matra (ि) pre-consonant reordering (f + d => कि).
+ * 3. Remington halant completion: pressing 'k' (ा) after a half-letter (ending in ्)
+ *    completes it into a full consonant (e.g. F + k => थ, H + k => भ).
+ * 4. Remington Reph (Z => र्) placement before the preceding consonant (क + म + Z => कर्म).
  */
 export function applyHindiLayoutKey(
   prevText: string,
@@ -216,14 +229,48 @@ export function applyHindiLayoutKey(
   const mapped = keyMap[key];
   if (!mapped) return null;
 
-  // Remington rule: short-i matra (ि = \u093f) is typed before the consonant,
-  // but stored after the consonant in Unicode.
-  if (
-    isRemingtonLayout(layout) &&
-    prevText.endsWith('\u093f') &&
-    /^[\u0915-\u0939\u0958-\u095f]/.test(mapped)
-  ) {
-    return prevText.slice(0, -1) + mapped + '\u093f';
+  if (isRemingtonLayout(layout)) {
+    // 0. Remington independent vowel compositions (v+k=आ, आ+s=ओ, आ+S=औ, ,+s=ऐ, b+Z=ई, m+w=ऊ)
+    if (key === 'k' && prevText.endsWith('\u0905')) {
+      return prevText.slice(0, -1) + '\u0906'; // अ + ा => आ
+    }
+    if (key === 's' && prevText.endsWith('\u0906')) {
+      return prevText.slice(0, -1) + '\u0913'; // आ + े => ओ
+    }
+    if (key === 'S' && prevText.endsWith('\u0906')) {
+      return prevText.slice(0, -1) + '\u0914'; // आ + ै => औ
+    }
+    if (key === 's' && prevText.endsWith('\u090f')) {
+      return prevText.slice(0, -1) + '\u0910'; // ए + े => ऐ
+    }
+    if (key === 'Z' && prevText.endsWith('\u0907')) {
+      return prevText.slice(0, -1) + '\u0908'; // इ + र् => ई
+    }
+    if ((key === 'w' || key === 'q') && prevText.endsWith('\u0909')) {
+      return prevText.slice(0, -1) + '\u090a'; // उ + ू => ऊ
+    }
+
+    // 1. Halant completion on 'k' (ा = \u093e)
+    if (key === 'k' && prevText.endsWith('\u094d')) {
+      return prevText.slice(0, -1);
+    }
+
+    // 2. Reph (Z = र्) attaches before the last consonant cluster
+    if (key === 'Z' && prevText.length > 0) {
+      const match = prevText.match(/([\u0915-\u0939\u0958-\u095f][\u093e-\u094c\u0902\u0901]*)$/);
+      if (match) {
+        const idx = prevText.length - match[0].length;
+        return prevText.slice(0, idx) + '\u0930\u094d' + match[0];
+      }
+    }
+
+    // 3. Short-i matra (ि = \u093f) typed before consonant
+    if (
+      prevText.endsWith('\u093f') &&
+      /^[\u0915-\u0939\u0958-\u095f]/.test(mapped)
+    ) {
+      return prevText.slice(0, -1) + mapped + '\u093f';
+    }
   }
 
   return prevText + mapped;

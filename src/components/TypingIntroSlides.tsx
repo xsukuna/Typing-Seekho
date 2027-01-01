@@ -18,6 +18,8 @@ type FingerId =
 interface IntroSlide {
   prefix: string;
   highlightKey: string;
+  /** Physical QWERTY key to highlight on the keyboard overlay (defaults to highlightKey) */
+  keyboardKey?: string;
   suffix: string;
   activeFinger: FingerId;
   /** Visual offset of the active fingertip so it lands directly on the target key */
@@ -298,14 +300,16 @@ const SLIDES_BY_LESSON: Record<string, IntroSlide[]> = {
   'hi-m1-l1': [
     {
       prefix: 'Type',
-      highlightKey: 'ह / ि',
-      suffix: 'using your left index finger (or प on InScript).',
+      highlightKey: 'ि / ह',
+      keyboardKey: 'f',
+      suffix: 'using your left index finger (F bump).',
       activeFinger: 'l-index',
-      subtext: 'Rest left fingers on ं े क ि (Remington) or ो े ् ि (InScript). Feel the bump on the F key.',
+      subtext: 'Rest left fingers on ं े क ि (Remington) or ो े ् ि (InScript). Feel the bump on F.',
     },
     {
       prefix: 'Type',
-      highlightKey: 'ी / र',
+      highlightKey: 'र / ी',
+      keyboardKey: 'j',
       suffix: 'using your right index finger (J bump).',
       activeFinger: 'r-index',
       subtext: 'Rest right fingers on ी र ा स (Remington) or र क त च (InScript). Keep your eyes on the screen.',
@@ -313,23 +317,70 @@ const SLIDES_BY_LESSON: Record<string, IntroSlide[]> = {
     {
       prefix: 'Tap',
       highlightKey: 'space',
+      keyboardKey: 'space',
       suffix: 'with your right thumb after every Hindi word.',
       activeFinger: 'r-thumb',
       subtext: 'For short ि matra in Remington, type the matra BEFORE the consonant; the engine aligns both.',
     },
   ],
-  'hi-m1-l2': [
+  'hi-m1-l1-inscript': [
     {
       prefix: 'Type',
-      highlightKey: 'क / ्',
-      suffix: 'using your left middle finger (D key).',
-      activeFinger: 'l-middle',
-      subtext: 'Keep your index finger anchored on the F bump while tapping the middle finger cleanly.',
+      highlightKey: 'ि / प',
+      keyboardKey: 'f',
+      suffix: 'using your left index finger (F bump on InScript).',
+      activeFinger: 'l-index',
+      subtext: 'Rest left fingers on ो े ् ि (F = ि, G = ु). Feel the raised bump on F.',
     },
     {
       prefix: 'Type',
-      highlightKey: 'र / क',
+      highlightKey: 'र',
+      keyboardKey: 'j',
+      suffix: 'using your right index finger (J bump on InScript).',
+      activeFinger: 'r-index',
+      subtext: 'Rest right fingers on र क त च (J = र, H = प). Keep your eyes on the screen.',
+    },
+    {
+      prefix: 'Tap',
+      highlightKey: 'space',
+      keyboardKey: 'space',
+      suffix: 'with your right thumb after every Hindi word.',
+      activeFinger: 'r-thumb',
+      subtext: 'In InScript, consonants are typed BEFORE matras (e.g. प + ि = पि).',
+    },
+  ],
+  'hi-m1-l2': [
+    {
+      prefix: 'Type',
+      highlightKey: 'क',
+      keyboardKey: 'd',
+      suffix: 'using your left middle finger (D key).',
+      activeFinger: 'l-middle',
+      subtext: 'Keep your index finger anchored on the F bump while tapping D cleanly.',
+    },
+    {
+      prefix: 'Type',
+      highlightKey: 'ा / स',
+      keyboardKey: 'k',
       suffix: 'using your right middle finger (K key).',
+      activeFinger: 'r-middle',
+      subtext: 'Right middle taps ा (K) and right ring taps स (L). Build 92%+ accuracy before speed.',
+    },
+  ],
+  'hi-m1-l2-inscript': [
+    {
+      prefix: 'Type',
+      highlightKey: '् / े',
+      keyboardKey: 'd',
+      suffix: 'using your left middle finger (D = ्, S = े on InScript).',
+      activeFinger: 'l-middle',
+      subtext: 'Keep your index finger anchored on F while tapping D or S cleanly.',
+    },
+    {
+      prefix: 'Type',
+      highlightKey: 'क / त',
+      keyboardKey: 'k',
+      suffix: 'using your right middle & ring fingers (K = क, L = त).',
       activeFinger: 'r-middle',
       subtext: 'Build clean muscle memory at 92%+ accuracy before pushing for speed.',
     },
@@ -338,15 +389,27 @@ const SLIDES_BY_LESSON: Record<string, IntroSlide[]> = {
     {
       prefix: 'Anchor all 8 fingers on',
       highlightKey: 'f',
+      keyboardKey: 'f',
       suffix: 'and J home keys for full Hindi home-row words.',
       activeFinger: 'l-index',
-      subtext: 'Combine left and right home-row keys smoothly to type कर, सर, हर, पर, घर, दर without looking.',
+      subtext: 'Combine left & right home-row keys smoothly to type कर, सर, हर, रस, यश, सही, कहा, रहा without looking.',
+    },
+  ],
+  'hi-m1-l3-inscript': [
+    {
+      prefix: 'Anchor all 8 fingers on',
+      highlightKey: 'f',
+      keyboardKey: 'f',
+      suffix: 'and J home keys for InScript home-row words.',
+      activeFinger: 'l-index',
+      subtext: 'Combine left & right InScript home-row keys to type पर, कर, तर, चर, टर, कट, पक, रुक without looking.',
     },
   ],
   'hi-m2-l1': [
     {
       prefix: 'Reach up to',
-      highlightKey: 'म / ा',
+      highlightKey: 'म',
+      keyboardKey: 'e',
       suffix: 'using your left middle finger (E key), then return home.',
       activeFinger: 'l-middle',
       reachX: -8,
@@ -355,7 +418,8 @@ const SLIDES_BY_LESSON: Record<string, IntroSlide[]> = {
     },
     {
       prefix: 'Reach up to',
-      highlightKey: 'न / ह',
+      highlightKey: 'न',
+      keyboardKey: 'u',
       suffix: 'using your right index finger (U key).',
       activeFinger: 'r-index',
       reachX: -8,
@@ -367,6 +431,7 @@ const SLIDES_BY_LESSON: Record<string, IntroSlide[]> = {
     {
       prefix: 'Practice Consonant + Matra pairs like',
       highlightKey: 'कि / की',
+      keyboardKey: 'f',
       suffix: 'without pausing.',
       activeFinger: 'l-index',
       subtext: 'Watch lookalike pairs closely: ि vs ी and ु vs ू. Accuracy first builds 45 WPM cleanly.',
@@ -376,6 +441,7 @@ const SLIDES_BY_LESSON: Record<string, IntroSlide[]> = {
     {
       prefix: 'Combine Home & Top rows to type',
       highlightKey: 'कमल',
+      keyboardKey: 'y',
       suffix: 'smoothly.',
       activeFinger: 'r-index',
       reachX: -8,
@@ -555,17 +621,25 @@ function HandOverlaySVG({
 export function TypingIntroSlides({
   phase,
   lessonKey,
+  hindiLayout,
   onDone,
 }: {
   phase: 1 | 2;
   lessonKey: string;
+  hindiLayout?: string;
   onDone: () => void;
 }) {
   const defaultSlides = phase === 1 ? SLIDES_BY_LESSON['p1-l1'] : SLIDES_BY_LESSON['p2-l1'];
-  const slides = SLIDES_BY_LESSON[lessonKey] ?? defaultSlides;
+  const inscriptKey = `${lessonKey}-inscript`;
+  const resolvedKey =
+    hindiLayout === 'mangal-inscript' && SLIDES_BY_LESSON[inscriptKey]
+      ? inscriptKey
+      : lessonKey;
+  const slides = SLIDES_BY_LESSON[resolvedKey] ?? defaultSlides;
   const [index, setIndex] = useState(0);
   const slide = slides[Math.min(index, slides.length - 1)];
   const isLast = index >= slides.length - 1;
+  const targetKey = (slide.keyboardKey ?? slide.highlightKey).toLowerCase();
 
   return (
     <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-8 shadow-md dark:border-slate-800 dark:bg-slate-900">
@@ -613,7 +687,7 @@ export function TypingIntroSlides({
           {KEYBOARD_ROWS.map((row, rIdx) => (
             <div key={rIdx} className={`flex justify-center gap-1.5 ${row.offset}`}>
               {row.keys.map((key) => {
-                const active = key === slide.highlightKey;
+                const active = key === targetKey;
                 const isHome = HOME_KEYS.has(key);
                 return (
                   <div
@@ -637,12 +711,12 @@ export function TypingIntroSlides({
           <div className="flex justify-center pt-0.5">
             <div
               className={`flex h-9 w-64 items-center justify-center rounded-md border font-mono text-xs font-semibold transition ${
-                slide.highlightKey === 'space'
+                targetKey === 'space'
                   ? 'border-blue-600 bg-blue-600 text-white shadow-md'
                   : 'border-slate-200/80 bg-white/60 text-slate-400 dark:border-slate-800 dark:bg-slate-900/60'
               }`}
             >
-              {slide.highlightKey === 'space' ? 'SPACE' : ''}
+              {targetKey === 'space' ? 'SPACE' : ''}
             </div>
           </div>
         </div>

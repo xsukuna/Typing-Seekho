@@ -18,6 +18,7 @@ export async function POST(req: NextRequest) {
       language: body.language === 'hi' ? 'hi' : 'en',
       mode: body.mode === 'training' ? 'training' : 'exam',
       customDurationMinutes: body.customDurationMinutes,
+      passageId: body.passageId,
     });
     return NextResponse.json({ attempt }, { status: 201 });
   } catch {

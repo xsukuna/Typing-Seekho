@@ -9,7 +9,6 @@ import {
   TRAINING_MODULES,
 } from '@/lib/course-data';
 import { HINDI_LAYOUTS, HindiLayoutId } from '@/lib/hindi-layouts';
-import { HINDI_ARTICLES } from '@/lib/content-library';
 import {
   CheckCircle2,
   Clock,
@@ -25,22 +24,22 @@ import {
 
 const HINDI_LESSONS = [
   {
-    id: 'hi-1',
-    title: 'Mangal Home Row & Matras',
-    prompt: HINDI_ARTICLES[3].paragraphs[0],
-    tip: 'Use Remington GAIL or InScript; keep fingers anchored on the home row.',
+    id: 'hi-bridge-1',
+    title: 'Day 1 Bridge: Remington -> Mangal Behaviour',
+    prompt: 'कर सर हर रस यश सही कहा रहा हंस किया',
+    tip: 'Learn how Unicode Mangal stores halant (्), matras, and word boundaries compared to legacy Kruti Dev.',
   },
   {
-    id: 'hi-2',
-    title: 'Hindi Governance & Clerical Words',
-    prompt: HINDI_ARTICLES[4].paragraphs[0],
-    tip: 'Focus on accurate matras (ि, ी, ु, ू) and anusvara (ं).',
+    id: 'hi-bridge-2',
+    title: 'Day 2 Bridge: Short ि & Reph (र्) Order',
+    prompt: 'दिन मिल रवि कवि कर्म धर्म कार्य सूर्य',
+    tip: 'In Remington, type short ि BEFORE the consonant and Reph (Z) AFTER the consonant.',
   },
   {
-    id: 'hi-3',
-    title: 'Full Hindi Exam Passage',
-    prompt: HINDI_ARTICLES[0].paragraphs[0],
-    tip: 'Maintain steady rhythm; aim for 30+ WPM in Hindi with 95%+ accuracy.',
+    id: 'hi-bridge-3',
+    title: 'Day 3 Bridge: Conjuncts & Placement Run',
+    prompt: 'सत्य न्याय स्थान क्षेत्र पत्र ज्ञान श्रम प्रशासन',
+    tip: 'Test full Kruti Dev -> Mangal fluency across halant, rakar, nukta, and official terms.',
   },
 ];
 
@@ -203,15 +202,24 @@ export default function LearnPage() {
         </div>
       </div>
 
-      {/* Daily 45-Minute Routine Banner */}
+      {/* Daily Routine Banner (English 45m / Hindi 60-90m per PRD) */}
       <div className="grid gap-3 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 via-white to-emerald-50 p-5 sm:grid-cols-5 dark:border-indigo-900 dark:from-indigo-950/60 dark:via-slate-900 dark:to-emerald-950/30">
-        {[
-          { min: '5 min', label: 'Warm-up', desc: 'Home row flow' },
-          { min: '10 min', label: 'New Skill', desc: 'Current phase' },
-          { min: '10 min', label: 'Weak Keys', desc: 'Fix slip-ups' },
-          { min: '15 min', label: 'Timed Run', desc: 'Varied essays' },
-          { min: '5 min', label: 'Review', desc: 'Check errors' },
-        ].map((step) => (
+        {(lang === 'hi'
+          ? [
+              { min: '10 min', label: 'कमज़ोर कुंजियाँ', desc: 'कल की त्रुटियाँ' },
+              { min: '15 min', label: 'नया कौशल', desc: 'होम/टॉप/मात्रा' },
+              { min: '20 min', label: 'सिग्नेचर ड्रिल', desc: 'संयुक्ताक्षर लय' },
+              { min: '15 min', label: 'टाइमर टेस्ट', desc: 'बिना गाइडेंस' },
+              { min: '15 min', label: 'सुधार अभ्यास', desc: 'त्रुटि विश्लेषण' },
+            ]
+          : [
+              { min: '5 min', label: 'Warm-up', desc: 'Home row flow' },
+              { min: '10 min', label: 'New Skill', desc: 'Current phase' },
+              { min: '10 min', label: 'Weak Keys', desc: 'Fix slip-ups' },
+              { min: '15 min', label: 'Timed Run', desc: 'Varied essays' },
+              { min: '5 min', label: 'Review', desc: 'Check errors' },
+            ]
+        ).map((step) => (
           <div key={step.label} className="rounded-xl bg-white/80 p-3 text-center shadow-sm dark:bg-slate-900/70">
             <div className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400">
               <Clock className="h-3 w-3" /> {step.min}
@@ -228,7 +236,11 @@ export default function LearnPage() {
           <span className="text-xs font-semibold uppercase text-slate-500">Language:</span>
           <button
             type="button"
-            onClick={() => setLang('en')}
+            onClick={() => {
+              setLang('en');
+              localStorage.setItem('ts_lang', 'en');
+              window.dispatchEvent(new CustomEvent('ts-lang-change', { detail: 'en' }));
+            }}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
               lang === 'en'
                 ? 'bg-indigo-600 text-white'
@@ -239,7 +251,11 @@ export default function LearnPage() {
           </button>
           <button
             type="button"
-            onClick={() => setLang('hi')}
+            onClick={() => {
+              setLang('hi');
+              localStorage.setItem('ts_lang', 'hi');
+              window.dispatchEvent(new CustomEvent('ts-lang-change', { detail: 'hi' }));
+            }}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
               lang === 'hi'
                 ? 'bg-indigo-600 text-white'
@@ -429,11 +445,11 @@ export default function LearnPage() {
         </div>
       </div>
 
-      {/* Hindi Lessons */}
+      {/* 3-Day Bridge for Kruti Dev <-> Mangal Typists */}
       {lang === 'hi' && (
         <div>
           <h2 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">
-            Hindi Typing Lessons (Mangal & Kruti Dev)
+            3-Day Bridge: Kruti Dev ↔ Mangal ({HINDI_LAYOUTS.find((l) => l.id === hindiLayout)?.name})
           </h2>
           <div className="grid gap-4 md:grid-cols-3">
             {HINDI_LESSONS.map((hl) => (

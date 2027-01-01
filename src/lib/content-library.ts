@@ -1,3 +1,5 @@
+import { HindiLayoutId } from './hindi-layouts';
+
 // Rich, authentic, non-repeating English and Hindi typing content library.
 // Every paragraph is unique prose written specifically for government exam aspirants
 // and touch-typing learners so long sessions (10–60 min) stay engaging and never loop
@@ -372,17 +374,29 @@ const DRILL_BANKS: Record<string, string[]> = {
 };
 
 const HINDI_DRILL_BANKS: Record<string, string[]> = {
-  // Strictly Home Row index fingers (र, ह, क, ि, ी, ा)
+  // Strictly Home Row index fingers (र, ह, क, ि, ी, ा) for Remington
   'hi-m1-index': [
     'हर', 'कर', 'रह', 'रहा', 'कहा', 'हरि', 'हीरा', 'की', 'का', 'राह', 'किर', 'रिहा',
   ],
-  // Strictly Home Row middle & ring fingers (स, े, क, ा + index)
+  // Strictly Home Row index fingers (प, र, क, त, ि, ु) for InScript
+  'hi-m1-inscript-index': [
+    'पर', 'रप', 'कर', 'पक', 'कप', 'परक', 'रुक', 'पति', 'रति', 'करत', 'तप', 'तरि',
+  ],
+  // Strictly Home Row middle & ring fingers (स, े, क, ा + index) for Remington
   'hi-m1-mid': [
     'कर', 'सर', 'हर', 'सही', 'कसा', 'रस', 'किस', 'सिर', 'रेस', 'सेर', 'केस', 'सारा', 'हरे', 'सरे', 'काकी', 'सीस', 'केक',
   ],
-  // Strictly Full Home Row (ं, े, क, ि, ह, ी, र, ा, स, य, श)
+  // Strictly Home Row middle & ring fingers (े, ्, र, क, त, च) for InScript
+  'hi-m1-inscript-mid': [
+    'कर', 'तर', 'चर', 'रेत', 'केत', 'चेत', 'कतर', 'रक्त', 'तक', 'करत', 'चरित', 'पति', 'कट',
+  ],
+  // Strictly Full Home Row (ं, े, क, ि, ह, ी, र, ा, स, य, श) for Remington
   'hi-m1-full': [
     'कर', 'सर', 'हर', 'रस', 'यश', 'सही', 'कहा', 'रहा', 'हंस', 'कंस', 'रंस', 'यस', 'हिया', 'किया', 'सरस', 'हरा', 'रेस', 'केस',
+  ],
+  // Strictly Full Home Row (ो, े, ्, ि, ु, प, र, क, त, च, ट) for InScript
+  'hi-m1-inscript-full': [
+    'पर', 'कर', 'तर', 'चर', 'टर', 'कट', 'पक', 'रुक', 'चुक', 'चोट', 'रोक', 'टोक', 'पोत', 'कोप', 'तप', 'पट', 'कपट',
   ],
   // Strictly Home + Top Row (म, त, ज, ल, न, प, व, च, ख, ु, ू)
   'hi-m2-top': [
@@ -432,11 +446,25 @@ const HINDI_DRILL_BANKS: Record<string, string[]> = {
   ],
 };
 
-function detectHindiDrillKey(lessonKey: string, title: string): string | null {
+function detectHindiDrillKey(
+  lessonKey: string,
+  title: string,
+  layout?: HindiLayoutId
+): string | null {
   const hay = `${lessonKey} ${title}`.toLowerCase();
-  if (hay.includes('hi-m1-l1') || hay.includes('index fingers')) return 'hi-m1-index';
-  if (hay.includes('hi-m1-l2') || hay.includes('middle & ring')) return 'hi-m1-mid';
-  if (hay.includes('hi-m1-l3') || hay.includes('hi-key-lab') || hay.includes('hi-blind-keys') || hay.includes('कुंजी अभ्यास') || hay.includes('ब्लाइंड कीज़')) return 'hi-m1-full';
+  const isInScript = layout === 'mangal-inscript';
+  if (hay.includes('hi-bridge-1')) return isInScript ? 'hi-m1-inscript-full' : 'hi-m1-full';
+  if (hay.includes('hi-bridge-2')) return 'hi-m2-matra';
+  if (hay.includes('hi-bridge-3')) return 'hi-m5-conjuncts';
+  if (hay.includes('hi-m1-l1') || hay.includes('index fingers')) {
+    return isInScript ? 'hi-m1-inscript-index' : 'hi-m1-index';
+  }
+  if (hay.includes('hi-m1-l2') || hay.includes('middle & ring')) {
+    return isInScript ? 'hi-m1-inscript-mid' : 'hi-m1-mid';
+  }
+  if (hay.includes('hi-m1-l3') || hay.includes('hi-key-lab') || hay.includes('hi-blind-keys') || hay.includes('कुंजी अभ्यास') || hay.includes('ब्लाइंड कीज़')) {
+    return isInScript ? 'hi-m1-inscript-full' : 'hi-m1-full';
+  }
   if (hay.includes('hi-m2-l1') || hay.includes('left & right hand top row')) return 'hi-m2-top';
   if (hay.includes('hi-m2-l2') || hay.includes('matra pairs')) return 'hi-m2-matra';
   if (hay.includes('hi-m2-l3') || hay.includes('mixed row simple')) return 'hi-m2-mixed';
@@ -498,13 +526,14 @@ export function buildVariedSessionText(params: {
   totalSeconds: number;
   seed?: number;
   lessonKey?: string;
+  layout?: HindiLayoutId;
 }): { text: string; articleTitles: string[] } {
   const targetChars = Math.max(400, Math.round((params.totalSeconds / 60) * 450));
   const combinedSeed = (hashString(params.title) ^ (params.seed ?? 0)) >>> 0;
   const rand = mulberry32(combinedSeed);
 
   if (params.lang === 'hi') {
-    const hiDrillKey = detectHindiDrillKey(params.lessonKey ?? '', params.title);
+    const hiDrillKey = detectHindiDrillKey(params.lessonKey ?? '', params.title, params.layout);
     if (hiDrillKey && HINDI_DRILL_BANKS[hiDrillKey]) {
       const bank = HINDI_DRILL_BANKS[hiDrillKey];
       const parts: string[] = [];

@@ -82,8 +82,9 @@ function LearnSessionInner() {
         totalSeconds,
         seed,
         lessonKey,
+        layout: hindiLayout,
       }),
-    [titleParam, promptParam, langParam, totalSeconds, seed, lessonKey]
+    [titleParam, promptParam, langParam, totalSeconds, seed, lessonKey, hindiLayout]
   );
 
   // Auto-scroll the passage pane smoothly as the candidate types
@@ -200,6 +201,7 @@ function LearnSessionInner() {
         <TypingIntroSlides
           phase={introPhase}
           lessonKey={lessonKey}
+          hindiLayout={hindiLayout}
           onDone={() => setShowIntro(false)}
         />
       </div>
