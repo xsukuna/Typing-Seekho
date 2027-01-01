@@ -371,9 +371,84 @@ const DRILL_BANKS: Record<string, string[]> = {
   ],
 };
 
+const HINDI_DRILL_BANKS: Record<string, string[]> = {
+  'hi-m1-index': [
+    'पर', 'हर', 'कर', 'सर', 'रप', 'रह', 'हक', 'कह', 'परह', 'हरप', 'करह', 'सरह',
+  ],
+  'hi-m1-mid': [
+    'कर', 'सर', 'हर', 'तर', 'वर', 'दर', 'कह', 'सह', 'तह', 'कस', 'रस', 'दस',
+  ],
+  'hi-m1-full': [
+    'कर', 'सर', 'हर', 'पर', 'मर', 'नर', 'तर', 'वर', 'घर', 'दर', 'कल', 'फल', 'जल', 'नल', 'बल', 'चल', 'दल', 'हल',
+  ],
+  'hi-m2-top': [
+    'काम', 'नाम', 'राम', 'दाम', 'शाम', 'आम', 'जाम', 'पान', 'मान', 'दान', 'कान', 'तान', 'जान', 'बात', 'रात', 'सात',
+  ],
+  'hi-m2-matra': [
+    'दिन', 'दीन', 'कुल', 'कूल', 'मिल', 'मील', 'सिर', 'सीर', 'कवि', 'रवि', 'छवि', 'गति', 'मति', 'रति', 'नदी', 'सदी', 'क का कि की कु कू',
+  ],
+  'hi-m2-mixed': [
+    'किरण', 'कुमार', 'सुमन', 'मीरा', 'नमन', 'कमल', 'अमन', 'चमन', 'रमन', 'सरिता', 'कविता', 'ममता', 'सपना', 'अपना',
+  ],
+  'hi-m3-bottom': [
+    'मन', 'वन', 'धन', 'जन', 'गम', 'नम', 'दम', 'सम', 'बम', 'कम', 'तन', 'बन', 'पन', 'सन', 'खन',
+  ],
+  'hi-m3-punct': [
+    'राम घर गया।', 'सीता ने फल खाया।', 'समय पर कार्य पूरा करो।', 'क्या आप तैयार हैं?', 'हाँ, हम नियमित अभ्यास करते हैं।', 'नियमित प्रयास से गति बढ़ती है।',
+  ],
+  'hi-m4-vowels': [
+    'आकाश', 'ईमानदारी', 'ऊँचाई', 'एकता', 'औरत', 'आदर', 'इमारत', 'ईश्वर', 'उपहार', 'ऊर्जा', 'ऐनक', 'ओखली',
+  ],
+  'hi-m4-nasal': [
+    'चाँद', 'गाँव', 'हँसी', 'आँख', 'पाँच', 'दाँत', 'ज़मीन', 'फ़ैसला', 'क़लम', 'बाज़ार', 'इंतज़ार', 'काग़ज़', 'रंग', 'संग', 'अंग',
+  ],
+  'hi-m5-halant': [
+    'सत्य', 'न्याय', 'स्थान', 'राज्य', 'स्वास्थ्य', 'मुख्य', 'लक्ष्य', 'वाक्य', 'पुस्तक', 'अध्यक्ष', 'सदस्य', 'उत्तम', 'महत्त्व',
+  ],
+  'hi-m5-conjuncts': [
+    'कर्म', 'धर्म', 'कार्य', 'प्रकाश', 'क्रम', 'क्षेत्र', 'पत्र', 'ज्ञान', 'श्रम', 'सूर्य', 'पर्वत', 'प्रथम', 'ग्रह', 'विज्ञान', 'प्रशासन',
+  ],
+  'hi-m6-vocab': [
+    'आवेदन', 'पत्र', 'प्रमाणपत्र', 'छात्रवृत्ति', 'पेंशन', 'वितरण', 'कार्यालय', 'अभिलेख', 'सत्यापन', 'अधिकारी', 'विभाग', 'परिपत्र', 'आदेश', 'नियुक्ति', 'अधिसूचना', 'प्रस्ताव',
+  ],
+  'hi-m6-sentences': [
+    'कार्यालय के सभी अभिलेख समय पर सत्यापित किए जाते हैं।',
+    'प्रत्येक आवेदन पत्र की जांच निर्धारित नियमों के अनुसार की जाती है।',
+    'नियमित अभ्यास से हिंदी टंकण में गति और शुद्धता दोनों बढ़ती हैं।',
+    'डिजिटल पोर्टल के माध्यम से नागरिकों को त्वरित सेवाएँ प्राप्त होती हैं।',
+  ],
+  'hi-numbers': [
+    'परिपत्र संख्या 48/2026 दिनांक 01/01/2027 - राशि रु. 14,500.00।',
+    'आदेश क्रमांक TS-2027/089 - श्रेणी: सामान्य / अन्य पिछड़ा वर्ग।',
+    'लक्ष्य: 45 शब्द प्रति मिनट (95% शुद्धता, 10:00 मिनट)।',
+    'बैच 2027-अ: कुल 120 अभ्यर्थी, 108 उत्तीर्ण (90%)।',
+  ],
+};
+
+function detectHindiDrillKey(lessonKey: string, title: string): string | null {
+  const hay = `${lessonKey} ${title}`.toLowerCase();
+  if (hay.includes('hi-m1-l1') || hay.includes('index fingers')) return 'hi-m1-index';
+  if (hay.includes('hi-m1-l2') || hay.includes('middle & ring')) return 'hi-m1-mid';
+  if (hay.includes('hi-m1-l3') || hay.includes('hi-key-lab') || hay.includes('hi-blind-keys') || hay.includes('कुंजी अभ्यास') || hay.includes('ब्लाइंड कीज़')) return 'hi-m1-full';
+  if (hay.includes('hi-m2-l1') || hay.includes('left & right hand top row')) return 'hi-m2-top';
+  if (hay.includes('hi-m2-l2') || hay.includes('matra pairs')) return 'hi-m2-matra';
+  if (hay.includes('hi-m2-l3') || hay.includes('mixed row simple')) return 'hi-m2-mixed';
+  if (hay.includes('hi-m3-l1') || hay.includes('bottom row consonants')) return 'hi-m3-bottom';
+  if (hay.includes('hi-m3-l2') || hay.includes('purna viram')) return 'hi-m3-punct';
+  if (hay.includes('hi-m4-l1') || hay.includes('independent vowels')) return 'hi-m4-vowels';
+  if (hay.includes('hi-m4-l2') || hay.includes('nasal marks') || hay.includes('nukta')) return 'hi-m4-nasal';
+  if (hay.includes('hi-m5-l1') || hay.includes('halant')) return 'hi-m5-halant';
+  if (hay.includes('hi-m5-l2') || hay.includes('hi-weak-key-clinic') || hay.includes('reph') || hay.includes('कमज़ोर कुंजी')) return 'hi-m5-conjuncts';
+  if (hay.includes('hi-m6-l1') || hay.includes('hi-word-builder') || hay.includes('clerical') || hay.includes('शब्द निर्माण')) return 'hi-m6-vocab';
+  if (hay.includes('hi-m6-l2') || hay.includes('formal hindi sentences')) return 'hi-m6-sentences';
+  if (hay.includes('hi-numbers-symbols') || hay.includes('विराम चिह्न')) return 'hi-numbers';
+  return null;
+}
+
 function detectDrillKey(title: string, basePrompt: string): string | null {
-  // Prefer the specific lesson/module portion after "-" so phase titles don't shadow lesson names
-  const specific = title.includes('-') ? title.split('-').slice(1).join(' ') : title;
+  // Prefer the specific lesson/module portion after "-" or "—" so phase titles don't shadow lesson names
+  const parts = title.split(/\s[—-]\s/);
+  const specific = parts.length > 1 ? parts.slice(1).join(' ') : title;
   const hay = `${specific} ${basePrompt}`.toLowerCase();
   if (hay.includes('index fingers') || hay.includes('fff jjj')) return 'home-fj';
   if (hay.includes('middle fingers') || hay.includes('ddd kkk')) return 'home-dk';
@@ -415,12 +490,29 @@ export function buildVariedSessionText(params: {
   lang: 'en' | 'hi';
   totalSeconds: number;
   seed?: number;
+  lessonKey?: string;
 }): { text: string; articleTitles: string[] } {
   const targetChars = Math.max(400, Math.round((params.totalSeconds / 60) * 450));
   const combinedSeed = (hashString(params.title) ^ (params.seed ?? 0)) >>> 0;
   const rand = mulberry32(combinedSeed);
 
   if (params.lang === 'hi') {
+    const hiDrillKey = detectHindiDrillKey(params.lessonKey ?? '', params.title);
+    if (hiDrillKey && HINDI_DRILL_BANKS[hiDrillKey]) {
+      const bank = HINDI_DRILL_BANKS[hiDrillKey];
+      const parts: string[] = [];
+      let len = 0;
+      while (len < targetChars) {
+        const batch = shuffle(bank, rand);
+        for (const item of batch) {
+          parts.push(item);
+          len += item.length + 1;
+          if (len >= targetChars) break;
+        }
+      }
+      return { text: parts.join(' '), articleTitles: [params.title] };
+    }
+
     const ordered = shuffle(HINDI_ARTICLES, rand);
     const parts: string[] = [];
     const usedTitles: string[] = [];

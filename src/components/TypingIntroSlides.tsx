@@ -295,6 +295,94 @@ const SLIDES_BY_LESSON: Record<string, IntroSlide[]> = {
       subtext: 'Accuracy above 95% first will naturally build your rhythm across all three rows.',
     },
   ],
+  'hi-m1-l1': [
+    {
+      prefix: 'Type',
+      highlightKey: 'ह / ि',
+      suffix: 'using your left index finger (or प on InScript).',
+      activeFinger: 'l-index',
+      subtext: 'Rest left fingers on ं े क ि (Remington) or ो े ् ि (InScript). Feel the bump on the F key.',
+    },
+    {
+      prefix: 'Type',
+      highlightKey: 'ी / र',
+      suffix: 'using your right index finger (J bump).',
+      activeFinger: 'r-index',
+      subtext: 'Rest right fingers on ी र ा स (Remington) or र क त च (InScript). Keep your eyes on the screen.',
+    },
+    {
+      prefix: 'Tap',
+      highlightKey: 'space',
+      suffix: 'with your right thumb after every Hindi word.',
+      activeFinger: 'r-thumb',
+      subtext: 'For short ि matra in Remington, type the matra BEFORE the consonant; the engine aligns both.',
+    },
+  ],
+  'hi-m1-l2': [
+    {
+      prefix: 'Type',
+      highlightKey: 'क / ्',
+      suffix: 'using your left middle finger (D key).',
+      activeFinger: 'l-middle',
+      subtext: 'Keep your index finger anchored on the F bump while tapping the middle finger cleanly.',
+    },
+    {
+      prefix: 'Type',
+      highlightKey: 'र / क',
+      suffix: 'using your right middle finger (K key).',
+      activeFinger: 'r-middle',
+      subtext: 'Build clean muscle memory at 92%+ accuracy before pushing for speed.',
+    },
+  ],
+  'hi-m1-l3': [
+    {
+      prefix: 'Anchor all 8 fingers on',
+      highlightKey: 'f',
+      suffix: 'and J home keys for full Hindi home-row words.',
+      activeFinger: 'l-index',
+      subtext: 'Combine left and right home-row keys smoothly to type कर, सर, हर, पर, घर, दर without looking.',
+    },
+  ],
+  'hi-m2-l1': [
+    {
+      prefix: 'Reach up to',
+      highlightKey: 'म / ा',
+      suffix: 'using your left middle finger (E key), then return home.',
+      activeFinger: 'l-middle',
+      reachX: -8,
+      reachY: -44,
+      subtext: 'Extend only the reaching finger to the top row and snap back to the home row immediately.',
+    },
+    {
+      prefix: 'Reach up to',
+      highlightKey: 'न / ह',
+      suffix: 'using your right index finger (U key).',
+      activeFinger: 'r-index',
+      reachX: -8,
+      reachY: -44,
+      subtext: 'Keep the rest of your hand relaxed on the home row.',
+    },
+  ],
+  'hi-m2-l2': [
+    {
+      prefix: 'Practice Consonant + Matra pairs like',
+      highlightKey: 'कि / की',
+      suffix: 'without pausing.',
+      activeFinger: 'l-index',
+      subtext: 'Watch lookalike pairs closely: ि vs ी and ु vs ू. Accuracy first builds 45 WPM cleanly.',
+    },
+  ],
+  'hi-m2-l3': [
+    {
+      prefix: 'Combine Home & Top rows to type',
+      highlightKey: 'कमल',
+      suffix: 'smoothly.',
+      activeFinger: 'r-index',
+      reachX: -8,
+      reachY: -44,
+      subtext: 'Return to the home bumps (F & J) after every top-row reach.',
+    },
+  ],
 };
 
 const KEYBOARD_ROWS = [

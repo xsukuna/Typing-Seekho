@@ -64,11 +64,12 @@ function LearnSessionInner() {
   const [secondsLeft, setSecondsLeft] = useState<number>(totalSeconds);
   const [submitted, setSubmitted] = useState(false);
 
-  const introPhase: 1 | 2 | null = titleParam.startsWith('Phase 1:')
-    ? 1
-    : titleParam.startsWith('Phase 2:')
-    ? 2
-    : null;
+  const introPhase: 1 | 2 | null =
+    titleParam.startsWith('Phase 1:') || titleParam.startsWith('M1:')
+      ? 1
+      : titleParam.startsWith('Phase 2:') || titleParam.startsWith('M2:')
+      ? 2
+      : null;
   const [showIntro, setShowIntro] = useState<boolean>(introPhase !== null);
 
   const activeCharRef = useRef<HTMLSpanElement | null>(null);
@@ -81,8 +82,9 @@ function LearnSessionInner() {
         lang: langParam,
         totalSeconds,
         seed,
+        lessonKey,
       }),
-    [titleParam, promptParam, langParam, totalSeconds, seed]
+    [titleParam, promptParam, langParam, totalSeconds, seed, lessonKey]
   );
 
   // Auto-scroll the passage pane smoothly as the candidate types
