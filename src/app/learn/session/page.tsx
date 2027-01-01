@@ -253,7 +253,10 @@ function LearnSessionInner() {
           {langParam === 'hi' && (
             <select
               value={hindiLayout}
-              onChange={(e) => setHindiLayout(e.target.value as HindiLayoutId)}
+              onChange={(e) => {
+                setHindiLayout(e.target.value as HindiLayoutId);
+                resetWithDuration(totalSeconds);
+              }}
               className="rounded-lg border border-slate-300 px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-800"
             >
               {HINDI_LAYOUTS.map((l) => (

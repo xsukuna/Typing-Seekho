@@ -356,7 +356,10 @@ export default function FreeStudioPage() {
         {lang === 'hi' && (
           <select
             value={hindiLayout}
-            onChange={(e) => setHindiLayout(e.target.value as HindiLayoutId)}
+            onChange={(e) => {
+              setHindiLayout(e.target.value as HindiLayoutId);
+              resetSession(false);
+            }}
             className="rounded-lg border border-slate-300 px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-800"
           >
             {HINDI_LAYOUTS.map((l) => (
@@ -449,7 +452,10 @@ export default function FreeStudioPage() {
               min={1}
               max={60}
               value={timerMinutes}
-              onChange={(e) => setTimerMinutes(Math.max(1, Number(e.target.value) || 10))}
+              onChange={(e) => {
+                setTimerMinutes(Math.max(1, Number(e.target.value) || 10));
+                resetSession(false);
+              }}
               className="w-14 rounded-lg border border-slate-300 px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-800"
             />
           )}
@@ -503,7 +509,10 @@ export default function FreeStudioPage() {
           </button>
           <button
             type="button"
-            onClick={() => setBackspaceAllowed((b) => !b)}
+            onClick={() => {
+              setBackspaceAllowed((b) => !b);
+              resetSession(false);
+            }}
             className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${
               backspaceAllowed
                 ? 'border-emerald-600 bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
