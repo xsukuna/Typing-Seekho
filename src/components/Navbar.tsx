@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Keyboard, Sun, Moon } from 'lucide-react';
+import { Keyboard, Sun, Moon, Menu, X, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 const NAV_ITEMS = [
@@ -20,6 +20,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [dark, setDark] = useState(false);
   const [siteLang, setSiteLang] = useState<'en' | 'hi'>('en');
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem('ts_theme');
@@ -95,6 +96,15 @@ export function Navbar() {
           </div>
           <button
             type="button"
+            onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))}
+            aria-label="Open command palette"
+            className="hidden items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100 sm:inline-flex dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            <Search className="h-3.5 w-3.5" />
+            <kbd className="rounded bg-slate-100 px-1 text-[10px] dark:bg-slate-800">Ctrl+K</kbd>
+          </button>
+          <button
+            type="button"
             onClick={() => setDark((d) => !d)}
             aria-label="Toggle dark mode"
             className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
@@ -113,8 +123,41 @@ export function Navbar() {
           >
             Start Mock
           </Link>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((o) => !o)}
+            aria-label="Toggle mobile menu"
+            className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 md:hidden dark:border-slate-700 dark:text-slate-300"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
       </div>
+
+      {/* Responsive Mobile Navigation Drawer */}
+      {mobileOpen && (
+        <nav className="border-t border-slate-200 bg-white px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950">
+          <div className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-lg px-3 py-2 text-sm font-medium ${
+                    active
+                      ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
+                      : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

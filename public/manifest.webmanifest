@@ -1,0 +1,16 @@
+{
+  "name": "Typing Seekho",
+  "short_name": "Typing Seekho",
+  "description": "Government Exam Typing Simulator & 45-Day Touch Typing Course (English & Hindi)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}
