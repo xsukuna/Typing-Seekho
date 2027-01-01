@@ -251,9 +251,9 @@ export const HINDI_COURSE_PHASES: CoursePhase[] = [
     exitAccuracy: 92,
     fingerTip: 'InScript: ो े ् ि ु प र क त च ट | Remington: ं े क ि ह ी र ा स य',
     lessons: [
-      { id: 'hi-m1-l1', title: '1. Index Fingers (प/र or ह/ी)', prompt: 'पर हर पर हर कर सर कर सर' },
-      { id: 'hi-m1-l2', title: '2. Middle & Ring Fingers (क/त or क/ा/स)', prompt: 'कर सर हर पर तर वर कर सर' },
-      { id: 'hi-m1-l3', title: '3. Full Home Row Words', prompt: 'कर सर हर पर मर नर तर वर घर दर' },
+      { id: 'hi-m1-l1', title: '1. Index Fingers (ह/ि/ी/र)', prompt: 'हर कर रह रहा कहा हरि हीरा' },
+      { id: 'hi-m1-l2', title: '2. Middle & Ring Fingers (क/स/े/ा)', prompt: 'कर सर हर सही कसा रस किस सिर रेस' },
+      { id: 'hi-m1-l3', title: '3. Full Home Row Words', prompt: 'कर सर हर रस यश सही कहा रहा हंस किया' },
     ],
   },
   {
@@ -265,9 +265,9 @@ export const HINDI_COURSE_PHASES: CoursePhase[] = [
     exitAccuracy: 92,
     fingerTip: 'Practice Consonant + Matra grids: क का कि की कु कू।',
     lessons: [
-      { id: 'hi-m2-l1', title: '1. Left & Right Hand Top Row', prompt: 'काम नाम राम दाम शाम आम जाम' },
-      { id: 'hi-m2-l2', title: '2. Matra Pairs (ि / ी, ु / ू)', prompt: 'दिन दीन कुल कूल मिल मील सिर सीर' },
-      { id: 'hi-m2-l3', title: '3. Mixed Row Simple Words', prompt: 'किरण कुमार सुमन मीरा नमन कमल' },
+      { id: 'hi-m2-l1', title: '1. Left & Right Hand Top Row', prompt: 'काम नाम राम ताला माला जल नल चल कल' },
+      { id: 'hi-m2-l2', title: '2. Matra Pairs (ि / ी, ु / ू)', prompt: 'कुल कूल मिल मील सिर सीर रवि कवि सुमन' },
+      { id: 'hi-m2-l3', title: '3. Mixed Row Simple Words', prompt: 'कमल नमन चमन सुमन पवन रमन सरिता कविता' },
     ],
   },
   {
