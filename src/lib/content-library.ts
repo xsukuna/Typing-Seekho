@@ -1,4 +1,4 @@
-﻿// Rich, authentic, non-repeating English and Hindi typing content library.
+// Rich, authentic, non-repeating English and Hindi typing content library.
 // Every paragraph is unique prose written specifically for government exam aspirants
 // and touch-typing learners so long sessions (10–60 min) stay engaging and never loop
 // a single sentence back-to-back.

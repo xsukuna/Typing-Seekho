@@ -6,7 +6,7 @@ import {
   ExamProfileVersion,
   LAUNCH_EXAM_PROFILES,
 } from '@/lib/exam-profiles';
-import { HINDI_LAYOUTS, HindiLayoutId, REMINGTON_GAIL_MAP } from '@/lib/hindi-layouts';
+import { HINDI_LAYOUTS, HindiLayoutId, applyHindiLayoutKey } from '@/lib/hindi-layouts';
 import { scoreAttempt, ScoringResult } from '@/lib/scoring';
 import {
   AlertTriangle,
@@ -233,19 +233,18 @@ export function ExamSimulator({ initialProfileId }: { initialProfileId?: string 
       return;
     }
 
-    // In-browser Hindi Remington GAIL key mapping
+    // In-browser Hindi key mapping for all 5 layouts (InScript, Remington GAIL/CBI, Kruti Dev 010, DevLys 010)
     if (
       language === 'hi' &&
-      hindiLayout === 'mangal-remington-gail' &&
       e.key.length === 1 &&
       !e.ctrlKey &&
       !e.metaKey &&
       !e.altKey
     ) {
-      const mapped = REMINGTON_GAIL_MAP[e.key.toLowerCase()];
-      if (mapped) {
+      const next = applyHindiLayoutKey(typedText, e.key, hindiLayout);
+      if (next !== null) {
         e.preventDefault();
-        setTypedText((prev) => prev + mapped);
+        setTypedText(next);
       }
     }
   }

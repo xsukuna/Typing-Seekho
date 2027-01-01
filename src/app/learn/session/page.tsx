@@ -8,8 +8,7 @@ import { buildVariedSessionText } from '@/lib/content-library';
 import {
   HINDI_LAYOUTS,
   HindiLayoutId,
-  INSCRIPT_MAP,
-  REMINGTON_GAIL_MAP,
+  applyHindiLayoutKey,
 } from '@/lib/hindi-layouts';
 import { TypingIntroSlides } from '@/components/TypingIntroSlides';
 import {
@@ -171,17 +170,11 @@ function LearnSessionInner() {
       !e.metaKey &&
       !e.altKey
     ) {
-      const keyMap =
-        hindiLayout === 'mangal-inscript'
-          ? INSCRIPT_MAP
-          : hindiLayout === 'mangal-remington-gail' || hindiLayout === 'mangal-remington-cbi'
-          ? REMINGTON_GAIL_MAP
-          : null;
-      const mapped = keyMap?.[e.key.toLowerCase()];
-      if (mapped) {
+      const next = applyHindiLayoutKey(typed, e.key, hindiLayout);
+      if (next !== null) {
         e.preventDefault();
         if (!startedAt) setStartedAt(Date.now());
-        setTyped((prev) => prev + mapped);
+        setTyped(next);
       }
     }
   }

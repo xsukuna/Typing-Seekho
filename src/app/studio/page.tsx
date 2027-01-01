@@ -8,7 +8,7 @@ import {
   PracticeEntry,
   buildPracticePassage,
 } from '@/lib/practice-library';
-import { HINDI_LAYOUTS, HindiLayoutId, REMINGTON_GAIL_MAP } from '@/lib/hindi-layouts';
+import { HINDI_LAYOUTS, HindiLayoutId, applyHindiLayoutKey } from '@/lib/hindi-layouts';
 import {
   BookOpen,
   CheckCircle2,
@@ -221,17 +221,16 @@ export default function FreeStudioPage() {
     }
     if (
       lang === 'hi' &&
-      hindiLayout === 'mangal-remington-gail' &&
       e.key.length === 1 &&
       !e.ctrlKey &&
       !e.metaKey &&
       !e.altKey
     ) {
-      const mapped = REMINGTON_GAIL_MAP[e.key.toLowerCase()];
-      if (mapped) {
+      const next = applyHindiLayoutKey(typed, e.key, hindiLayout);
+      if (next !== null) {
         e.preventDefault();
         if (!startedAt) setStartedAt(Date.now());
-        setTyped((prev) => prev + mapped);
+        setTyped(next);
       }
     }
   }
