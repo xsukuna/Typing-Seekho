@@ -1,4 +1,4 @@
-﻿import { PRACTICE_LIBRARY, buildPracticePassage } from './practice-library';
+import { PRACTICE_LIBRARY, buildPracticePassage } from './practice-library';
 
 export interface Passage {
   id: string;

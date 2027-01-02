@@ -9,6 +9,7 @@ import { applyHindiLayoutKey, HINDI_LAYOUTS } from './hindi-layouts';
 import { buildVariedSessionText } from './content-library';
 import { COURSE_PHASES, HINDI_COURSE_PHASES, HINDI_TRAINING_MODULES, TRAINING_MODULES } from './course-data';
 import { PASSAGES } from './passages';
+import { LAUNCH_EXAM_PROFILES } from './exam-profiles';
 
 test('PRD 7.2 SSC test case: M 20, base 350 -> 5.71%', () => {
   const res = computeScoreFromCounts({
@@ -197,6 +198,40 @@ test('Phase 1 English & Hindi M1 Home Row lessons strictly use Home Row keys onl
 });
 
 import { PRACTICE_LIBRARY } from './practice-library';
+
+test('Delhi Police HCM marks slabs handle fractional speeds at slab boundaries', () => {
+  assert.equal(calculateDelhiPoliceMarks(29.9, 'en'), 0);
+  assert.equal(calculateDelhiPoliceMarks(30, 'en'), 10);
+  assert.equal(calculateDelhiPoliceMarks(30.9, 'en'), 10);
+  assert.equal(calculateDelhiPoliceMarks(31, 'en'), 12);
+  assert.equal(calculateDelhiPoliceMarks(50, 'en'), 21);
+  assert.equal(calculateDelhiPoliceMarks(50.2, 'en'), 25);
+  assert.equal(calculateDelhiPoliceMarks(45, 'hi'), 21);
+  assert.equal(calculateDelhiPoliceMarks(45.2, 'hi'), 25);
+});
+
+test('All 16 exam profiles have valid baseWords, pass rules, and MP CPCT passes Net WPM >= 30 without extra error-cap block', () => {
+  assert.equal(LAUNCH_EXAM_PROFILES.length, 16);
+  for (const p of LAUNCH_EXAM_PROFILES) {
+    assert.ok(p.durationMinutes > 0, `${p.profileId} invalid duration`);
+    assert.ok(p.languages.length > 0, `${p.profileId} missing languages`);
+    if (p.scheme === 'SSC' && p.languages.includes('hi') && p.baseWords) {
+      assert.ok(p.baseWordsHi !== undefined, `${p.profileId} missing baseWordsHi`);
+    }
+  }
+  const mp = LAUNCH_EXAM_PROFILES.find((p) => p.profileId === 'mp-cpct')!;
+  const res = computeScoreFromCounts({
+    scheme: mp.scheme,
+    keyDepressions: 2500, // 500 words in 15 min
+    totalMistakes: 50,
+    durationMinutes: mp.durationMinutes,
+    language: 'en',
+    baseWords: mp.baseWords,
+    passRules: { minWpm: mp.passRulesByCategory.UR.minWpmEn },
+  });
+  assert.equal(res.netWpm, 30);
+  assert.equal(res.passed, true);
+});
 
 test('Zero smart quotes, curly apostrophes, en-dashes, or em-dashes exist across all text libraries', () => {
   const forbidden = /[\u2018\u2019\u201C\u201D\u2013\u2014\u2026]/;

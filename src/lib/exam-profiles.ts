@@ -19,6 +19,7 @@ export interface ExamProfileVersion {
   hasWarmupPassage: boolean;
   languages: ('en' | 'hi')[];
   baseWords?: number;
+  baseWordsHi?: number;
   passRulesByCategory: Record<
     CategoryCode,
     {
@@ -79,6 +80,7 @@ export const LAUNCH_EXAM_PROFILES: ExamProfileVersion[] = [
     hasWarmupPassage: true,
     languages: ['en', 'hi'],
     baseWords: 350,
+    baseWordsHi: 300,
     passRulesByCategory: {
       UR: { minWpmEn: 35, minWpmHi: 30, maxErrorPercent: 7 },
       OBC_EWS: { minWpmEn: 35, minWpmHi: 30, maxErrorPercent: 10 },
@@ -180,12 +182,13 @@ export const LAUNCH_EXAM_PROFILES: ExamProfileVersion[] = [
     hasWarmupPassage: false,
     languages: ['en', 'hi'],
     baseWords: 300,
+    baseWordsHi: 250,
     passRulesByCategory: {
       UR: { minWpmEn: 30, minWpmHi: 25, maxErrorPercent: 5 },
       OBC_EWS: { minWpmEn: 30, minWpmHi: 25, maxErrorPercent: 5 },
       OTHERS: { minWpmEn: 30, minWpmHi: 25, maxErrorPercent: 5 },
     },
-    summaryRuleText: '10 min · 30 WPM En / 25 WPM Hi · Editing allowed · High Court standard',
+    summaryRuleText: '10 min · 30 WPM En / 25 WPM Hi · Max 5% error · Editing allowed · High Court standard',
     signOffBasis: 'Allahabad High Court Recruitment Notification',
     whatToConfirm: 'Exact error tolerance per cycle',
   },
@@ -232,6 +235,7 @@ export const LAUNCH_EXAM_PROFILES: ExamProfileVersion[] = [
     hasWarmupPassage: false,
     languages: ['hi', 'en'],
     baseWords: 300,
+    baseWordsHi: 250,
     passRulesByCategory: {
       UR: { minWpmEn: 30, minWpmHi: 25, maxErrorPercent: 5 },
       OBC_EWS: { minWpmEn: 30, minWpmHi: 25, maxErrorPercent: 5 },
@@ -258,6 +262,7 @@ export const LAUNCH_EXAM_PROFILES: ExamProfileVersion[] = [
     hasWarmupPassage: false,
     languages: ['hi', 'en'],
     baseWords: 300,
+    baseWordsHi: 250,
     passRulesByCategory: {
       UR: { minWpmEn: 30, minWpmHi: 25, maxErrorPercent: 5 },
       OBC_EWS: { minWpmEn: 30, minWpmHi: 25, maxErrorPercent: 5 },
@@ -284,6 +289,7 @@ export const LAUNCH_EXAM_PROFILES: ExamProfileVersion[] = [
     hasWarmupPassage: false,
     languages: ['en', 'hi'],
     baseWords: 350,
+    baseWordsHi: 300,
     passRulesByCategory: {
       UR: { minWpmEn: 35, minWpmHi: 30, maxErrorPercent: 5 },
       OBC_EWS: { minWpmEn: 35, minWpmHi: 30, maxErrorPercent: 5 },
@@ -309,13 +315,14 @@ export const LAUNCH_EXAM_PROFILES: ExamProfileVersion[] = [
     printedPassageMode: false,
     hasWarmupPassage: false,
     languages: ['en', 'hi'],
-    baseWords: 350,
+    baseWords: 450,
+    baseWordsHi: 300,
     passRulesByCategory: {
-      UR: { minWpmEn: 30, minWpmHi: 20, maxErrorPercent: 10 },
-      OBC_EWS: { minWpmEn: 30, minWpmHi: 20, maxErrorPercent: 10 },
-      OTHERS: { minWpmEn: 30, minWpmHi: 20, maxErrorPercent: 10 },
+      UR: { minWpmEn: 30, minWpmHi: 20 },
+      OBC_EWS: { minWpmEn: 30, minWpmHi: 20 },
+      OTHERS: { minWpmEn: 30, minWpmHi: 20 },
     },
-    summaryRuleText: '15 min · 30 WPM En / 20 WPM Hi · Net WPM qualifying',
+    summaryRuleText: '15 min · Net 30 WPM En / 20 WPM Hi (Gross - Mistakes/min) · Editing allowed',
     signOffBasis: 'MP CPCT Official Portal',
     whatToConfirm: 'Sectional qualifying marks',
   },
@@ -362,6 +369,7 @@ export const LAUNCH_EXAM_PROFILES: ExamProfileVersion[] = [
     hasWarmupPassage: false,
     languages: ['en', 'hi'],
     baseWords: 350,
+    baseWordsHi: 300,
     passRulesByCategory: {
       UR: { minWpmEn: 35, minWpmHi: 30, maxErrorPercent: 5 },
       OBC_EWS: { minWpmEn: 35, minWpmHi: 30, maxErrorPercent: 7 },
@@ -387,7 +395,8 @@ export const LAUNCH_EXAM_PROFILES: ExamProfileVersion[] = [
     printedPassageMode: false,
     hasWarmupPassage: false,
     languages: ['hi', 'en'],
-    baseWords: 400,
+    baseWords: 450,
+    baseWordsHi: 375,
     passRulesByCategory: {
       UR: { minWpmEn: 30, minWpmHi: 25, maxErrorPercent: 5 },
       OBC_EWS: { minWpmEn: 30, minWpmHi: 25, maxErrorPercent: 5 },
@@ -414,6 +423,7 @@ export const LAUNCH_EXAM_PROFILES: ExamProfileVersion[] = [
     hasWarmupPassage: false,
     languages: ['hi', 'en'],
     baseWords: 300,
+    baseWordsHi: 250,
     passRulesByCategory: {
       UR: { minWpmEn: 30, minWpmHi: 25, maxErrorPercent: 5 },
       OBC_EWS: { minWpmEn: 30, minWpmHi: 25, maxErrorPercent: 5 },
@@ -440,6 +450,7 @@ export const LAUNCH_EXAM_PROFILES: ExamProfileVersion[] = [
     hasWarmupPassage: false,
     languages: ['en', 'hi'],
     baseWords: 300,
+    baseWordsHi: 250,
     passRulesByCategory: {
       UR: { minWpmEn: 30, minWpmHi: 25, maxErrorPercent: 5 },
       OBC_EWS: { minWpmEn: 30, minWpmHi: 25, maxErrorPercent: 5 },

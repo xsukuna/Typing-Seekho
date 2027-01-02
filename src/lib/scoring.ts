@@ -233,22 +233,21 @@ export function alignAndCountMistakes(
 }
 
 export function calculateDelhiPoliceMarks(netWpm: number, language: 'en' | 'hi'): number {
-  const rounded = Math.floor(netWpm);
   if (language === 'en') {
-    if (rounded < 30) return 0;
-    if (rounded === 30) return 10;
-    if (rounded <= 35) return 12;
-    if (rounded <= 40) return 15;
-    if (rounded <= 45) return 18;
-    if (rounded <= 50) return 21;
+    if (netWpm < 30) return 0;
+    if (netWpm < 31) return 10;
+    if (netWpm < 36) return 12;
+    if (netWpm < 41) return 15;
+    if (netWpm < 46) return 18;
+    if (netWpm <= 50) return 21;
     return 25;
   } else {
-    if (rounded < 25) return 0;
-    if (rounded === 25) return 10;
-    if (rounded <= 30) return 12;
-    if (rounded <= 35) return 15;
-    if (rounded <= 40) return 18;
-    if (rounded <= 45) return 21;
+    if (netWpm < 25) return 0;
+    if (netWpm < 26) return 10;
+    if (netWpm < 31) return 12;
+    if (netWpm < 36) return 15;
+    if (netWpm < 41) return 18;
+    if (netWpm <= 45) return 21;
     return 25;
   }
 }

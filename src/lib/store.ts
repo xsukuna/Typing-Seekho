@@ -218,7 +218,10 @@ export function submitAttempt(
     scheme: attempt.mode === 'training' ? 'PRACTICE' : profile.scheme,
     durationMinutes: durationForScoring,
     language: attempt.language,
-    baseWords: profile.baseWords,
+    baseWords:
+      attempt.language === 'hi'
+        ? profile.baseWordsHi ?? profile.baseWords
+        : profile.baseWords,
     passRules:
       attempt.mode === 'exam'
         ? {

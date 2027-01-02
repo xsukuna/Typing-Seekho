@@ -114,7 +114,10 @@ export function ExamSimulator({
       scheme: mode === 'training' ? 'PRACTICE' : profile.scheme,
       durationMinutes: durationForScoring,
       language,
-      baseWords: profile.baseWords,
+      baseWords:
+        language === 'hi'
+          ? profile.baseWordsHi ?? profile.baseWords
+          : profile.baseWords,
       passRules:
         mode === 'exam'
           ? {
@@ -795,7 +798,7 @@ export function ExamSimulator({
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3 text-sm">
+          <div className="grid gap-4 sm:grid-cols-4 text-sm">
             <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
               <span className="text-slate-500">Full Mistakes:</span>{' '}
               <strong className="text-red-600">{result.fullMistakes}</strong>
@@ -804,10 +807,19 @@ export function ExamSimulator({
               <span className="text-slate-500">Half Mistakes:</span>{' '}
               <strong className="text-amber-600">{result.halfMistakes}</strong>
             </div>
-            {result.marks !== undefined && (
+            <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+              <span className="text-slate-500">Accuracy:</span>{' '}
+              <strong className="text-emerald-600">{result.accuracyPercent}%</strong>
+            </div>
+            {result.marks !== undefined ? (
               <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
                 <span className="text-slate-500">Delhi Police Marks:</span>{' '}
                 <strong className="text-indigo-600">{result.marks} / 25</strong>
+              </div>
+            ) : (
+              <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+                <span className="text-slate-500">Scoring Scheme:</span>{' '}
+                <strong className="text-indigo-600">{result.scheme}</strong>
               </div>
             )}
           </div>
