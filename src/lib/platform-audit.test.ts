@@ -203,9 +203,17 @@ test('Zero smart quotes, curly apostrophes, en-dashes, or em-dashes exist across
   for (const p of PASSAGES) {
     assert.ok(!forbidden.test(p.text), `Special typographic char found in passage ${p.id}`);
     assert.ok(!forbidden.test(p.title), `Special typographic char found in passage title ${p.id}`);
+    assert.ok(p.kdLength >= 7500, `Mock passage ${p.id} too short: ${p.kdLength} KD`);
   }
+  const enPractice = PRACTICE_LIBRARY.filter((e) => e.language === 'en');
+  const hiPractice = PRACTICE_LIBRARY.filter((e) => e.language === 'hi');
+  assert.ok(enPractice.length >= 280, `Expected >= 280 English chapters, got ${enPractice.length}`);
+  assert.ok(hiPractice.length >= 220, `Expected >= 220 Hindi chapters, got ${hiPractice.length}`);
   for (const e of PRACTICE_LIBRARY) {
     assert.ok(!forbidden.test(e.title), `Special typographic char found in practice title ${e.id}`);
+    if (e.language === 'en') {
+      assert.ok(e.fullLengthChars >= 7000, `English chapter ${e.id} too short: ${e.fullLengthChars}`);
+    }
     for (const para of e.paragraphs) {
       assert.ok(!forbidden.test(para), `Special typographic char found in practice entry ${e.id}`);
     }

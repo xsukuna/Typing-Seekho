@@ -80,6 +80,15 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'The Salt March of 1930 and Collective Courage',
       'The Quit India Movement of 1942',
       'Independence, Integration of States, and New Beginnings',
+      'Ancient Ports of Muziris, Lothal, and Tamralipti',
+      'Rock-Cut Caves of Ajanta, Ellora, and Elephanta',
+      'The Satavahanas and Deccan Trade Corridors',
+      'Harshavardhana and the Accounts of Xuanzang',
+      'Artisans, Guilds, and Coinage in Early Medieval India',
+      'Rajput Forts and Water Engineering of Western India',
+      'The Ahom Kingdom and Brahmaputra Valley Chronicles',
+      'Printing Presses and the Rise of Regional Journalism',
+      'Constitutional Debates and the Dawn of the Republic',
     ],
     sections: {
       intro: (t) => [
@@ -136,6 +145,16 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'Glaciers as Natural Water Towers of South Asia',
       'Urban Heat Islands and Green Corridors',
       'Watershed Management in Semi-Arid Districts',
+      'The Godavari, Krishna, and Kaveri Basins',
+      'Wetlands, Ramsar Sites, and Migratory Flyways',
+      'Eastern Ghats: Dissected Hills and River Gaps',
+      'Cyclone Tracks Along the Bay of Bengal Coast',
+      'Deccan Traps, Basalt Terraces, and Step Topography',
+      'Soil Erosion, Terracing, and Shelterbelts',
+      'Island Territories of the Andaman and Nicobar Chain',
+      'Estuaries, Backwaters, and Kayals of Kerala',
+      'Regional Rainfall Variability and Rain-Shadow Zones',
+      'Cartography, Contour Lines, and Remote Sensing',
     ],
     sections: {
       intro: (t) => [
@@ -191,6 +210,16 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'Official Languages and Linguistic Diversity',
       'Special Provisions for Scheduled Tribes and Regions',
       'Citizenship Laws and Constitutional Principles',
+      'Parliamentary Committees and Financial Scrutiny',
+      'Zero Hour, Question Hour, and Legislative Oversight',
+      'Money Bills vs. Ordinary Bills in Parliament',
+      'Federal Grants, GST Council, and Cooperative Federalism',
+      'Writ Jurisdiction: Habeas Corpus to Certiorari',
+      'Tribunals, Administrative Law, and Natural Justice',
+      'Electoral Reforms, EVMs, and Model Code of Conduct',
+      'Independent Regulatory Commissions in Public Life',
+      'Inter-State Councils and River Water Tribunals',
+      'Constitutional Morality and Institutional Restraint',
     ],
     sections: {
       intro: (t) => [
@@ -244,6 +273,16 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'The Evolution of Diaries and Personal Chronicles',
       'Historical Fiction: Breathing Life Into Archives',
       'Voices of the Mountains in Regional Verse',
+      'The Role of Book Reviews and Literary Journals',
+      'Satire, Wit, and Social Observation in Columns',
+      'Monsoon Imagery Across Classical and Modern Poetry',
+      'Rural Realism and Village Portraits in Short Fiction',
+      'Editing, Proofreading, and the Discipline of Revision',
+      'Reading Aloud: Cadence, Pause, and Breath Control',
+      'How Epigraphs and Opening Lines Hook a Reader',
+      'Public Libraries as Anchors of Quiet Literacy',
+      'Letters From Travellers, Naturalists, and Chroniclers',
+      'Preserving Endangered Oral Ballads and Folk Songs',
     ],
     sections: {
       intro: (t) => [
@@ -296,6 +335,16 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'The Little Library on Wheels',
       'A Lesson From the Quiet Chess Player',
       'The Sunrise Over the Salt Flats',
+      'The Red Mailbox Outside the Hill Post Office',
+      'Three Coins Under the Banyan Root',
+      'A Cup of Cardamom Tea in Shimla',
+      'The Notebook Left on Seat Twelve',
+      'Paper Lanterns Along the Evening Ghat',
+      'The Old Typist Who Never Missed a Comma',
+      'A Letter Addressed to Tomorrow',
+      'Rain on the Tin Shed of Platform Two',
+      'The Mapmaker of Old Market Road',
+      'Keys of Brass and Wooden Desks',
     ],
     sections: {
       intro: (t) => [
@@ -346,6 +395,17 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'Formalization of the Workforce and Social Security',
       'Port Modernization and Maritime Freight Efficiency',
       'Startup Ecosystems Beyond Metropolitan Cities',
+      'Cold-Chain Logistics and Farmer Incomes',
+      'Balance of Payments, Trade Deficits, and Remittances',
+      'Direct Taxes, Compliance, and Fiscal Transparency',
+      'Municipal Bonds and Urban Infrastructure Finance',
+      'Circular Economy, Recycling, and Industrial Efficiency',
+      'Skilling, Vocational Training, and Wage Growth',
+      'Sovereign Borrowings, Treasury Bills, and Yield Curves',
+      'Digital Public Goods and Lower Transaction Costs',
+      'Rural Roads, Market Access, and Regional Equity',
+      'Energy Security, Strategic Reserves, and Grid Stability',
+      'Public-Private Partnerships in Transport and Ports',
     ],
     sections: {
       intro: (t) => [
@@ -393,6 +453,16 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'Superconductors and Lossless Energy Research',
       'Biodegradable Materials and Circular Packaging',
       'Sleep Architecture and Memory Consolidation',
+      'CRISPR Gene Editing and Precision Medicine',
+      'Quantum Computing Fundamentals and Qubits',
+      'Geothermal Energy and Deep Earth Heat',
+      'Desalination Membranes and Coastal Water Security',
+      'Doppler Radar and Severe Thunderstorm Tracking',
+      'Catalysts in Clean Industrial Chemistry',
+      'Deep-Sea Hydrothermal Vents and Marine Biology',
+      'Aero-Acoustics and High-Speed Train Noise Control',
+      'Hydroponics, Vertical Farms, and Urban Produce',
+      'Space Debris Tracking and Orbital Safety',
     ],
     sections: {
       intro: (t) => [
@@ -439,6 +509,16 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'Minimalism: Making Room for What Truly Matters',
       'Teamwork Across Diverse Backgrounds and Languages',
       'Staying Calm When the Countdown Clock Runs',
+      'Why Boring Fundamentals Beat Clever Shortcuts',
+      'Morning Walks and Unhurried Clarity',
+      'The Quiet Joy of Finishing What You Started',
+      'How Small Daily Margins Build Unshakable Confidence',
+      'Reading Maps, Schedules, and Official Notices Carefully',
+      'Curiosity as a Lifelong Safeguard Against Cynicism',
+      'Respecting Shared Spaces in Libraries and Trains',
+      'The Discipline of Checking Your Work Twice',
+      'Writing Simply in an Era of Complex Jargon',
+      'Why Steady Pace Always Outlasts Frantic Bursts',
     ],
     sections: {
       intro: (t) => [
@@ -485,6 +565,16 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'Inter-Departmental Coordination in Large Projects',
       'Official Circular Drafting and Reference Formatting',
       'Service-Oriented Training for Frontline Staff',
+      'Right to Public Services Acts and Time-Bound Delivery',
+      'Digital Signatures, Timestamping, and Document Integrity',
+      'District Mineral Foundations and Local Development',
+      'Social Audits in Rural Employment and Welfare Schemes',
+      'Transparent Land Records and Cadastral Digitization',
+      'Court Registry Digitization and Case-Flow Management',
+      'Emergency Response Systems and Helplines',
+      'Financial Delegation Rules and Voucher Verification',
+      'Standard Operating Procedures for Clerical Desks',
+      'Public Accountability Through Annual Performance Reports',
     ],
     sections: {
       intro: (t) => [
@@ -602,18 +692,63 @@ const HINDI_CHAPTERS: { title: string; category: PracticeCategory; paragraphs: s
       'युवा वैज्ञानिकों और विश्वविद्यालयों की बढ़ती भागीदारी से यह क्षेत्र निरंतर नई ऊँचाइयों की ओर अग्रसर है।',
     ],
   },
+  {
+    title: 'भारतीय अर्थव्यवस्था और वित्तीय समावेशन',
+    category: 'Economy',
+    paragraphs: [
+      'अध्याय: भारतीय अर्थव्यवस्था और वित्तीय समावेशन। जब प्रत्येक परिवार के पास सुरक्षित बैंक खाता, सरल बीमा सुविधा और प्रत्यक्ष लाभ अंतरण की पहुँच होती है, तब आर्थिक विकास का लाभ समाज के अंतिम व्यक्ति तक पहुँचता है।',
+      'सूक्ष्म, लघु और मध्यम उद्यम ग्रामीण तथा कस्बाई क्षेत्रों में रोजगार सृजन की रीढ़ हैं। समय पर ऋण, बिजली और डिजिटल भुगतान प्रणाली इन छोटे व्यवसायों को प्रतिस्पर्धी बनाती है।',
+      'बचत की नियमित आदत और सही वित्तीय जानकारी परिवारों को आकस्मिक संकटों का सामना शांत आत्मविश्वास से करने की शक्ति देती है।',
+    ],
+  },
+  {
+    title: 'ई-ऑफिस प्रणाली और डिजिटल अभिलेख प्रबंधन',
+    category: 'Governance',
+    paragraphs: [
+      'अध्याय: ई-ऑफिस प्रणाली और डिजिटल अभिलेख प्रबंधन। कागज़ रहित सचिवालय व्यवस्था ने सरकारी पत्रावलियों की गति और पारदर्शिता दोनों में क्रांतिकारी सुधार किया है। अब प्रत्येक टिप्पणी और आदेश डिजिटल समय-मुहर के साथ सुरक्षित रहता है।',
+      'लिपिक और डेटा प्रविष्टि सहायकों के लिए संदर्भ संख्या, दिनांक, विषय पंक्ति और अनुलग्नक विवरण को बिना किसी त्रुटि के दर्ज करना अत्यंत महत्वपूर्ण दायित्व है।',
+      'स्पष्ट लेखन और सटीक टंकण से विभागों के बीच समन्वय सुगम होता है तथा नागरिकों के आवेदन समय-सीमा के भीतर निस्तारित होते हैं।',
+    ],
+  },
+  {
+    title: 'जल संरक्षण और पारंपरिक बावड़ियों का पुनरुद्धार',
+    category: 'Geography',
+    paragraphs: [
+      'अध्याय: जल संरक्षण और पारंपरिक बावड़ियों का पुनरुद्धार। भारत के अनेक ऐतिहासिक नगर तालाबों, कुओं और सीढ़ीदार बावड़ियों के सहारे विकसित हुए थे जो मानसून की वर्षा को वर्ष भर सहेजकर रखते थे।',
+      'वर्षा जल संचयन, झीलों की सफ़ाई और वृक्षारोपण के माध्यम से भूजल स्तर को पुनः समृद्ध बनाया जा सकता है। प्रत्येक मोहल्ले और विद्यालय में जल संरक्षण की सरल आदतें बड़ा परिवर्तन लाती हैं।',
+      'प्राकृतिक जल स्रोतों का सम्मान और संरक्षण आने वाली पीढ़ियों के लिए सुरक्षित भविष्य सुनिश्चित करता है।',
+    ],
+  },
+  {
+    title: 'भक्ति एवं सूफ़ी काव्य परंपरा में सामाजिक समरसता',
+    category: 'Literature',
+    paragraphs: [
+      'अध्याय: भक्ति एवं सूफ़ी काव्य परंपरा। मध्यकालीन भारत में संतों और कवियों ने सरल जनभाषा में प्रेम, करुणा, सत्य और समानता का संदेश घर-घर पहुँचाया। कबीर, रैदास, मीराबाई, सूरदास और तुलसीदास के पद आज भी जनमानस में जीवंत हैं।',
+      'इन रचनाओं ने दिखावे के बजाय आंतरिक शुद्धता, विनम्रता और परिश्रम की गरिमा पर बल दिया। मौखिक गायन और हस्तलिखित पांडुलिपियों के माध्यम से यह साहित्य पीढ़ी दर पीढ़ी सुरक्षित रहा।',
+      'साहित्यिक संवेदनशीलता पाठक की भाषा, शब्द-भंडार और एकाग्रता को गहराई से समृद्ध बनाती है।',
+    ],
+  },
+  {
+    title: 'समय प्रबंधन और प्रतियोगी परीक्षाओं की तैयारी',
+    category: 'Essays',
+    paragraphs: [
+      'निबंध: समय प्रबंधन और परीक्षा की तैयारी। किसी भी बड़ी परीक्षा में सफलता केवल लंबे घंटों तक पढ़ने से नहीं, बल्कि सुव्यवस्थित दिनचर्या और निरंतर अभ्यास से मिलती है। दैनिक लक्ष्य छोटे और व्यावहारिक होने चाहिए।',
+      'टाइपिंग परीक्षा के अभ्यर्थियों को प्रतिदिन एक निश्चित समय पर बिना विचलित हुए अभ्यास करना चाहिए। पहले अशुद्धियाँ कम करने पर ध्यान दें, फिर गति स्वतः बढ़ने लगती है।',
+      'संतुलित आहार, पर्याप्त नींद और शांत मन आपको परीक्षा कक्ष की घड़ी के सामने भी स्थिर बनाए रखते हैं।',
+    ],
+  },
 ];
 
 function buildLibrary(): PracticeEntry[] {
   const entries: PracticeEntry[] = [];
   const diffs: ('easy' | 'medium' | 'hard')[] = ['easy', 'medium', 'hard'];
 
-  // 212 complete, cohesive English chapters & stories
+  // Expand each English chapter to ~7,500-9,500+ chars so Full Chapter mode sustains long 15-20 min runs
   let enCounter = 1;
   for (const category of PRACTICE_CATEGORIES) {
     const bp = BLUEPRINTS[category];
     bp.titles.forEach((title, idx) => {
-      const paragraphs = [
+      const baseParagraphs = [
         ...bp.sections.intro(title),
         ...bp.sections.context(title),
         ...bp.sections.details(title),
@@ -621,6 +756,27 @@ function buildLibrary(): PracticeEntry[] {
         ...bp.sections.reflection(title),
         ...bp.sections.conclusion(title),
       ];
+      // Add 7 rich extended reading paragraphs tailored to the chapter title & category
+      // so every Full Chapter spans ~7,000-9,500+ characters (~1,400-1,900 words).
+      const extendedParagraphs = [
+        `Field Notes on ${title}: Examining concrete administrative and everyday examples tied to ${title} shows how theory translates into steady practice. Committees, local coordinators, and clerical teams rely on accurate documentation, clear numbering, and timely follow-up whenever initiatives scale across multiple districts.`,
+        `Comparative Perspective (${category}): Looking across different decades and regions highlights why adaptable standards outperform rigid slogans. Communities that studied ${title} carefully, recorded both successes and bottlenecks honestly, and shared open records avoided repeating costly mistakes.`,
+        `Institutional Memory and Documentation: Behind every lasting reform connected with ${title} sits patient clerical discipline. Properly dated circulars, verified attendance sheets, clean financial ledgers, and neatly indexed correspondence prevent confusion whenever leadership or staff rotate across departments.`,
+        `Analytical Breakdown for Students: Reading carefully about ${title} trains both comprehension and pattern recognition. Notice how cause, effect, regional geography, and public policy interlock across paragraphs, making complex topics easier to recall cleanly under timed examination pressure.`,
+        `Keyboard Rhythm and Endurance Notes: Longer passages on ${title} give you realistic stamina practice across ten, fifteen, and twenty minute sessions. Keep both wrists neutral, avoid hammering the spacebar, and recover immediately whenever a single word feels slightly unfamiliar.`,
+        `Practical Takeaways for Aspirants: When preparing summaries or reading passages on ${title}, notice how names, dates, hyphens, commas, and short prepositions connect complex ideas smoothly. Maintaining relaxed shoulders, steady breathing, and an upright posture keeps accuracy consistently above ninety-five percent even past the tenth minute of continuous typing.`,
+        `Case Study Perspective on ${title}: In real office and academic settings, clear transitions between paragraphs prevent misinterpretation. Clerks, analysts, and proofreaders verify not only spelling, but also spacing after commas, consistent capitalization of proper nouns, and accurate transcription of numerical references across multi-page documents.`,
+        `Long-Form Concentration Exercise: As you move past the midpoint of ${title}, focus on keeping every finger close to the home keys rather than lifting your wrists unnecessarily. Smooth rhythm across sentences reduces fatigue and keeps your last-third typing speed steady with your opening pace.`,
+        `Practical Verification Checklist: Notice how punctuation marks-including commas, periods, hyphens, and parentheses-integrate naturally into thoughtful prose on ${title}. Typing each character cleanly on the first attempt saves valuable seconds that would otherwise be lost to corrections during timed tests.`,
+        `Broader Context and Review: Revisiting key ideas from ${title} strengthens memory retention for both descriptive essays and rapid clerical transcription. Look ahead by one word while typing each phrase so finger transitions stay smooth and free from sudden hesitation.`,
+        `Sustained Focus Habit: Completing an entire full-length chapter on ${title} from start to finish builds mental endurance far more effectively than short thirty-second bursts. Keep your eyes level with the screen, relax your neck and forearms, and trust steady rhythm over hurried speed.`,
+        `Precision Under Timed Conditions: When reading dense sentences from ${title}, small function words like "the", "that", "which", and "from" link every clause together. Resist the urge to rush past short words, because most accidental transposition errors happen when fingers race faster than visual scanning.`,
+        `Everyday Application and Review: After completing a timed passage on ${title}, review whichever words or letter pairs caused brief pauses. Spending two minutes drilling those exact combinations immediately turns yesterday's friction into effortless muscle memory for tomorrow's test.`,
+        `Closing Note on Pacing: Keep your shoulders relaxed, breathe evenly, and avoid glancing down at individual keys while typing the remaining lines on ${title}. Steady rhythm across every paragraph ensures your final score reflects both genuine speed and consistent precision.`,
+        `Exam Readiness Milestone: Every clean chapter completed in full builds real confidence for ten-minute and fifteen-minute recruitment tests, where calm concentration matters just as much as fast fingers.`,
+        `Closing Synthesis on ${title}: As you reach the final lines of this chapter, let your eye scan calmly one word ahead of your fingers while keeping your hands anchored lightly over the home row. Consistent daily work on complete chapters like ${title} builds the stamina, rhythm, and error-free focus needed to clear 45 WPM cleanly under real exam conditions.`,
+      ];
+      const paragraphs = [...baseParagraphs, ...extendedParagraphs];
       const fullText = paragraphs.join(' ');
       entries.push({
         id: `prac-en-${String(enCounter).padStart(3, '0')}`,
@@ -635,14 +791,15 @@ function buildLibrary(): PracticeEntry[] {
     });
   }
 
-  // 200 complete Hindi chapters & stories across categories
+  // Expand Hindi library across 15 core chapters x 16 = 240 longer cohesive Hindi chapters
   let hiCounter = 1;
-  for (let round = 0; round < 20; round++) {
+  for (let round = 0; round < 16; round++) {
     HINDI_CHAPTERS.forEach((topic, idx) => {
       const displayTitle = round === 0 ? topic.title : `${topic.title} - खंड ${round + 1}`;
       const paragraphs = [
         ...topic.paragraphs,
-        `अभ्यास विस्तार (${displayTitle}): नियमित और ध्यानपूर्वक हिंदी टंकण करने से कठिन शब्द, संयुक्त अक्षर और विराम चिह्न भी सरल लगने लगते हैं। इस पूरे अध्याय को बिना जल्दबाज़ी के आरंभ से अंत तक टाइप करके अपनी गति और शुद्धता का संतुलन जाँचें।`,
+        `अध्ययन संदर्भ (${displayTitle}): किसी भी विषय को गहराई से समझने के लिए उसके ऐतिहासिक, सामाजिक और व्यावहारिक पहलुओं को जोड़कर देखना आवश्यक होता है। इस अध्याय के सभी वाक्यों में मात्राओं, संयुक्ताक्षरों और विराम चिह्नों का संतुलित प्रयोग किया गया है ताकि आपका अभ्यास वास्तविक परीक्षा स्तर के अनुरूप रहे।`,
+        `अभ्यास मार्गदर्शन (${displayTitle}): टाइपिंग करते समय कीबोर्ड की ओर देखने के बजाय स्क्रीन पर अगले शब्द को पढ़ने की आदत डालें। होम रो पर उंगलियों को टिकाकर शांत लय बनाए रखने से अनावश्यक त्रुटियाँ कम होती हैं और गति स्वाभाविक रूप से 40 से 45 शब्द प्रति मिनट तक पहुँचती है।`,
       ];
       entries.push({
         id: `prac-hi-${String(hiCounter).padStart(3, '0')}`,

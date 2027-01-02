@@ -1,4 +1,4 @@
-﻿import { ENGLISH_ARTICLES, HINDI_ARTICLES } from './content-library';
+﻿import { PRACTICE_LIBRARY, buildPracticePassage } from './practice-library';
 
 export interface Passage {
   id: string;
@@ -50,46 +50,23 @@ const HINDI_EXAMS = [
 
 function buildGeneratedPassages(): Passage[] {
   const list: Passage[] = [];
-
-  // Flatten all unique English paragraphs grouped by difficulty so mock passages
-  // read like cohesive multi-topic articles instead of repeating 5 short sentences.
-  const enByDiff: Record<'easy' | 'medium' | 'hard', string[]> = {
-    easy: [],
-    medium: [],
-    hard: [],
-  };
-  for (const art of ENGLISH_ARTICLES) {
-    enByDiff[art.difficulty].push(...art.paragraphs);
-  }
-  const allEnParagraphs = ENGLISH_ARTICLES.flatMap((a) => a.paragraphs);
-
-  // 180 English mock passages (60 easy, 60 medium, 60 hard), each 5,000-8,000 chars
   const diffs: ('easy' | 'medium' | 'hard')[] = ['easy', 'medium', 'hard'];
-  for (let i = 1; i <= 180; i++) {
+
+  const enEntries = PRACTICE_LIBRARY.filter((e) => e.language === 'en');
+  const hiEntries = PRACTICE_LIBRARY.filter((e) => e.language === 'hi');
+
+  // 220 full-length English mock passages (8,000-13,000 KD each) drawn from expanded library
+  for (let i = 1; i <= 220; i++) {
+    const entry = enEntries[(i - 1) % enEntries.length];
     const diff = diffs[i % 3];
-    const leadArticle = ENGLISH_ARTICLES[i % ENGLISH_ARTICLES.length];
-    const pool = enByDiff[diff].length > 0 ? enByDiff[diff] : allEnParagraphs;
-    const targetLen = 5000 + ((i * 173) % 3000);
-    const chunks: string[] = [...leadArticle.paragraphs];
-    let len = chunks.join(' ').length;
-    let k = i * 3;
-    let safety = 0;
-    while (len < targetLen && safety < 200) {
-      const para = pool[k % pool.length] ?? allEnParagraphs[k % allEnParagraphs.length];
-      if (!chunks.includes(para) || safety > pool.length) {
-        chunks.push(para);
-        len += para.length + 1;
-      }
-      k++;
-      safety++;
-    }
-    const text = chunks.join(' ');
+    const targetKd = 8000 + ((i * 233) % 5000); // 8,000 to 13,000 KD
+    const text = buildPracticePassage({ entry, targetKd });
     list.push({
       id: `en-gen-${String(i).padStart(3, '0')}`,
-      title: `${leadArticle.title} - Mock ${i}`,
+      title: `${entry.title} - Mock ${i}`,
       language: 'en',
       difficulty: diff,
-      topic: leadArticle.category,
+      topic: entry.category,
       examTags: [
         ALL_EXAMS[i % ALL_EXAMS.length],
         ALL_EXAMS[(i + 1) % ALL_EXAMS.length],
@@ -102,30 +79,18 @@ function buildGeneratedPassages(): Passage[] {
     });
   }
 
-  // 75 Hindi mock passages, each 5,000-8,000 chars using full unique Hindi articles
-  const allHiParagraphs = HINDI_ARTICLES.flatMap((a) => a.paragraphs);
-  for (let i = 1; i <= 75; i++) {
+  // 100 full-length Hindi mock passages (8,000-12,000 KD each) drawn from expanded Hindi library
+  for (let i = 1; i <= 100; i++) {
+    const entry = hiEntries[(i - 1) % hiEntries.length];
     const diff = diffs[i % 3];
-    const leadArticle = HINDI_ARTICLES[i % HINDI_ARTICLES.length];
-    const targetLen = 5000 + ((i * 211) % 3000);
-    const chunks: string[] = [...leadArticle.paragraphs];
-    let len = chunks.join(' ').length;
-    let k = i * 2;
-    let safety = 0;
-    while (len < targetLen && safety < 200) {
-      const para = allHiParagraphs[k % allHiParagraphs.length];
-      chunks.push(para);
-      len += para.length + 1;
-      k++;
-      safety++;
-    }
-    const text = chunks.join(' ');
+    const targetKd = 8000 + ((i * 211) % 4000); // 8,000 to 12,000 KD
+    const text = buildPracticePassage({ entry, targetKd });
     list.push({
       id: `hi-gen-${String(i).padStart(3, '0')}`,
-      title: `${leadArticle.title} - सेट ${i}`,
+      title: `${entry.title} - सेट ${i}`,
       language: 'hi',
       difficulty: diff,
-      topic: leadArticle.category,
+      topic: entry.category,
       examTags: HINDI_EXAMS,
       kdLength: text.length,
       text,
