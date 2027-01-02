@@ -1,4 +1,4 @@
-// Practice Center Full-Chapter Library: 252 complete, cohesive chapters & stories
+﻿// Practice Center Full-Chapter Library: 252 complete, cohesive chapters & stories
 // (212 English + 40 Hindi) across History, Geography, Polity, Literature, Stories,
 // Economy, Science, Essays, and Governance. Every entry is structured as one complete
 // readable chapter from opening to conclusion so learners can finish a whole story
@@ -57,18 +57,18 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'Vedic Society, Assemblies, and Early Literature',
       'The Rise of Sixteen Mahajanapadas',
       'Buddhism and Jainism: Paths of Ethical Reform',
-      'The Mauryan Empire and Kautilya’s Arthashastra',
-      'Ashoka’s Dhamma and Rock Edicts Across India',
+      'The Mauryan Empire and Kautilya\'s Arthashastra',
+      'Ashoka\'s Dhamma and Rock Edicts Across India',
       'Art, Architecture, and Guilds of the Gupta Age',
       'Nalanda and Takshashila: Ancient Centres of Learning',
       'The Maritime Voyages of the Chola Dynasty',
       'Temple Architecture of the Pallavas and Chalukyas',
       'Sangam Literature and Early South Indian Kingdoms',
       'Administrative Reforms During the Delhi Sultanate',
-      'The Vijayanagara Empire and Hampi’s Bazaars',
+      'The Vijayanagara Empire and Hampi\'s Bazaars',
       'Bhakti and Sufi Movements: Harmony Through Verse',
       'Sher Shah Suri and the Grand Trunk Road',
-      'Akbar’s Court, Revenue System, and Cultural Synthesis',
+      'Akbar\'s Court, Revenue System, and Cultural Synthesis',
       'The Maratha Confederacy and Chhatrapati Shivaji',
       'European Trading Companies and Early Settlements',
       'The Revolt of 1857: Causes and Turning Points',
@@ -117,7 +117,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'Coastal Plains, Lagoons, and Estuaries of India',
       'The Thar Desert and Adaptations to Aridity',
       'Mechanism of the Indian Southwest Monsoon',
-      'The Retreating Monsoon and Tamil Nadu’s Winter Rains',
+      'The Retreating Monsoon and Tamil Nadu\'s Winter Rains',
       'The Ganga River System and Its Tributaries',
       'The Brahmaputra Basin and Shifting Channels',
       'East-Flowing Rivers of Peninsular India',
@@ -195,7 +195,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
     sections: {
       intro: (t) => [
         `Chapter: ${t}. Constitutional democracy rests on written rules, mutual checks, and public trust. Studying ${t} clarifies how authority is granted, limited, exercised, and held accountable so that governance serves every citizen fairly rather than reflecting arbitrary personal preference.`,
-        `When framers debated ${t} in the Constituent Assembly, they drew thoughtfully from global democratic experience while tailoring every safeguard to India’s vast diversity of languages, regions, faiths, and social realities.`,
+        `When framers debated ${t} in the Constituent Assembly, they drew thoughtfully from global democratic experience while tailoring every safeguard to India's vast diversity of languages, regions, faiths, and social realities.`,
       ],
       context: (t) => [
         `A written constitution does not merely list offices and titles; it establishes an enduring balance between stability and adaptability. In the context of ${t}, clear procedural boundaries protect individual liberty while giving elected governments room to solve pressing public challenges.`,
@@ -214,7 +214,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
         `Every fair certificate issued on time, every cleanly audited ledger, and every reasoned public order honours the ideals embedded in ${t}. Written precision in official work strengthens democracy far more tangibly than abstract rhetoric.`,
       ],
       conclusion: (t) => [
-        `To conclude, ${t} forms a vital pillar of India’s constitutional architecture. Preserving its fairness requires vigilant institutions, honest record-keeping, and informed citizens committed to liberty, equality, and fraternity.`,
+        `To conclude, ${t} forms a vital pillar of India's constitutional architecture. Preserving its fairness requires vigilant institutions, honest record-keeping, and informed citizens committed to liberty, equality, and fraternity.`,
       ],
     },
   },
@@ -231,13 +231,13 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'Travelogues Along Rivers, Trains, and Trails',
       'Short Stories and the Power of a Single Moment',
       'Drama, Stagecraft, and Dialogue Under the Lights',
-      'Children’s Literature and Lifelong Curiosity',
+      'Children\'s Literature and Lifelong Curiosity',
       'Essays on Quiet Observation and City Life',
       'Folktales, Proverbs, and Shared Rural Wisdom',
       'Modernist Poetry and Urban Solitude',
       'Classic Detective Fiction and Logical Clues',
       'Why Re-reading Old Books Feels New',
-      'The Writer’s Notebook: Collecting Ordinary Details',
+      'The Writer\'s Notebook: Collecting Ordinary Details',
       'Bookshops, Second-Hand Shelves, and Hidden Notes',
       'Science Fiction as a Mirror for Tomorrow',
       'Silence, Pacing, and Unspoken Emotion in Dialogue',
@@ -248,7 +248,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
     sections: {
       intro: (t) => [
         `Chapter: ${t}. Literature invites us to slow down and notice the quiet texture of human experience that hurried daily schedules often overlook. Exploring ${t} reveals how carefully chosen words turn fleeting impressions, memories, and questions into lasting companions.`,
-        `Whether written beside a monsoon window or read aloud beneath a courtyard tree, strong writing respects the reader’s intelligence. Clarity, honesty, and natural cadence always outshine noisy exaggeration.`,
+        `Whether written beside a monsoon window or read aloud beneath a courtyard tree, strong writing respects the reader's intelligence. Clarity, honesty, and natural cadence always outshine noisy exaggeration.`,
       ],
       context: (t) => [
         `Every literary tradition grows from conversation between older voices and contemporary realities. Within ${t}, familiar idioms, regional landscapes, and timeless ethical dilemmas meet fresh urban rhythms and modern curiosity.`,
@@ -278,7 +278,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'Monsoon Letters Across the Valley',
       'The Old Bookbinder of Chandni Lane',
       'Five Paise and a Paper Boat',
-      'The Lantern Keeper’s Promise',
+      'The Lantern Keeper\'s Promise',
       'Tea at Dawn With the Station Master',
       'The Mango Orchard Beyond the Canal',
       'A Bicycle Bell in the Morning Fog',
@@ -336,7 +336,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
       'Renewable Energy Investments and Green Jobs',
       'Savings Habits, Compounding, and Long-Term Security',
       'Goods and Services Tax: Concept and Compliance',
-      'Microfinance Groups and Women’s Entrepreneurship',
+      'Microfinance Groups and Women\'s Entrepreneurship',
       'Productivity Growth Through Skills and Infrastructure',
       'Consumer Price Index vs. Wholesale Price Index',
       'Cooperative Societies in Dairy and Agriculture',
@@ -374,7 +374,7 @@ const BLUEPRINTS: Record<PracticeCategory, CategoryBlueprint> = {
   Science: {
     titles: [
       'How Satellites Forecast Tropical Cyclones',
-      'Photosynthesis: Nature’s Quiet Solar Engine',
+      'Photosynthesis: Nature\'s Quiet Solar Engine',
       'Vaccines, Immunity, and Public Health Triumphs',
       'Battery Chemistry and the Future of Electric Mobility',
       'How Optical Fibres Carry Light Across Oceans',

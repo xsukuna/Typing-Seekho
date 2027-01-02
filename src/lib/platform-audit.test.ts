@@ -196,10 +196,19 @@ test('Phase 1 English & Hindi M1 Home Row lessons strictly use Home Row keys onl
   }
 });
 
-test('Zero em-dashes exist across course modules, training tools, or exam passages', () => {
+import { PRACTICE_LIBRARY } from './practice-library';
+
+test('Zero smart quotes, curly apostrophes, en-dashes, or em-dashes exist across all text libraries', () => {
+  const forbidden = /[\u2018\u2019\u201C\u201D\u2013\u2014\u2026]/;
   for (const p of PASSAGES) {
-    assert.ok(!p.text.includes('—'), `Em-dash found in passage ${p.id}`);
-    assert.ok(!p.title.includes('—'), `Em-dash found in passage title ${p.id}`);
+    assert.ok(!forbidden.test(p.text), `Special typographic char found in passage ${p.id}`);
+    assert.ok(!forbidden.test(p.title), `Special typographic char found in passage title ${p.id}`);
+  }
+  for (const e of PRACTICE_LIBRARY) {
+    assert.ok(!forbidden.test(e.title), `Special typographic char found in practice title ${e.id}`);
+    for (const para of e.paragraphs) {
+      assert.ok(!forbidden.test(para), `Special typographic char found in practice entry ${e.id}`);
+    }
   }
   assert.equal(TRAINING_MODULES.length, 11);
   assert.equal(HINDI_TRAINING_MODULES.length, 11);

@@ -1,8 +1,8 @@
-import { HindiLayoutId } from './hindi-layouts';
+﻿import { HindiLayoutId } from './hindi-layouts';
 
 // Rich, authentic, non-repeating English and Hindi typing content library.
 // Every paragraph is unique prose written specifically for government exam aspirants
-// and touch-typing learners so long sessions (10–60 min) stay engaging and never loop
+// and touch-typing learners so long sessions (10-60 min) stay engaging and never loop
 // a single sentence back-to-back.
 
 export interface TopicArticle {
@@ -481,8 +481,8 @@ function detectHindiDrillKey(
 }
 
 function detectDrillKey(title: string, basePrompt: string): string | null {
-  // Prefer the specific lesson/module portion after "-" or "—" so phase titles don't shadow lesson names
-  const parts = title.split(/\s[—-]\s/);
+  // Prefer the specific lesson/module portion after "-" or "-" so phase titles don't shadow lesson names
+  const parts = title.split(/\s[--]\s/);
   const specific = parts.length > 1 ? parts.slice(1).join(' ') : title;
   const hay = `${specific} ${basePrompt}`.toLowerCase();
   if (hay.includes('index fingers') || hay.includes('fff jjj')) return 'home-fj';
@@ -517,7 +517,7 @@ function hashString(str: string): number {
 
 /**
  * Generates varied, non-repeating session text sized for ~90 WPM (450 chars/min)
- * so learners never hit a repetitive single-sentence loop even on 30–60 minute runs.
+ * so learners never hit a repetitive single-sentence loop even on 30-60 minute runs.
  */
 export function buildVariedSessionText(params: {
   title: string;

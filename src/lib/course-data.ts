@@ -1,4 +1,4 @@
-export interface CoursePhase {
+﻿export interface CoursePhase {
   id: string;
   days: string;
   title: string;
@@ -90,7 +90,7 @@ export const COURSE_PHASES: CoursePhase[] = [
   {
     id: 'phase-6',
     days: '26 to 30',
-    title: 'Phase 6: Paragraphs & 5–10 Min Runs',
+    title: 'Phase 6: Paragraphs & 5-10 Min Runs',
     focus: 'Multi-sentence paragraphs and sustained focus',
     exitWpm: 32,
     exitAccuracy: 95,
@@ -104,7 +104,7 @@ export const COURSE_PHASES: CoursePhase[] = [
     id: 'phase-7',
     days: '31 to 35',
     title: 'Phase 7: Stamina & Exam Editing Rules',
-    focus: 'No-backspace discipline and 10–15 minute endurance',
+    focus: 'No-backspace discipline and 10-15 minute endurance',
     exitWpm: 35,
     exitAccuracy: 96,
     fingerTip: 'In exams like RRB NTPC, Backspace is blocked-commit to every keystroke.',
@@ -421,7 +421,7 @@ export const HINDI_TRAINING_MODULES: TrainingModule[] = [
     level: 'Intermediate',
     whatYouDo: 'दिनांक, परिपत्र संख्या, पूर्ण विराम (।) और कोष्ठक का अभ्यास करें',
     movesOnWhen: '95% शुद्धता',
-    samplePrompt: 'परिपत्र संख्या 48/2026 दिनांक 29/12/2026 — राशि रु. 14,500.00।',
+    samplePrompt: 'परिपत्र संख्या 48/2026 दिनांक 29/12/2026 - राशि रु. 14,500.00।',
   },
   {
     id: 'hi-copy-from-paper',

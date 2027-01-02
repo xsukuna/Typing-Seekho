@@ -51,7 +51,12 @@ export interface ScoringResult {
 }
 
 function normalizeText(text: string): string {
-  return text.normalize('NFC').replace(/\r\n/g, '\n');
+  return text
+    .normalize('NFC')
+    .replace(/\r\n/g, '\n')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2013\u2014]/g, '-');
 }
 
 function stripPunctuation(word: string): string {
